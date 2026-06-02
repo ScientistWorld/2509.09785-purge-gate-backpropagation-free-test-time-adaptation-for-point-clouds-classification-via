@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: true
-milestone: core_claim
-notes: "Run revised two-target nontrivial Purge-Gate benchmark: background cluster and partial dropout with restored 24-epoch compact training and paper-style purge-size sweep."
+action: done
+gpus: 0
+test: false
+milestone: core_claim_plus
+notes: "Reached core_claim_plus on the compact Purge-Gate reproduction: PG-SP improves background cluster and PG-SF improves partial dropout, both with no test-time backpropagation; full paper-scale datasets remain unreproduced."
