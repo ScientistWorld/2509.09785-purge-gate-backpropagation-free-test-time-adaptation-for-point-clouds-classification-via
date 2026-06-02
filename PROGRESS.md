@@ -7,6 +7,7 @@
 - Compact runnable implementation is in `method/pgbench`.
 - Evaluation is separated in `eval/` and reads prediction artifacts only.
 - The first compute job trained the compact model, produced `outputs/pgbench_predictions.json`, and wrote `scoring/scores.json`.
+- Audit confirmed the implementation includes the paper-identifiable computation: FPS/KNN tokenization, transformer attention, source-prototype and CLS-prototype token ranking, fixed-count token purging before attention, entropy purge-size selection, and BatchNorm reset without target-time optimization.
 
 ## Results Achieved
 
@@ -28,6 +29,8 @@ Job `ff121614-6ae` completed the revised two-target benchmark and produced the f
 - Partial dropout: source-only 33.75%, PG-SP 27.1875%, PG-SF 40.3125% (+6.5625).
 
 Both successful Purge-Gate variants keep `uses_backprop_at_test` at 0, matching the paper's central constraint.
+
+Continuation audit on 2026-06-02 confirmed `scripts/evaluate.sh` works standalone, `eval/` does not import from `method/`, `scoring/scores.json` is produced from prediction artifacts, and `python validate.py --compare` passes.
 
 ## Deviations From Paper
 
