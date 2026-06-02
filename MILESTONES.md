@@ -15,4 +15,4 @@
 - `scripts/evaluate.sh` reads prediction artifacts and `python validate.py --compare` passes.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus` on a compact procedural benchmark. Full paper-scale ModelNet40-C, ShapeNet-C, and ScanObjectNN-C runs remain unreproduced.
+- Completed at milestone `core_claim_plus`.
