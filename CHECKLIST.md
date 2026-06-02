@@ -6,5 +6,6 @@
 - [x] Implement artifact-based evaluator.
 - [x] Add reference scoring schema.
 - [x] Wire scripts.
-- [ ] Complete compute job.
-- [ ] Update results and milestone after job output.
+- [x] Complete compute job.
+- [x] Update results and milestone after job output.
+- [ ] Run tuned compact benchmark for broader corruption coverage.

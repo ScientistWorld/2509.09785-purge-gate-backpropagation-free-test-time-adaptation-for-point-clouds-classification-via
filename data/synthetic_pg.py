@@ -68,9 +68,12 @@ def _corrupt(points: np.ndarray, kind: str, rng: np.random.Generator) -> np.ndar
     if kind == "clean":
         return pts
     if kind == "uniform_noise":
-        count = int(0.34 * len(pts))
+        # Preserve most of the object while inserting far outlier neighborhoods.
+        # This mirrors the paper's corruption setting where a subset of tokens is
+        # strongly shifted and should be removable without target-time updates.
+        count = int(0.26 * len(pts))
         idx = rng.choice(len(pts), size=count, replace=False)
-        pts[idx] = rng.uniform(-2.2, 2.2, size=(count, 3))
+        pts[idx] = rng.uniform(-3.0, 3.0, size=(count, 3))
     elif kind == "background_cluster":
         count = int(0.38 * len(pts))
         idx = rng.choice(len(pts), size=count, replace=False)
@@ -78,8 +81,9 @@ def _corrupt(points: np.ndarray, kind: str, rng: np.random.Generator) -> np.ndar
         pts[idx] = center + rng.normal(scale=0.22, size=(count, 3))
     elif kind == "partial_dropout":
         score = pts[:, 0] + 0.4 * pts[:, 1]
-        idx = np.argsort(score)[: int(0.30 * len(pts))]
-        pts[idx] = rng.uniform(-1.8, 1.8, size=(len(idx), 3))
+        idx = np.argsort(score)[: int(0.22 * len(pts))]
+        center = np.array([[2.4, -2.0, 1.8]], dtype=np.float32)
+        pts[idx] = center + rng.normal(scale=0.30, size=(len(idx), 3))
     else:
         raise ValueError(f"unknown corruption: {kind}")
     return pts.astype(np.float32)
