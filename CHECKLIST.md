@@ -9,4 +9,6 @@
 - [x] Complete compute job.
 - [x] Update results and milestone after job output.
 - [x] Run tuned compact benchmark for broader corruption coverage.
-- [ ] Run revised two-target nontrivial benchmark.
+- [x] Run revised two-target nontrivial benchmark.
+- [x] Validate final scores.
+- [x] Package final milestone and progress notes.
