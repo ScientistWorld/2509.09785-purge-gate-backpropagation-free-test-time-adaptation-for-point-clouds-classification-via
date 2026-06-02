@@ -117,7 +117,7 @@ Evaluation code in `eval/` does not import from `method/`; it only scores labels
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim`.
