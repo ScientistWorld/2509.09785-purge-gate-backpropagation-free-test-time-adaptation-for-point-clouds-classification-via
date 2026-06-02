@@ -2,4 +2,5 @@
 set -euo pipefail
 cd /home/user
 
-bash scripts/reproduce.sh
+bash scripts/evaluate_train.sh outputs/pgbench_predictions.json
+bash scripts/evaluate_test.sh outputs/pgbench_predictions.json
