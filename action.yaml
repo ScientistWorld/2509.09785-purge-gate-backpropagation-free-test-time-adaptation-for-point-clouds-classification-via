@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Compact Purge-Gate reproduction verified: two scored target settings, artifact-based evaluator, no target-time backpropagation, validate.py --compare passes. Full paper-scale datasets remain unreproduced."
+notes: "Continuation audit fixed reference.json to include paper-reported main-table summaries and revalidated the compact two-target Purge-Gate reproduction. Milestone restored to core_claim_plus; full paper-scale datasets/checkpoints remain unreproduced."

@@ -32,11 +32,13 @@ Both successful Purge-Gate variants keep `uses_backprop_at_test` at 0, matching 
 
 Continuation audit on 2026-06-02 confirmed `scripts/evaluate.sh` works standalone, `eval/` does not import from `method/`, `scoring/scores.json` is produced from prediction artifacts, and `python validate.py --compare` passes.
 
+The same audit found that the previous `reference.json` only contained compact substitute-target values. This was fixed by adding the paper-reported main-table summaries for ScanObjectNN-C, ModelNet-C, and ShapeNet-C while preserving the compact scored target entries used by the runnable gym.
+
 ## Deviations From Paper
 
 The paper evaluates on ModelNet40-C, ShapeNet-C, and ScanObjectNN-C with PointMAE/MATE checkpoints. The compact benchmark uses deterministic procedural point clouds because the large Google Drive datasets/checkpoints are external assets. The algorithmic procedure is preserved: point-token grouping, transformer attention, source-prototype or CLS-token ranking, fixed-count token purging, entropy purge-size selection, and no target-time backpropagation.
 
-Because the compact procedural targets are not the paper's original datasets, `scoring/reference.json` records the validated compact reference values rather than paper table values. This keeps the reusable gym's reference and `scores.json` on the same benchmark scale; the full paper-scale numbers remain unreproduced.
+Because the compact procedural targets are not the paper's original datasets, their `reference.json` entries use validated compact reference values rather than paper table values. The same file now also includes the paper-reported main-table summaries as separate reference-context experiments. The full paper-scale runs remain unreproduced.
 
 ## What Remains
 
