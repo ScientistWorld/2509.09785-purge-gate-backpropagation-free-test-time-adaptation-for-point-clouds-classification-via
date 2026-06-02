@@ -3,18 +3,18 @@
     "synthetic_uniform_noise": {
       "results": {
         "source_only": {
-          "top1_accuracy": 28.125,
+          "top1_accuracy": 19.375,
           "accuracy_gain_over_source": 0.0,
           "uses_backprop_at_test": 0.0
         },
         "pg_sp": {
-          "top1_accuracy": 22.5,
-          "accuracy_gain_over_source": -5.625,
+          "top1_accuracy": 16.5625,
+          "accuracy_gain_over_source": -2.8125,
           "uses_backprop_at_test": 0.0
         },
         "pg_sf": {
-          "top1_accuracy": 26.875,
-          "accuracy_gain_over_source": -1.25,
+          "top1_accuracy": 19.0625,
+          "accuracy_gain_over_source": -0.3125,
           "uses_backprop_at_test": 0.0
         }
       }
@@ -22,18 +22,18 @@
     "synthetic_background_cluster": {
       "results": {
         "source_only": {
-          "top1_accuracy": 90.3125,
+          "top1_accuracy": 97.1875,
           "accuracy_gain_over_source": 0.0,
           "uses_backprop_at_test": 0.0
         },
         "pg_sp": {
-          "top1_accuracy": 99.6875,
-          "accuracy_gain_over_source": 9.375,
+          "top1_accuracy": 100.0,
+          "accuracy_gain_over_source": 2.8125,
           "uses_backprop_at_test": 0.0
         },
         "pg_sf": {
-          "top1_accuracy": 85.9375,
-          "accuracy_gain_over_source": -4.375,
+          "top1_accuracy": 90.3125,
+          "accuracy_gain_over_source": -6.875,
           "uses_backprop_at_test": 0.0
         }
       }
@@ -41,18 +41,18 @@
     "synthetic_partial_dropout": {
       "results": {
         "source_only": {
-          "top1_accuracy": 33.75,
+          "top1_accuracy": 98.75,
           "accuracy_gain_over_source": 0.0,
           "uses_backprop_at_test": 0.0
         },
         "pg_sp": {
-          "top1_accuracy": 27.1875,
-          "accuracy_gain_over_source": -6.5625,
+          "top1_accuracy": 100.0,
+          "accuracy_gain_over_source": 1.25,
           "uses_backprop_at_test": 0.0
         },
         "pg_sf": {
-          "top1_accuracy": 40.3125,
-          "accuracy_gain_over_source": 6.5625,
+          "top1_accuracy": 97.1875,
+          "accuracy_gain_over_source": -1.5625,
           "uses_backprop_at_test": 0.0
         }
       }

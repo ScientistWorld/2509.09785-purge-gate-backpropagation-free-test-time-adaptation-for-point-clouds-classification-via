@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Run compact Purge-Gate reproduction smoke job: train the procedural point-transformer benchmark, evaluate source-only/PG-SP/PG-SF, and write scoring/scores.json."
+milestone: core_claim
+notes: "Run tuned compact Purge-Gate benchmark with localized-shift v2 corruptions, 36 training epochs, batch size 64, and a finer purge-size sweep to seek broader corruption coverage."
