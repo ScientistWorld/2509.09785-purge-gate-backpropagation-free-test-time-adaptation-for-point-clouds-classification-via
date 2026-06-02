@@ -1,6 +1,2 @@
-# Split evaluation completed.
 action: done
-gpus: 0
-test: false
-milestone: core_claim_plus
-notes: "Stratified half/complement split; 48 train metrics and 48 test metrics over matching methods. Train/test scores are non-identical: background pg_sp is near-saturated on both slices (99.375/100 top1), while partial-dropout remains non-trivial and separates pg_sf from pg_sp; no nulls."
+notes: "Made shell entrypoints resolve the repo root from their own path so fresh clones do not depend on /home/user."
