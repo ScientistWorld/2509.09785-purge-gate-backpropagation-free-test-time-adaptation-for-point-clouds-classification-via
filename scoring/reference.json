@@ -5,9 +5,21 @@
       "weight": 0.1,
       "primary_metric": "top1_accuracy",
       "metrics": {
-        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "accuracy_gain_over_source": {"higher_is_better": true, "coefficient": 0.7},
-        "uses_backprop_at_test": {"higher_is_better": false, "coefficient": -0.5}
+        "top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean classification accuracy on corrupted target point clouds."
+        },
+        "accuracy_gain_over_source": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Accuracy improvement over the unadapted source-only model on the same target slice."
+        },
+        "uses_backprop_at_test": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Constraint metric indicating whether the method performs backpropagation during target-time adaptation."
+        }
       },
       "results": {
         "source_only": {"type": "baseline", "top1_accuracy": 36.96, "accuracy_gain_over_source": 0.0, "uses_backprop_at_test": 0.0},
@@ -23,9 +35,21 @@
       "weight": 0.1,
       "primary_metric": "top1_accuracy",
       "metrics": {
-        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "accuracy_gain_over_source": {"higher_is_better": true, "coefficient": 0.7},
-        "uses_backprop_at_test": {"higher_is_better": false, "coefficient": -0.5}
+        "top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean classification accuracy on corrupted target point clouds."
+        },
+        "accuracy_gain_over_source": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Accuracy improvement over the unadapted source-only model on the same target slice."
+        },
+        "uses_backprop_at_test": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Constraint metric indicating whether the method performs backpropagation during target-time adaptation."
+        }
       },
       "results": {
         "source_only": {"type": "baseline", "top1_accuracy": 54.16, "accuracy_gain_over_source": 0.0, "uses_backprop_at_test": 0.0},
@@ -41,9 +65,21 @@
       "weight": 0.1,
       "primary_metric": "top1_accuracy",
       "metrics": {
-        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "accuracy_gain_over_source": {"higher_is_better": true, "coefficient": 0.7},
-        "uses_backprop_at_test": {"higher_is_better": false, "coefficient": -0.5}
+        "top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean classification accuracy on corrupted target point clouds."
+        },
+        "accuracy_gain_over_source": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Accuracy improvement over the unadapted source-only model on the same target slice."
+        },
+        "uses_backprop_at_test": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Constraint metric indicating whether the method performs backpropagation during target-time adaptation."
+        }
       },
       "results": {
         "source_only": {"type": "baseline", "top1_accuracy": 61.35, "accuracy_gain_over_source": 0.0, "uses_backprop_at_test": 0.0},
@@ -60,9 +96,21 @@
       "weight": 0.35,
       "primary_metric": "top1_accuracy",
       "metrics": {
-        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "accuracy_gain_over_source": {"higher_is_better": true, "coefficient": 0.7},
-        "uses_backprop_at_test": {"higher_is_better": false, "coefficient": -0.5},
+        "top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean classification accuracy on the corrupted target slice."
+        },
+        "accuracy_gain_over_source": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Accuracy improvement over the unadapted source-only model on the same target slice."
+        },
+        "uses_backprop_at_test": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Constraint metric indicating whether the method performs backpropagation during target-time adaptation."
+        },
         "balanced_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.4,
@@ -72,6 +120,21 @@
           "higher_is_better": true,
           "coefficient": 0.25,
           "description": "Lowest per-class recall on the corrupted target slice, catching methods that gain average accuracy by sacrificing one class."
+        },
+        "negative_log_likelihood": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean cross-entropy from method logits on the target slice, catching overconfident shortcuts that do not generalize."
+        },
+        "brier_score": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean squared probability error from method logits, rewarding calibrated confidence as well as correct labels."
+        },
+        "mean_confidence_on_errors": {
+          "higher_is_better": false,
+          "coefficient": -0.15,
+          "description": "Average predicted-class confidence on misclassified examples, penalizing confidently wrong held-out behavior."
         }
       },
       "results": {
@@ -85,9 +148,21 @@
       "weight": 0.35,
       "primary_metric": "top1_accuracy",
       "metrics": {
-        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "accuracy_gain_over_source": {"higher_is_better": true, "coefficient": 0.7},
-        "uses_backprop_at_test": {"higher_is_better": false, "coefficient": -0.5},
+        "top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean classification accuracy on the corrupted target slice."
+        },
+        "accuracy_gain_over_source": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Accuracy improvement over the unadapted source-only model on the same target slice."
+        },
+        "uses_backprop_at_test": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Constraint metric indicating whether the method performs backpropagation during target-time adaptation."
+        },
         "balanced_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.4,
@@ -97,6 +172,21 @@
           "higher_is_better": true,
           "coefficient": 0.25,
           "description": "Lowest per-class recall on the corrupted target slice, catching methods that gain average accuracy by sacrificing one class."
+        },
+        "negative_log_likelihood": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean cross-entropy from method logits on the target slice, catching overconfident shortcuts that do not generalize."
+        },
+        "brier_score": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean squared probability error from method logits, rewarding calibrated confidence as well as correct labels."
+        },
+        "mean_confidence_on_errors": {
+          "higher_is_better": false,
+          "coefficient": -0.15,
+          "description": "Average predicted-class confidence on misclassified examples, penalizing confidently wrong held-out behavior."
         }
       },
       "results": {
