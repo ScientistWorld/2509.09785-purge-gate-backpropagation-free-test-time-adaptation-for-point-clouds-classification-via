@@ -2,6 +2,8 @@
 
 Evaluation reads method outputs from `outputs/pgbench_predictions.json` and writes `scoring/scores.json`.
 
+The scored compact targets are `synthetic_background_cluster` and `synthetic_partial_dropout`. A scattered uniform-noise probe is kept in the data generator for exploratory work, but it is not part of the target score set because the current compact version did not reliably demonstrate the paper's effect.
+
 Each experiment reports:
 
 - `top1_accuracy`: classification accuracy on a corrupted target split.

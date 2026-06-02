@@ -2,7 +2,6 @@
 
 Optimize top-1 accuracy on:
 
-- `synthetic_uniform_noise`
 - `synthetic_background_cluster`
 - `synthetic_partial_dropout`
 

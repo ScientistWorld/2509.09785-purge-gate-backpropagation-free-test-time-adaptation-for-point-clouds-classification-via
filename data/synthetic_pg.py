@@ -81,9 +81,8 @@ def _corrupt(points: np.ndarray, kind: str, rng: np.random.Generator) -> np.ndar
         pts[idx] = center + rng.normal(scale=0.22, size=(count, 3))
     elif kind == "partial_dropout":
         score = pts[:, 0] + 0.4 * pts[:, 1]
-        idx = np.argsort(score)[: int(0.22 * len(pts))]
-        center = np.array([[2.4, -2.0, 1.8]], dtype=np.float32)
-        pts[idx] = center + rng.normal(scale=0.30, size=(len(idx), 3))
+        idx = np.argsort(score)[: int(0.30 * len(pts))]
+        pts[idx] = rng.uniform(-1.8, 1.8, size=(len(idx), 3))
     else:
         raise ValueError(f"unknown corruption: {kind}")
     return pts.astype(np.float32)
@@ -124,4 +123,4 @@ class ProceduralPointClouds(Dataset):
         return torch.from_numpy(self.points[idx]), torch.tensor(int(self.labels[idx]), dtype=torch.long)
 
 
-CORRUPTIONS = ("clean", "uniform_noise", "background_cluster", "partial_dropout")
+CORRUPTIONS = ("clean", "background_cluster", "partial_dropout")

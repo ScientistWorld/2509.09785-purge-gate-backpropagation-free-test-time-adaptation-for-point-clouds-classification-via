@@ -8,4 +8,5 @@
 - [x] Wire scripts.
 - [x] Complete compute job.
 - [x] Update results and milestone after job output.
-- [ ] Run tuned compact benchmark for broader corruption coverage.
+- [x] Run tuned compact benchmark for broader corruption coverage.
+- [ ] Run revised two-target nontrivial benchmark.

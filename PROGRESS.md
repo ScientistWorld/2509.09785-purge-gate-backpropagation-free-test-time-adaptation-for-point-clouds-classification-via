@@ -20,11 +20,13 @@ The first run did not yet support the claim across the whole compact suite:
 
 After this run, the synthetic corruptions were revised to preserve more object structure while keeping a localized shifted subset for PG to identify. The default training budget and purge-size sweep were also expanded for the next job.
 
+Job `0466f1c6-d47` also completed successfully. It showed PG-SP reaching 100% on background cluster and partial dropout, but source-only reached 97.1875% and 98.75% respectively. Because a source-only baseline above 95% makes the compact setting too easy, this run was not used to advance the milestone. The scored suite was narrowed to `synthetic_background_cluster` and `synthetic_partial_dropout`, and the run defaults were restored to the first job's non-saturating training regime.
+
 ## Deviations From Paper
 
 The paper evaluates on ModelNet40-C, ShapeNet-C, and ScanObjectNN-C with PointMAE/MATE checkpoints. The compact benchmark uses deterministic procedural point clouds because the large Google Drive datasets/checkpoints are external assets. The algorithmic procedure is preserved: point-token grouping, transformer attention, source-prototype or CLS-token ranking, fixed-count token purging, entropy purge-size selection, and no target-time backpropagation.
 
 ## What Remains
 
-- Run the tuned compact benchmark and inspect whether PG improves on more than one corruption.
-- If the tuned run remains uneven, diagnose per-purge-size behavior and either refine the substitute corruption difficulty or document the limitation before final wrap-up.
+- Run the revised two-target compact benchmark and inspect whether PG improves on the nontrivial background and partial-dropout settings.
+- If the revised run still has only one supported setting, wrap up honestly at `core_claim` with the single successful compact experiment.

@@ -53,7 +53,7 @@ def evaluate(args: argparse.Namespace, device: torch.device) -> dict:
         "metadata": {
             "checkpoint": args.checkpoint,
             "purge_sizes": purge_sizes,
-            "synthetic_benchmark_version": "localized_shift_v2",
+            "synthetic_benchmark_version": "nontrivial_core_v3",
             "algorithm": "Purge-Gate with source-prototype and source-free token purging",
         },
         "experiments": {},
@@ -115,7 +115,7 @@ def main() -> None:
     parser.add_argument("--mode", choices=["train", "evaluate", "reproduce"], default="reproduce")
     parser.add_argument("--checkpoint", default="checkpoints/pgbench.pt")
     parser.add_argument("--output", default="outputs/pgbench_predictions.json")
-    parser.add_argument("--epochs", type=int, default=36)
+    parser.add_argument("--epochs", type=int, default=24)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--lr", type=float, default=2e-3)
     parser.add_argument("--seed", type=int, default=13)
