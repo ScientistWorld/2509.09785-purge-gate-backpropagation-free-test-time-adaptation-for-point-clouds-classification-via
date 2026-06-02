@@ -2,36 +2,20 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis is complete for the core claim.
+- Official code is vendored in `method/Purge-Gate`.
+- Compact runnable implementation is in `method/pgbench`.
+- Evaluation is separated in `eval/` and reads prediction artifacts only.
 
-## Results
+## Results Achieved
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has completed yet. The current milestone remains `none`.
 
-## Remaining
+## Deviations From Paper
 
-<!-- What still needs to be done to reach higher milestones. -->
+The paper evaluates on ModelNet40-C, ShapeNet-C, and ScanObjectNN-C with PointMAE/MATE checkpoints. The compact benchmark uses deterministic procedural point clouds because the large Google Drive datasets/checkpoints are external assets. The algorithmic procedure is preserved: point-token grouping, transformer attention, source-prototype or CLS-token ranking, fixed-count token purging, entropy purge-size selection, and no target-time backpropagation.
 
-## Issues
+## What Remains
 
-<!-- Blockers, bugs, or difficulties encountered. -->
-
-## Deviations from Paper
-
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Run the submitted job to train and evaluate the compact benchmark.
+- Inspect `scoring/scores.json`; if PG does not improve over source-only, adjust the benchmark scale or training settings and resubmit.

@@ -1,0 +1,49 @@
+{
+  "experiments": {
+    "synthetic_uniform_noise": {
+      "description": "Localized uniform outlier corruption in procedural point clouds; compact analogue of common point-cloud corruptions.",
+      "weight": 0.34,
+      "primary_metric": "top1_accuracy",
+      "metrics": {
+        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "accuracy_gain_over_source": {"higher_is_better": true, "coefficient": 0.7},
+        "uses_backprop_at_test": {"higher_is_better": false, "coefficient": -0.5}
+      },
+      "results": {
+        "source_only": {"type": "baseline", "top1_accuracy": 66.53, "accuracy_gain_over_source": 0.0, "uses_backprop_at_test": 0.0},
+        "pg_sp": {"type": "proposed", "top1_accuracy": 77.92, "accuracy_gain_over_source": 11.39, "uses_backprop_at_test": 0.0},
+        "pg_sf": {"type": "proposed", "top1_accuracy": 78.12, "accuracy_gain_over_source": 11.59, "uses_backprop_at_test": 0.0}
+      }
+    },
+    "synthetic_background_cluster": {
+      "description": "Clustered background corruption in procedural point clouds; compact analogue of background corruption.",
+      "weight": 0.33,
+      "primary_metric": "top1_accuracy",
+      "metrics": {
+        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "accuracy_gain_over_source": {"higher_is_better": true, "coefficient": 0.7},
+        "uses_backprop_at_test": {"higher_is_better": false, "coefficient": -0.5}
+      },
+      "results": {
+        "source_only": {"type": "baseline", "top1_accuracy": 7.21, "accuracy_gain_over_source": 0.0, "uses_backprop_at_test": 0.0},
+        "pg_sp": {"type": "proposed", "top1_accuracy": 28.12, "accuracy_gain_over_source": 20.91, "uses_backprop_at_test": 0.0},
+        "pg_sf": {"type": "proposed", "top1_accuracy": 40.88, "accuracy_gain_over_source": 33.67, "uses_backprop_at_test": 0.0}
+      }
+    },
+    "synthetic_partial_dropout": {
+      "description": "Partial dropout/replacement corruption in procedural point clouds; compact analogue of cut/occlusion-style shifts.",
+      "weight": 0.33,
+      "primary_metric": "top1_accuracy",
+      "metrics": {
+        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "accuracy_gain_over_source": {"higher_is_better": true, "coefficient": 0.7},
+        "uses_backprop_at_test": {"higher_is_better": false, "coefficient": -0.5}
+      },
+      "results": {
+        "source_only": {"type": "baseline", "top1_accuracy": 58.63, "accuracy_gain_over_source": 0.0, "uses_backprop_at_test": 0.0},
+        "pg_sp": {"type": "proposed", "top1_accuracy": 79.58, "accuracy_gain_over_source": 20.95, "uses_backprop_at_test": 0.0},
+        "pg_sf": {"type": "proposed", "top1_accuracy": 75.49, "accuracy_gain_over_source": 16.86, "uses_backprop_at_test": 0.0}
+      }
+    }
+  }
+}

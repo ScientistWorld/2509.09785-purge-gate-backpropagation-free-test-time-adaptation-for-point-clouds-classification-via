@@ -1,14 +1,11 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
-
-set -e
-
+set -euo pipefail
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python -m method.pgbench.run \
+  --mode reproduce \
+  --checkpoint checkpoints/pgbench.pt \
+  --output outputs/pgbench_predictions.json \
+  --epochs "${EPOCHS:-24}" \
+  --batch-size "${BATCH_SIZE:-32}" \
+  --purge-sizes "${PURGE_SIZES:-0,2,4,8,12,16}"

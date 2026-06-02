@@ -1,14 +1,5 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+Purge-Gate is a backpropagation-free test-time adaptation method for point-cloud classification. It improves robustness by removing tokens that appear highly shifted before they enter transformer attention, avoiding target-label use and target-time optimization.
 
-## Short Summary
-
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+This workspace packages a compact, deterministic reproduction benchmark. It trains a point-cloud transformer on clean procedural shapes, evaluates corrupted target clouds, and compares source-only inference with source-prototype and source-free Purge-Gate.

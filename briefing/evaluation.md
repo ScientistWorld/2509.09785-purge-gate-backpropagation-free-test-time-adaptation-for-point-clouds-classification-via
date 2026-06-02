@@ -1,15 +1,17 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+Evaluation reads method outputs from `outputs/pgbench_predictions.json` and writes `scoring/scores.json`.
 
-## Metrics
+Each experiment reports:
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+- `top1_accuracy`: classification accuracy on a corrupted target split.
+- `accuracy_gain_over_source`: improvement over the unadapted source-only model on the same split.
+- `uses_backprop_at_test`: constraint metric, 0 means no target-time backpropagation.
 
-## Baselines and Targets
+The reusable command is:
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+```bash
+bash scripts/evaluate.sh outputs/pgbench_predictions.json
+```
 
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Evaluation code in `eval/` does not import from `method/`; it only scores labels and predictions in the output artifact.

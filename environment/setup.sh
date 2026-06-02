@@ -16,4 +16,5 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system --index-url https://download.pytorch.org/whl/cu121 torch==2.4.1 torchvision==0.19.1
+uv pip install --system numpy tqdm pyyaml h5py scikit-learn
