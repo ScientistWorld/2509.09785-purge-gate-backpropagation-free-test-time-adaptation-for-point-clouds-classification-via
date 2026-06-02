@@ -33,6 +33,8 @@ Both successful Purge-Gate variants keep `uses_backprop_at_test` at 0, matching 
 
 The paper evaluates on ModelNet40-C, ShapeNet-C, and ScanObjectNN-C with PointMAE/MATE checkpoints. The compact benchmark uses deterministic procedural point clouds because the large Google Drive datasets/checkpoints are external assets. The algorithmic procedure is preserved: point-token grouping, transformer attention, source-prototype or CLS-token ranking, fixed-count token purging, entropy purge-size selection, and no target-time backpropagation.
 
+Because the compact procedural targets are not the paper's original datasets, `scoring/reference.json` records the validated compact reference values rather than paper table values. This keeps the reusable gym's reference and `scores.json` on the same benchmark scale; the full paper-scale numbers remain unreproduced.
+
 ## What Remains
 
 - Full-scale reproduction remains open: ModelNet40-C, ShapeNet-C, ScanObjectNN-C, PointMAE/MATE checkpoints, and the paper's full corruption table are not reproduced here.

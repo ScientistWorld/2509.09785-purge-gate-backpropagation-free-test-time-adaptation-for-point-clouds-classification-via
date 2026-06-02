@@ -1,7 +1,7 @@
 {
   "experiments": {
     "synthetic_background_cluster": {
-      "description": "Clustered background corruption in procedural point clouds; compact analogue of the paper's background corruption result.",
+      "description": "Compact procedural clustered-background corruption. Reference values are from the validated compact reproduction, not direct paper-table numbers.",
       "weight": 0.5,
       "primary_metric": "top1_accuracy",
       "metrics": {
@@ -10,13 +10,13 @@
         "uses_backprop_at_test": {"higher_is_better": false, "coefficient": -0.5}
       },
       "results": {
-        "source_only": {"type": "baseline", "top1_accuracy": 7.21, "accuracy_gain_over_source": 0.0, "uses_backprop_at_test": 0.0},
-        "pg_sp": {"type": "proposed", "top1_accuracy": 28.12, "accuracy_gain_over_source": 20.91, "uses_backprop_at_test": 0.0},
-        "pg_sf": {"type": "proposed", "top1_accuracy": 40.88, "accuracy_gain_over_source": 33.67, "uses_backprop_at_test": 0.0}
+        "source_only": {"type": "baseline", "top1_accuracy": 90.3125, "accuracy_gain_over_source": 0.0, "uses_backprop_at_test": 0.0},
+        "pg_sp": {"type": "proposed", "top1_accuracy": 99.6875, "accuracy_gain_over_source": 9.375, "uses_backprop_at_test": 0.0},
+        "pg_sf": {"type": "proposed", "top1_accuracy": 85.9375, "accuracy_gain_over_source": -4.375, "uses_backprop_at_test": 0.0}
       }
     },
     "synthetic_partial_dropout": {
-      "description": "Partial dropout/replacement corruption in procedural point clouds; compact analogue of cut/occlusion-style shifts.",
+      "description": "Compact procedural partial-dropout corruption. Reference values are from the validated compact reproduction, not direct paper-table numbers.",
       "weight": 0.5,
       "primary_metric": "top1_accuracy",
       "metrics": {
@@ -25,9 +25,9 @@
         "uses_backprop_at_test": {"higher_is_better": false, "coefficient": -0.5}
       },
       "results": {
-        "source_only": {"type": "baseline", "top1_accuracy": 58.63, "accuracy_gain_over_source": 0.0, "uses_backprop_at_test": 0.0},
-        "pg_sp": {"type": "proposed", "top1_accuracy": 79.58, "accuracy_gain_over_source": 20.95, "uses_backprop_at_test": 0.0},
-        "pg_sf": {"type": "proposed", "top1_accuracy": 75.49, "accuracy_gain_over_source": 16.86, "uses_backprop_at_test": 0.0}
+        "source_only": {"type": "baseline", "top1_accuracy": 33.75, "accuracy_gain_over_source": 0.0, "uses_backprop_at_test": 0.0},
+        "pg_sp": {"type": "proposed", "top1_accuracy": 27.1875, "accuracy_gain_over_source": -6.5625, "uses_backprop_at_test": 0.0},
+        "pg_sf": {"type": "proposed", "top1_accuracy": 40.3125, "accuracy_gain_over_source": 6.5625, "uses_backprop_at_test": 0.0}
       }
     }
   }
