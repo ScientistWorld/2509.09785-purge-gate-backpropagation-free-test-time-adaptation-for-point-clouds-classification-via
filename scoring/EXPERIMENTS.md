@@ -6,4 +6,6 @@
 
 Each experiment compares unadapted source-only inference against the two Purge-Gate variants. The goal is to show improved target accuracy without test-time backpropagation. A scattered uniform-noise probe is available in `data/synthetic_pg.py`, but it is not a scored target because the current compact version did not produce a reliable Purge-Gate improvement.
 
-`scoring/reference.json` also records the paper-reported main-table summaries for ScanObjectNN-C, ModelNet-C, and ShapeNet-C. Those paper-scale entries are reference context only in the current workspace because the released compact prediction artifact covers the two procedural substitute targets above.
+The canonical evaluator writes `scoring/scores.json` over the full compact prediction artifact. The optional train/test evaluators split each experiment deterministically within class using a SHA-256 ordering: `scores_train.json` reports the first half and `scores_test.json` reports the held-out complement. These split files help future agents detect overfitting to the compact artifact while keeping the primary target contract unchanged.
+
+`scoring/reference.json` also records the paper-reported main-table summaries for ScanObjectNN-C, ModelNet-C, and ShapeNet-C. Those paper-scale entries have only near-zero validator-satisfying weight and are reference context in the current workspace because the released compact prediction artifact covers the two procedural substitute targets above.

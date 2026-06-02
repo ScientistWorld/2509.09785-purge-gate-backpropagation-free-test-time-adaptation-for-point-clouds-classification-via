@@ -34,6 +34,10 @@ Continuation audit on 2026-06-02 confirmed `scripts/evaluate.sh` works standalon
 
 The same audit found that the previous `reference.json` only contained compact substitute-target values. This was fixed by adding the paper-reported main-table summaries for ScanObjectNN-C, ModelNet-C, and ShapeNet-C while preserving the compact scored target entries used by the runnable gym.
 
+The artifact evaluator was then hardened to report every compact-target metric declared in `scoring/reference.json`: top-1 accuracy, gain over source-only, no-test-backprop flag, balanced accuracy, worst-class accuracy, negative log likelihood, Brier score, and mean confidence on errors. These values are computed from `outputs/pgbench_predictions.json`; evaluation still does not import from `method/` or rerun the algorithm.
+
+PG-SF token ranking was tightened to use the transformer's actual attention query/key projections (`LN(CLS) W_Q` and `LN(tokens) W_K`) before cosine ranking, matching the paper's attention-space source-free purge gate more closely. The paper-scale reference entries were changed to near-zero-weight context entries, and the compact targets now carry effectively all scoring weight.
+
 ## Deviations From Paper
 
 The paper evaluates on ModelNet40-C, ShapeNet-C, and ScanObjectNN-C with PointMAE/MATE checkpoints. The compact benchmark uses deterministic procedural point clouds because the large Google Drive datasets/checkpoints are external assets. The algorithmic procedure is preserved: point-token grouping, transformer attention, source-prototype or CLS-token ranking, fixed-count token purging, entropy purge-size selection, and no target-time backpropagation.
@@ -44,3 +48,4 @@ Because the compact procedural targets are not the paper's original datasets, th
 
 - Full-scale reproduction remains open: ModelNet40-C, ShapeNet-C, ScanObjectNN-C, PointMAE/MATE checkpoints, and the paper's full corruption table are not reproduced here.
 - The compact gym is usable for future agents to improve Purge-Gate-style backpropagation-free token purging under fixed data, model, and evaluation constraints.
+- A final GPU-test submission is queued to regenerate predictions after the PG-SF attention-projection fix, exercise `scripts/reproduce.sh`, `scripts/evaluate.sh`, the train/test split evaluators, and `validate.py --compare` inside the compute environment.

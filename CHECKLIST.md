@@ -12,3 +12,4 @@
 - [x] Run revised two-target nontrivial benchmark.
 - [x] Validate final scores.
 - [x] Package final milestone and progress notes.
+- [x] Harden artifact evaluator to report all compact target metrics.

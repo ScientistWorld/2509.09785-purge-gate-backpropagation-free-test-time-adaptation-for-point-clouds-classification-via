@@ -152,8 +152,18 @@ class PointPurgeTransformer(nn.Module):
     def _cls_purge(self, x: torch.Tensor, pos: torch.Tensor, purge_size: int, block: PurgeBlock) -> tuple[torch.Tensor, torch.Tensor]:
         if purge_size <= 0:
             return x, pos
-        q = block.norm1((x + pos)[:, :1])
-        k = block.norm1((x + pos)[:, 1:])
+        normed = block.norm1(x + pos)
+        dim = normed.shape[-1]
+        q = F.linear(
+            normed[:, :1],
+            block.attn.in_proj_weight[:dim],
+            block.attn.in_proj_bias[:dim] if block.attn.in_proj_bias is not None else None,
+        )
+        k = F.linear(
+            normed[:, 1:],
+            block.attn.in_proj_weight[dim : 2 * dim],
+            block.attn.in_proj_bias[dim : 2 * dim] if block.attn.in_proj_bias is not None else None,
+        )
         dist = -F.cosine_similarity(q, k, dim=-1)
         keep = dist.argsort(dim=-1)[:, : x.shape[1] - 1 - purge_size].sort(dim=-1).values
         keep = keep.unsqueeze(-1).expand(-1, -1, x.shape[-1])

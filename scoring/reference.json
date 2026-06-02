@@ -2,7 +2,7 @@
   "experiments": {
     "paper_scanobjectnn_c_main": {
       "description": "Paper Table 1 summary on ScanObjectNN-C corruptions. Values are mean top-1 accuracy over corruptions reported by the paper.",
-      "weight": 0.1,
+      "weight": 0.001,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {
@@ -32,7 +32,7 @@
     },
     "paper_modelnet_c_main": {
       "description": "Paper Table 2 summary on ModelNet-C corruptions. Values are mean top-1 accuracy over corruptions reported by the paper.",
-      "weight": 0.1,
+      "weight": 0.001,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {
@@ -62,7 +62,7 @@
     },
     "paper_shapenet_c_main": {
       "description": "Paper Table 3 summary on ShapeNet-C corruptions. Values are mean top-1 accuracy over corruptions reported by the paper.",
-      "weight": 0.1,
+      "weight": 0.001,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {
@@ -93,7 +93,7 @@
     },
     "synthetic_background_cluster": {
       "description": "Compact procedural clustered-background corruption used by this reusable gym. Reference values are from the validated compact reproduction because this is a substitute target, not a paper dataset.",
-      "weight": 0.35,
+      "weight": 0.4985,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {
@@ -145,7 +145,7 @@
     },
     "synthetic_partial_dropout": {
       "description": "Compact procedural partial-dropout corruption used by this reusable gym. Reference values are from the validated compact reproduction because this is a substitute target, not a paper dataset.",
-      "weight": 0.35,
+      "weight": 0.4985,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {

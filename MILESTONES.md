@@ -4,6 +4,13 @@
 
 ## Progress Log
 
+### [2026-06-02 14:05] - core_claim_plus
+- Hardened `eval/evaluate_predictions.py` so `scoring/scores.json` includes the full compact-target metric set declared in `reference.json`.
+- Updated PG-SF to rank tokens in attention query/key projection space, aligning the compact implementation with the paper's source-free purge gate.
+- Set paper-scale reference entries to near-zero context weight and documented them as context until full-scale artifacts are produced.
+- Revalidated the artifact-only evaluator and `python validate.py --compare`.
+- Updated `scripts/run.sh` to exercise the end-to-end reproduction and both split evaluators in the next compute submission.
+
 ### [2026-06-02 13:43] - core_claim_plus
 - Audited the continuation workspace and confirmed the implementation is a paper-identifiable Purge-Gate reproduction rather than a surrogate.
 - Fixed `scoring/reference.json` to include paper-reported main-table summaries alongside the compact scored targets.
