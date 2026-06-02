@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
+### [2026-06-02 00:00] - core_claim_plus
+- Verified the compact Purge-Gate reproduction across two scored target settings.
+- PG-SP improves background-cluster accuracy without test-time backpropagation; PG-SF improves partial-dropout accuracy without test-time backpropagation.
+- `scripts/evaluate.sh` reads prediction artifacts and `python validate.py --compare` passes.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus` on a compact procedural benchmark. Full paper-scale ModelNet40-C, ShapeNet-C, and ScanObjectNN-C runs remain unreproduced.
