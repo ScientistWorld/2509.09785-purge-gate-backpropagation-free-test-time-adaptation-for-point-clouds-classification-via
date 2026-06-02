@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Run tuned compact Purge-Gate benchmark with localized-shift v2 corruptions, 36 training epochs, batch size 64, and a finer purge-size sweep to seek broader corruption coverage."
+notes: "Run revised two-target nontrivial Purge-Gate benchmark: background cluster and partial dropout with restored 24-epoch compact training and paper-style purge-size sweep."
