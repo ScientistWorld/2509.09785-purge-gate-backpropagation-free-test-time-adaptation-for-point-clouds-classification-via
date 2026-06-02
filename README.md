@@ -154,6 +154,26 @@ Evaluation code in `eval/` does not import from `method/`; it only scores labels
 
 </details>
 
+### Iteration 5: gpt-5.5 (designer_stage_2)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 3 total (3 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 13:43] - core_claim_plus
+- Audited the continuation workspace and confirmed the implementation is a paper-identifiable Purge-Gate reproduction rather than a surrogate.
+- Fixed `scoring/reference.json` to include paper-reported main-table summaries alongside the compact scored targets.
+- Kept the milestone at `core_claim_plus` because the compact benchmark still demonstrates the core claim on two target settings.
+
+### [2026-06-02 00:00] - core_claim_plus
+- Verified the compact Purge-Gate reproduction across two scored target settings.
+- PG-SP improves background-cluster accuracy without test-time backpropagation; PG-SF improves partial-dropout accuracy without test-time backpropagation.
+- `scripts/evaluate.sh` reads prediction artifacts and `python validate.py --compare` passes.
+
+</details>
+
 
 ---
 
