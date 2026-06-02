@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: none
-notes: ""
+notes: "Run compact Purge-Gate reproduction smoke job: train the procedural point-transformer benchmark, evaluate source-only/PG-SP/PG-SF, and write scoring/scores.json."
