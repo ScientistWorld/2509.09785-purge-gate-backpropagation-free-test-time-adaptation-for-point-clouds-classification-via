@@ -1,2 +1,5 @@
-action: done
-notes: "Made shell entrypoints resolve the repo root from their own path so fresh clones do not depend on /home/user."
+action: submit
+gpus: 1
+test: true
+milestone: core_claim_plus
+notes: "Regenerate compact Purge-Gate predictions after the PG-SF attention-projection fix, then run reproduce/evaluate/train-test diagnostics and validate.py --compare."
