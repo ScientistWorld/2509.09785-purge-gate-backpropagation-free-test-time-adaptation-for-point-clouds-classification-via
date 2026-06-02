@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-cd /home/user
+cd "$(dirname "$0")/.."
 
 # Estimated download size: 0 GB for the compact procedural benchmark.
 # Estimated disk usage after extraction: 0 GB.

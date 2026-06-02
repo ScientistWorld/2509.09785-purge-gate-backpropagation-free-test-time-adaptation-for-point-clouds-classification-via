@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-cd /home/user
+cd "$(dirname "$0")/.."
 
 python -m eval.evaluate_predictions \
   --predictions "${1:-outputs/pgbench_predictions.json}" \
