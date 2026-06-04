@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Regenerate compact Purge-Gate predictions after the PG-SF attention-projection fix, then run reproduce/evaluate/train-test diagnostics and validate.py --compare."
+notes: "Compact Purge-Gate reproduction is complete: the method runs end-to-end, PG-SP and PG-SF each support the core backpropagation-free token-purging claim on separate nontrivial target corruptions, scripts/evaluate.sh is artifact-only, and python validate.py --compare passes."
