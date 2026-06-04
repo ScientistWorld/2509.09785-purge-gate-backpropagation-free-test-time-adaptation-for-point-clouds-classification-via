@@ -80,7 +80,7 @@ def _uses_backprop(method: str, metadata: dict) -> float:
     declared = metadata.get("uses_backprop_at_test", {})
     if isinstance(declared, dict) and method in declared:
         return float(declared[method])
-    return 0.0 if method == "source_only" or method.startswith("pg_") else 1.0
+    return 0.0 if method == "source_only" else 1.0
 
 
 def _expected_methods(train_scores_path: Path) -> dict[str, list[str]]:

@@ -1,10 +1,9 @@
-"""Procedural point-cloud data for a compact Purge-Gate reproduction.
+"""Procedural point-cloud data for compact point-cloud adaptation experiments.
 
 The original paper evaluates on ModelNet40-C, ShapeNet-C, and ScanObjectNN-C.
 Those assets are external and large, so this module provides a tracked,
-deterministic substitute that preserves the phenomenon PG targets: localized
-test-time corruptions create highly shifted point-cloud tokens that interfere
-with a transformer classifier.
+deterministic substitute for localized test-time corruptions that can interfere
+with point-cloud classification.
 """
 
 from __future__ import annotations

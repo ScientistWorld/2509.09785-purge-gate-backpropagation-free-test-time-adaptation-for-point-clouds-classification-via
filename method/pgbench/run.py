@@ -55,6 +55,11 @@ def evaluate(args: argparse.Namespace, device: torch.device) -> dict:
             "purge_sizes": purge_sizes,
             "synthetic_benchmark_version": "nontrivial_core_v3",
             "algorithm": "Purge-Gate with source-prototype and source-free token purging",
+            "uses_backprop_at_test": {
+                "source_only": 0.0,
+                "pg_sp": 0.0,
+                "pg_sf": 0.0,
+            },
         },
         "experiments": {},
     }

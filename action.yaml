@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim_plus
-notes: "Compact Purge-Gate reproduction is complete: the method runs end-to-end, PG-SP and PG-SF each support the core backpropagation-free token-purging claim on separate nontrivial target corruptions, scripts/evaluate.sh is artifact-only, and python validate.py --compare passes."
+notes: "Final verification passed: method/eval/scoring are ready for compact gym use; method-agnostic docs and evaluator metadata handling were cleaned up."

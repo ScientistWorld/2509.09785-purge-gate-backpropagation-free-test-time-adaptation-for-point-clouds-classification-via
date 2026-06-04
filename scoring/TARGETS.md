@@ -5,7 +5,7 @@ Optimize top-1 accuracy on:
 - `synthetic_background_cluster`
 - `synthetic_partial_dropout`
 
-For every experiment, also report the gain over `source_only` and keep `uses_backprop_at_test` at 0 for methods claiming Purge-Gate-style adaptation.
+For every experiment, also report the gain over `source_only` and keep `uses_backprop_at_test` at 0 for methods claiming backpropagation-free test-time adaptation.
 
 The canonical score file is `scoring/scores.json`, written by `scripts/evaluate.sh` from `outputs/pgbench_predictions.json`. `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` additionally produce deterministic stratified half-split diagnostics in `scoring/scores_train.json` and `scoring/scores_test.json`; these are guardrails for overfitting the compact benchmark, not separate paper targets.
 

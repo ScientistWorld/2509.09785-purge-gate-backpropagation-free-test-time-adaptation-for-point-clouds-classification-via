@@ -45,6 +45,13 @@ def _probability_metrics(labels: list[int], preds: list[int], logits: list[list[
     }
 
 
+def _uses_backprop(method: str, metadata: dict) -> float:
+    declared = metadata.get("uses_backprop_at_test", {})
+    if isinstance(declared, dict) and method in declared:
+        return float(declared[method])
+    return 0.0 if method == "source_only" else 1.0
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--predictions", default="outputs/pgbench_predictions.json")
@@ -53,6 +60,7 @@ def main() -> None:
 
     pred_path = Path(args.predictions)
     data = json.loads(pred_path.read_text())
+    metadata = data.get("metadata", {})
     scores = {"experiments": {}}
     for exp_name, exp in data["experiments"].items():
         labels = exp["labels"]
@@ -64,7 +72,7 @@ def main() -> None:
             result[method] = {
                 "top1_accuracy": acc,
                 "accuracy_gain_over_source": acc - source_acc,
-                "uses_backprop_at_test": 0.0 if method.startswith("pg_") or method == "source_only" else 1.0,
+                "uses_backprop_at_test": _uses_backprop(method, metadata),
                 "balanced_accuracy": balanced_acc,
                 "worst_class_accuracy": worst_class_acc,
             }
