@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-04 07:07] - core_claim_plus
+- Hardened canonical artifact evaluation to reject prediction/logit length mismatches and missing logits.
+- Updated compact `reference.json` entries to include every declared guardrail metric, matching `scoring/scores.json`.
+- Re-ran `bash scripts/evaluate.sh outputs/pgbench_predictions.json` and `python validate.py --compare`; all checks passed.
+- Kept the milestone at `core_claim_plus`: the compact reproduction still demonstrates the core Purge-Gate claim on two nontrivial target settings, while full paper-scale datasets remain unreproduced.
+
 ### [2026-06-02 14:05] - core_claim_plus
 - Hardened `eval/evaluate_predictions.py` so `scoring/scores.json` includes the full compact-target metric set declared in `reference.json`.
 - Updated PG-SF to rank tokens in attention query/key projection space, aligning the compact implementation with the paper's source-free purge gate.

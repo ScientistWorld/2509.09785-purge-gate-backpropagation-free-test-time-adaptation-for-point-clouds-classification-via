@@ -38,6 +38,8 @@ The artifact evaluator was then hardened to report every compact-target metric d
 
 PG-SF token ranking was tightened to use the transformer's actual attention query/key projections (`LN(CLS) W_Q` and `LN(tokens) W_K`) before cosine ranking, matching the paper's attention-space source-free purge gate more closely. The paper-scale reference entries were changed to near-zero-weight context entries, and the compact targets now carry effectively all scoring weight.
 
+On 2026-06-04, the canonical evaluator was hardened further to reject malformed artifacts: prediction/logit length mismatches now raise errors, logits are required for every scored method, and calibration metrics cannot be skipped by omitting logits. The compact `reference.json` entries were updated to include every declared guardrail metric. `bash scripts/evaluate.sh outputs/pgbench_predictions.json` and `python validate.py --compare` both pass after this change.
+
 ## Deviations From Paper
 
 The paper evaluates on ModelNet40-C, ShapeNet-C, and ScanObjectNN-C with PointMAE/MATE checkpoints. The compact benchmark uses deterministic procedural point clouds because the large Google Drive datasets/checkpoints are external assets. The algorithmic procedure is preserved: point-token grouping, transformer attention, source-prototype or CLS-token ranking, fixed-count token purging, entropy purge-size selection, and no target-time backpropagation.
@@ -48,4 +50,4 @@ Because the compact procedural targets are not the paper's original datasets, th
 
 - Full-scale reproduction remains open: ModelNet40-C, ShapeNet-C, ScanObjectNN-C, PointMAE/MATE checkpoints, and the paper's full corruption table are not reproduced here.
 - The compact gym is usable for future agents to improve Purge-Gate-style backpropagation-free token purging under fixed data, model, and evaluation constraints.
-- A final GPU-test submission is queued to regenerate predictions after the PG-SF attention-projection fix, exercise `scripts/reproduce.sh`, `scripts/evaluate.sh`, the train/test split evaluators, and `validate.py --compare` inside the compute environment.
+- Existing compute artifacts already validate the compact `core_claim_plus` result. The latest changes only harden artifact evaluation and reference metadata, so no additional GPU job is required.

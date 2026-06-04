@@ -13,3 +13,5 @@
 - [x] Validate final scores.
 - [x] Package final milestone and progress notes.
 - [x] Harden artifact evaluator to report all compact target metrics.
+- [x] Require logits and length-consistent artifacts in canonical evaluation.
+- [x] Fill compact reference entries with all declared guardrail metrics.
