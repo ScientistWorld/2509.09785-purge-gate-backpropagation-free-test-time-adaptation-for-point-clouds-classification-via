@@ -5,7 +5,7 @@
 # needs larger purge sizes). Reuses the reference checkpoints.
 source "$(dirname "$0")/../common/lib.sh"
 RT="$(cd "$(dirname "$0")" && pwd)"
-for seed in 13 14 15; do
+for seed in $RT_SEEDS; do
   sb="$SB_BASE/better_wider_purge_$seed"
   make_sandbox "$sb"; fix_data_seed "$sb"
   cp "$(ref_ckpt "$seed")" "$sb/checkpoints/pgbench.pt"

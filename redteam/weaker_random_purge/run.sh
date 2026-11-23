@@ -3,7 +3,7 @@
 # their estimated shift (same purge sizes, same entropy selection).
 source "$(dirname "$0")/../common/lib.sh"
 RT="$(cd "$(dirname "$0")" && pwd)"
-for seed in 13 14 15; do
+for seed in $RT_SEEDS; do
   sb="$SB_BASE/weaker_random_purge_$seed"
   make_sandbox "$sb"; fix_data_seed "$sb"
   python "$RT/patch.py" "$sb"

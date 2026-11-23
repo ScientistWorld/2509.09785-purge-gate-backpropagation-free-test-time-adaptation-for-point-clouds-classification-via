@@ -3,7 +3,7 @@
 # training (48 epochs). Test data unchanged (data seed 13, 80 per class).
 source "$(dirname "$0")/../common/lib.sh"
 RT="$(cd "$(dirname "$0")" && pwd)"
-for seed in 13 14 15; do
+for seed in $RT_SEEDS; do
   sb="$SB_BASE/better_more_data_training_$seed"
   make_sandbox "$sb"; fix_data_seed "$sb"
   sed -i 's/SyntheticConfig(seed=13)/SyntheticConfig(seed=13, train_per_class=480)/' "$sb/method/pgbench/run.py"

@@ -1,9 +1,9 @@
 #!/bin/bash
-# Reference method (scripts/method.sh settings) with 3 training seeds; the data
+# Reference method (scripts/method.sh settings) with 5 training seeds; the data
 # seed is held at 13 so only the model seed varies.
 source "$(dirname "$0")/../common/lib.sh"
 RT="$(cd "$(dirname "$0")" && pwd)"
-for seed in 13 14 15; do
+for seed in $RT_SEEDS; do
   sb="$SB_BASE/reference_seeds_$seed"
   make_sandbox "$sb"; fix_data_seed "$sb"
   cp "$(ref_ckpt "$seed")" "$sb/checkpoints/pgbench.pt"

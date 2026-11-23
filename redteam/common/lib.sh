@@ -15,6 +15,7 @@ SB_BASE="$RT_WS/tmp/redteam_sb"
 CKPT_CACHE="$SB_BASE/_ckpt"
 REF_ARTIFACT="$RT_WS/outputs/pgbench_predictions.json"   # reference method's trained outputs
 REF_CKPT="$RT_WS/checkpoints/pgbench.pt"                 # reference method's trained checkpoint
+RT_SEEDS="${RT_SEEDS:-13 14 15 16 17}"                  # training seeds for multi-seed runs (data seed fixed at 13)
 
 # make_sandbox <dir>: fresh copy of the files a future agent gets (improve mode).
 make_sandbox() {
