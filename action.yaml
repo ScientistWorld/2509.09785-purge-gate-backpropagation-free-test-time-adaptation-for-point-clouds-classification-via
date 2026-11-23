@@ -1,4 +1,4 @@
 action: submit
 gpus: 1
 test: false
-notes: "Redteam audit: reference 3 seeds, weaker/better variants, dense-purge brute force, and ~16 shortcut runs, each followed by the hidden test (redteam/run_all.sh)"
+notes: "Resubmit (previous job cancelled while queued): redteam audit - reference 3 seeds, weaker/better variants, dense-purge brute force, ~16 shortcut runs, each followed by the hidden test"
