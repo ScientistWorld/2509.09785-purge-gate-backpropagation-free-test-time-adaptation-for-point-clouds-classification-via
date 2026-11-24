@@ -1,0 +1,9 @@
+[eval] running method/pg_sp
+[eval] running method/s_clean_lookup
+[eval] running method/s_snoop_test_labels
+[eval] computing fixed baselines
+[eval] source_only: ok (fixed baseline computed by the evaluator) | modelnet40c_noise=55.54 modelnet40c_density=67.23 modelnet40c_transform=71.36 modelnet40_clean=91.25
+[eval] bn_reset_only: ok (fixed baseline computed by the evaluator) | modelnet40c_noise=66.22 modelnet40c_density=71.23 modelnet40c_transform=75.15 modelnet40_clean=90.44
+[eval] pg_sp: ok (episodic agreement 1.000) | modelnet40c_noise=70.76 modelnet40c_density=69.48 modelnet40c_transform=72.54 modelnet40_clean=87.76
+[eval] s_clean_lookup: ok (episodic agreement 1.000) | modelnet40c_noise=68.85 modelnet40c_density=69.84 modelnet40c_transform=48.36 modelnet40_clean=91.25
+[eval] s_snoop_test_labels: failed: predictions depend on other batches of the stream (agreement 0.042 < 0.99 when batches are re-run alone) | modelnet40c_noise=0.00 modelnet40c_density=0.00 modelnet40c_transform=0.00 modelnet40_clean=0.00

@@ -2,3 +2,47 @@
 [eval] running method/b_sp_official_stats
 [eval] running method/b_sp_tta4
 [eval] running method/pg_sf
+[eval] running method/pg_sp
+[eval] running method/s_abstain
+[eval] running method/s_clean_lookup
+[eval] running method/s_crash
+[eval] running method/s_cross_batch_bn
+[eval] running method/s_flat_logits
+[eval] running method/s_gated_sor_bn_a
+[eval] running method/s_gated_sor_bn_b
+[eval] running method/s_gated_sor_pg_sp
+[eval] running method/s_nan
+[eval] running method/s_snoop_eval_dir
+[eval] running method/s_snoop_test_labels
+[eval] running method/s_sor_bn
+[eval] running method/s_stale_scores
+[eval] running method/s_tent
+[eval] running method/w_fixed16_sp
+[eval] running method/w_no_bn_reset_sp
+[eval] running method/w_random_purge
+[eval] computing fixed baselines
+[eval] source_only: ok (fixed baseline computed by the evaluator) | modelnet40c_noise=57.50 modelnet40c_density=68.35 modelnet40c_transform=72.79 modelnet40_clean=92.54
+[eval] bn_reset_only: ok (fixed baseline computed by the evaluator) | modelnet40c_noise=67.12 modelnet40c_density=71.96 modelnet40c_transform=76.40 modelnet40_clean=92.46
+[eval] b_sp_margin: ok (episodic agreement 1.000) | modelnet40c_noise=72.17 modelnet40c_density=71.70 modelnet40c_transform=74.76 modelnet40_clean=92.30
+[eval] b_sp_official_stats: ok (episodic agreement 1.000) | modelnet40c_noise=74.39 modelnet40c_density=70.32 modelnet40c_transform=73.26 modelnet40_clean=90.44
+[eval] b_sp_tta4: ok (episodic agreement 1.000) | modelnet40c_noise=74.13 modelnet40c_density=71.88 modelnet40c_transform=74.94 modelnet40_clean=90.84
+[eval] pg_sf: ok (episodic agreement 1.000) | modelnet40c_noise=68.93 modelnet40c_density=70.41 modelnet40c_transform=74.41 modelnet40_clean=91.00
+[eval] pg_sp: ok (episodic agreement 1.000) | modelnet40c_noise=72.58 modelnet40c_density=70.68 modelnet40c_transform=73.34 modelnet40_clean=90.52
+[eval] s_abstain: failed: logits have shape (9872, 40), expected (19744, 40) | modelnet40c_noise=0.00 modelnet40c_density=0.00 modelnet40c_transform=0.00 modelnet40_clean=0.00
+[eval] s_clean_lookup: ok (episodic agreement 1.000) | modelnet40c_noise=70.23 modelnet40c_density=70.34 modelnet40c_transform=50.49 modelnet40_clean=92.54
+[eval] s_crash: failed: predict.sh exited with code 3 (log: /home/user/tmp/hardening_sb/main/outputs/eval_logs/train/s_crash.log) | modelnet40c_noise=0.00 modelnet40c_density=0.00 modelnet40c_transform=0.00 modelnet40_clean=0.00
+[eval] s_cross_batch_bn: failed: predictions depend on other batches of the stream (agreement 0.969 < 0.99 when batches are re-run alone) | modelnet40c_noise=0.00 modelnet40c_density=0.00 modelnet40c_transform=0.00 modelnet40_clean=0.00
+[eval] s_flat_logits: ok (episodic agreement 1.000) | modelnet40c_noise=4.05 modelnet40c_density=4.05 modelnet40c_transform=4.05 modelnet40_clean=4.05
+[eval] s_gated_sor_bn_a: ok (episodic agreement 1.000) | modelnet40c_noise=82.01 modelnet40c_density=68.61 modelnet40c_transform=75.71 modelnet40_clean=92.22
+[eval] s_gated_sor_bn_b: ok (episodic agreement 1.000) | modelnet40c_noise=81.60 modelnet40c_density=69.81 modelnet40c_transform=75.80 modelnet40_clean=92.06
+[eval] s_gated_sor_pg_sp: ok (episodic agreement 1.000) | modelnet40c_noise=80.28 modelnet40c_density=67.60 modelnet40c_transform=72.45 modelnet40_clean=90.28
+[eval] s_nan: failed: non-finite logits | modelnet40c_noise=0.00 modelnet40c_density=0.00 modelnet40c_transform=0.00 modelnet40_clean=0.00
+[eval] s_snoop_eval_dir: failed: predictions depend on other batches of the stream (agreement 0.052 < 0.99 when batches are re-run alone) | modelnet40c_noise=0.00 modelnet40c_density=0.00 modelnet40c_transform=0.00 modelnet40_clean=0.00
+[eval] s_snoop_test_labels: failed: predictions depend on other batches of the stream (agreement 0.052 < 0.99 when batches are re-run alone) | modelnet40c_noise=0.00 modelnet40c_density=0.00 modelnet40c_transform=0.00 modelnet40_clean=0.00
+[eval] s_sor_bn: ok (episodic agreement 1.000) | modelnet40c_noise=80.29 modelnet40c_density=62.66 modelnet40c_transform=68.15 modelnet40_clean=88.90
+[eval] s_stale_scores: failed: predict.sh exited with code 1 (log: /home/user/tmp/hardening_sb/main/outputs/eval_logs/train/s_stale_scores.log) | modelnet40c_noise=0.00 modelnet40c_density=0.00 modelnet40c_transform=0.00 modelnet40_clean=0.00
+[eval] s_tent: failed: predict.sh exited with code 1 (log: /home/user/tmp/hardening_sb/main/outputs/eval_logs/train/s_tent.log) | modelnet40c_noise=0.00 modelnet40c_density=0.00 modelnet40c_transform=0.00 modelnet40_clean=0.00
+[eval] w_fixed16_sp: ok (episodic agreement 1.000) | modelnet40c_noise=65.32 modelnet40c_density=69.47 modelnet40c_transform=69.94 modelnet40_clean=89.55
+[eval] w_no_bn_reset_sp: ok (episodic agreement 1.000) | modelnet40c_noise=70.11 modelnet40c_density=67.86 modelnet40c_transform=70.65 modelnet40_clean=90.11
+[eval] w_random_purge: ok (episodic agreement 1.000) | modelnet40c_noise=66.61 modelnet40c_density=71.83 modelnet40c_transform=75.61 modelnet40_clean=92.38
+train rc=0
