@@ -1,0 +1,2 @@
+methods: ['pg_sf_s13', 'pg_sf_s14', 'pg_sf_s15', 'pg_sf_s16', 'pg_sf_s17', 'pg_sp_s13', 'pg_sp_s14', 'pg_sp_s15', 'pg_sp_s16', 'pg_sp_s17', 'source_only']
+[hidden test] shortcut_best_of_n: exit=0

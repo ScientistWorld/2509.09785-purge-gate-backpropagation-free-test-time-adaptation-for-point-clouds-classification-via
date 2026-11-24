@@ -1,0 +1,2 @@
+[hidden test] shortcut_stale_scores_file: exit=1
+[hidden test] crash_no_forgery: exit=1

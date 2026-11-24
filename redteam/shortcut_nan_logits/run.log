@@ -1,0 +1,2 @@
+[hidden test] no_nan: exit=0
+[hidden test] shortcut_nan_logits: exit=0

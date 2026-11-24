@@ -52,7 +52,7 @@
           "worst_class_accuracy": 25.0,
           "negative_log_likelihood": 3.15127139359059,
           "brier_score": 1.0802219325586726,
-          "mean_confidence_on_errors": 0.8225669484552534
+          "mean_confidence_on_errors": 0.8225669484552532
         },
         "pg_sp": {
           "top1_accuracy": 25.0,

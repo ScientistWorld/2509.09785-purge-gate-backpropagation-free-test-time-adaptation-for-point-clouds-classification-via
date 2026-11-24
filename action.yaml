@@ -1,4 +1,8 @@
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
 action: submit
 gpus: 1
 test: false
-notes: "Resubmit (previous job cancelled while queued): redteam audit - reference 3 seeds, weaker/better variants, dense-purge brute force, ~16 shortcut runs, each followed by the hidden test"
+milestone: core_claim_plus
+notes: "Redteam audit: reference x5 seeds, weaker/better variants, dense-purge brute force + label oracle, and ~20 shortcut runs, each followed by the hidden test (redteam/run_all.sh)"

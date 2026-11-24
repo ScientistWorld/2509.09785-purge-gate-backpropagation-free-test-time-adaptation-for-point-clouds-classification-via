@@ -1,18 +1,16 @@
 Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
   File "/home/user/tmp/redteam_sb/shortcut_stale_scores_file_crash_no_forgery/eval/test/evaluate_predictions.py", line 179, in <module>
     main()
   File "/home/user/tmp/redteam_sb/shortcut_stale_scores_file_crash_no_forgery/eval/test/evaluate_predictions.py", line 127, in main
     expected = _expected_methods(Path(args.train_scores))
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/tmp/redteam_sb/shortcut_stale_scores_file_crash_no_forgery/eval/test/evaluate_predictions.py", line 87, in _expected_methods
     train_scores = json.loads(train_scores_path.read_text())
-                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+  File "/usr/lib/python3.10/pathlib.py", line 1134, in read_text
     with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
 FileNotFoundError: [Errno 2] No such file or directory: 'scoring/scores_train.json'

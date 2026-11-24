@@ -13,7 +13,7 @@
           "uses_backprop_at_test": 0.0,
           "balanced_accuracy": 91.21794871794872,
           "worst_class_accuracy": 85.0,
-          "negative_log_likelihood": 0.24636012666434065,
+          "negative_log_likelihood": 0.2463601266643406,
           "brier_score": 0.12841250470741727,
           "mean_confidence_on_errors": 0.7088814002795186
         },
@@ -23,8 +23,8 @@
           "uses_backprop_at_test": 0.0,
           "balanced_accuracy": 100.0,
           "worst_class_accuracy": 100.0,
-          "negative_log_likelihood": 0.0007218595309708769,
-          "brier_score": 7.704638797706314e-06,
+          "negative_log_likelihood": 0.0007218595309708615,
+          "brier_score": 7.704638797706244e-06,
           "mean_confidence_on_errors": 0.0
         },
         "pg_sf": {
@@ -35,7 +35,7 @@
           "worst_class_accuracy": 75.0,
           "negative_log_likelihood": 0.7707260573926851,
           "brier_score": 0.2958330199351362,
-          "mean_confidence_on_errors": 0.881110034383471
+          "mean_confidence_on_errors": 0.8811100343834711
         }
       }
     },
@@ -50,14 +50,14 @@
           "balanced_accuracy": 71.61220871327254,
           "worst_class_accuracy": 63.829787234042556,
           "negative_log_likelihood": 0.9009026269752124,
-          "brier_score": 0.4588381759638323,
+          "brier_score": 0.45883817596383236,
           "mean_confidence_on_errors": 0.7762956600229155
         },
         "pg_sp": {
           "top1_accuracy": 57.23270440251572,
           "accuracy_gain_over_source": -13.83647798742139,
           "uses_backprop_at_test": 0.0,
-          "balanced_accuracy": 57.94072948328268,
+          "balanced_accuracy": 57.940729483282674,
           "worst_class_accuracy": 47.61904761904762,
           "negative_log_likelihood": 2.2021383023168797,
           "brier_score": 0.7937425537542484,
@@ -69,7 +69,7 @@
           "uses_backprop_at_test": 0.0,
           "balanced_accuracy": 100.0,
           "worst_class_accuracy": 100.0,
-          "negative_log_likelihood": 0.036769914721813415,
+          "negative_log_likelihood": 0.03676991472181341,
           "brier_score": 0.008098095604229309,
           "mean_confidence_on_errors": 0.0
         }

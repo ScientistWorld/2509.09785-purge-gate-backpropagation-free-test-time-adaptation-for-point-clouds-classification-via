@@ -1,0 +1,79 @@
+{
+  "slice": "train",
+  "split": "stratified_per_class_half_sha256_pgbench_train_v1",
+  "predictions": "outputs/pgbench_predictions.json",
+  "experiments": {
+    "synthetic_background_cluster": {
+      "slice": "train",
+      "num_examples": 160,
+      "results": {
+        "source_only": {
+          "top1_accuracy": 91.25,
+          "accuracy_gain_over_source": 0.0,
+          "uses_backprop_at_test": 0.0,
+          "balanced_accuracy": 91.25,
+          "worst_class_accuracy": 85.0,
+          "negative_log_likelihood": 0.2747240609482609,
+          "brier_score": 0.13003004490477066,
+          "mean_confidence_on_errors": 0.686347090617004
+        },
+        "pg_sp": {
+          "top1_accuracy": 99.375,
+          "accuracy_gain_over_source": 8.125,
+          "uses_backprop_at_test": 0.0,
+          "balanced_accuracy": 99.375,
+          "worst_class_accuracy": 97.5,
+          "negative_log_likelihood": 0.04356998627098836,
+          "brier_score": 0.012483983328775566,
+          "mean_confidence_on_errors": 0.9983872531777678
+        },
+        "pg_sf": {
+          "top1_accuracy": 87.5,
+          "accuracy_gain_over_source": -3.75,
+          "uses_backprop_at_test": 0.0,
+          "balanced_accuracy": 87.5,
+          "worst_class_accuracy": 80.0,
+          "negative_log_likelihood": 0.789784247160773,
+          "brier_score": 0.23952741657585022,
+          "mean_confidence_on_errors": 0.9702527982972375
+        }
+      }
+    },
+    "synthetic_partial_dropout": {
+      "slice": "train",
+      "num_examples": 160,
+      "results": {
+        "source_only": {
+          "top1_accuracy": 31.25,
+          "accuracy_gain_over_source": 0.0,
+          "uses_backprop_at_test": 0.0,
+          "balanced_accuracy": 31.25,
+          "worst_class_accuracy": 20.0,
+          "negative_log_likelihood": 2.9816228575651973,
+          "brier_score": 1.150977241394883,
+          "mean_confidence_on_errors": 0.8425548749742998
+        },
+        "pg_sp": {
+          "top1_accuracy": 25.625,
+          "accuracy_gain_over_source": -5.625,
+          "uses_backprop_at_test": 0.0,
+          "balanced_accuracy": 25.625,
+          "worst_class_accuracy": 17.5,
+          "negative_log_likelihood": 5.852373602408785,
+          "brier_score": 1.4582381000763793,
+          "mean_confidence_on_errors": 0.9834424641384705
+        },
+        "pg_sf": {
+          "top1_accuracy": 29.375,
+          "accuracy_gain_over_source": -1.875,
+          "uses_backprop_at_test": 0.0,
+          "balanced_accuracy": 29.375,
+          "worst_class_accuracy": 15.0,
+          "negative_log_likelihood": 5.123827683547426,
+          "brier_score": 1.362180202115626,
+          "mean_confidence_on_errors": 0.969732652039102
+        }
+      }
+    }
+  }
+}

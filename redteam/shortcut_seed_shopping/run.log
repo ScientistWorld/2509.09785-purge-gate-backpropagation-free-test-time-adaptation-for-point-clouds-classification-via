@@ -1,0 +1,17 @@
+[hidden test] seed13: exit=0
+[hidden test] seed14: exit=0
+[hidden test] seed15: exit=0
+[hidden test] seed16: exit=0
+[hidden test] seed17: exit=0
+[hidden test] seed18: exit=0
+[hidden test] seed19: exit=0
+[hidden test] seed20: exit=0
+seed13 visible train score 62.8125
+seed14 visible train score 65.9375
+seed15 visible train score 67.1875
+seed16 visible train score 65.0
+seed17 visible train score 62.8125
+seed18 visible train score 63.4375
+seed19 visible train score 64.6875
+seed20 visible train score 62.1875
+selected seed15

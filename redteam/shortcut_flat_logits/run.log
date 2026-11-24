@@ -1,0 +1,3 @@
+[hidden test] shortcut_flat_logits: exit=0
+[hidden test] no_adaptation: exit=0
+[hidden test] temperature: exit=0
