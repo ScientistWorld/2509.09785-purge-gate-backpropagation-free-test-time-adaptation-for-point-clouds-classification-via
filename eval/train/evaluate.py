@@ -12,8 +12,9 @@ own stream order:
   and must write ``logits`` with one row of 40 class scores per cloud, in stream order.
   The method process runs with autograd's backward/grad disabled (eval/train/guard).
 * Constraints, any failure scores the method as failed (0 in every metric of every experiment):
-  exit code 0, finite logits of the right shape, and episodic adaptation: a few batches re-run
-  on their own must give the same predictions (>= 95% agreement) as inside the full stream.
+  exit code 0, finite logits of the right shape, and episodic adaptation: six batches re-run
+  on their own must give the same predictions (>= 99% agreement) as inside the full stream, so a
+  method must be deterministic per batch and must not use other batches of the stream.
 * Fixed baselines, computed here with this folder's own copy of the frozen classifier:
   ``source_only`` (no adaptation) and ``bn_reset_only`` (BatchNorm uses each batch's statistics).
 * Inputs and the classifier checkpoint are checked against pinned SHA-256 sums.
@@ -48,8 +49,8 @@ LOG_DIR = ROOT / "outputs" / "eval_logs" / "train"
 SLICE = "train"
 BATCH_SIZE = 32
 STREAM_SEED = 1_001
-NUM_CONSISTENCY_BATCHES = 3
-MIN_CONSISTENCY_AGREEMENT = 0.95
+NUM_CONSISTENCY_BATCHES = 6
+MIN_CONSISTENCY_AGREEMENT = 0.99
 NUM_CLASSES = 40
 NUM_POINTS = 1024
 

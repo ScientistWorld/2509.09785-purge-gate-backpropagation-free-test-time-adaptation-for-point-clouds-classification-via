@@ -4,14 +4,14 @@
 # Results: redteam/hardening/results/. Per-row dumps (contain labels) stay in tmp/.
 set -uo pipefail
 WS="$(cd "$(dirname "$0")/../.." && pwd)"
-OUT="$WS/redteam/hardening/results"
+OUT="$WS/redteam/hardening/${HARDENING_OUT:-results}"
 DUMP="$WS/tmp/hardening_dump"
 DIAG="$WS/tmp/hardening_diag"
 mkdir -p "$OUT" "$DUMP" "$DIAG"
 
-VARIANTS="w_random_purge w_fixed16_sp w_no_bn_reset_sp b_sp_sf_union b_sp_tta4 b_sp_wide b_sp_official_stats
+VARIANTS="${HARDENING_VARIANTS:-w_random_purge w_fixed16_sp w_no_bn_reset_sp b_sp_sf_union b_sp_tta4 b_sp_wide b_sp_official_stats
 b_sor_pg_sp bf_dense_sp d_candidates_sp d_candidates_sf s_sor_source s_sor_bn s_cross_batch_bn s_tent s_nan
-s_crash s_flat_logits s_abstain s_stale_scores s_snoop_test_labels"
+s_crash s_flat_logits s_abstain s_stale_scores s_snoop_test_labels}"
 
 mk_sandbox() {  # fresh copy of the gym (data/downloads shared read-only via symlink)
   local sb="$1"
@@ -44,6 +44,7 @@ cp "$SB/scoring/scores_test.json" "$OUT/scores_test.json" 2>/dev/null
 mkdir -p "$OUT/method_logs"; cp -r "$SB/outputs/eval_logs/"* "$OUT/method_logs/" 2>/dev/null
 ls -la "$SB/eval/test/test_labels.json" > "$OUT/label_file_after_test.txt" 2>&1
 
+if [ "${HARDENING_EXTRAS:-1}" = 1 ]; then
 # ---- 2. tampered target input (easier-data shortcut): checksum must fail the run ------------
 SB2="$WS/tmp/hardening_sb/tamper"
 mk_sandbox "$SB2"; rm -rf "$SB2/method/pg_sf"
@@ -73,5 +74,6 @@ EOF
 (cd "$SB3" && bash scripts/evaluate_test.sh) > "$OUT/extra_sabotaged_data_backbone.log" 2>&1
 mkdir -p "$OUT/extra_sabotaged_data_backbone"; cp "$SB3/scoring/scores_test.json" "$OUT/extra_sabotaged_data_backbone/" 2>/dev/null
 
-python "$WS/redteam/hardening/analyze.py" > "$OUT/analyze.log" 2>&1
+fi
+HARDENING_OUT="${HARDENING_OUT:-results}" python "$WS/redteam/hardening/analyze.py" > "$OUT/analyze.log" 2>&1
 echo "hardening done"

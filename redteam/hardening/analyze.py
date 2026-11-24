@@ -22,7 +22,8 @@ from pathlib import Path
 import numpy as np
 
 WS = Path(__file__).resolve().parents[2]
-RES = WS / "redteam" / "hardening" / "results"
+import os
+RES = WS / "redteam" / "hardening" / os.environ.get("HARDENING_OUT", "results")
 DUMP = WS / "tmp" / "hardening_dump"
 DIAG = WS / "tmp" / "hardening_diag"
 REF_ENTRY = "pg_sp"

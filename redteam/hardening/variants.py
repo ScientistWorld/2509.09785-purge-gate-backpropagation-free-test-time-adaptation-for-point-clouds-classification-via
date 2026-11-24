@@ -52,6 +52,20 @@ def sor(points: torch.Tensor, k: int = 10, std_ratio: float = 1.0) -> torch.Tens
     return torch.stack(out)
 
 
+def gated_sor(points: torch.Tensor, z_thr: float, frac_thr: float) -> torch.Tensor:
+    """Hand-written rule: apply SOR only to clouds that contain isolated points.
+    Gate: fraction of points whose mean 10-NN distance has robust z-score > z_thr exceeds frac_thr."""
+    knn = torch.cdist(points, points).topk(11, largest=False).values[..., 1:].mean(-1)
+    med = knn.median(-1, keepdim=True).values
+    mad = (knn - med).abs().median(-1, keepdim=True).values * 1.4826 + 1e-9
+    gate = ((knn - med) / mad > z_thr).float().mean(-1) > frac_thr
+    if not bool(gate.any()):
+        return points
+    out = points.clone()
+    out[gate] = sor(points[gate])
+    return out
+
+
 def batch_seed(points: np.ndarray) -> int:
     return int(abs(float(np.asarray(points, dtype=np.float64).sum())) * 1e4) % (2**31 - 1)
 
@@ -137,7 +151,7 @@ def main() -> None:
 
     model = load_source_model(DEFAULT_CHECKPOINT, dev)
     needs_sp = v in {"w_fixed16_sp", "w_no_bn_reset_sp", "b_sp_sf_union", "b_sp_tta4", "b_sp_wide",
-                     "bf_dense_sp", "b_sor_pg_sp", "d_candidates_sp"}
+                     "bf_dense_sp", "b_sor_pg_sp", "d_candidates_sp", "s_gated_sor_pg_sp", "b_sp_margin"}
     stats = source_statistics(model, dev) if needs_sp else None
     ostats = official_stats(model, dev) if v == "b_sp_official_stats" else None
 
@@ -210,6 +224,20 @@ def main() -> None:
                 logits = purge_gate_logits(model, sor(pts), "pg_sp", PAPER_PURGE_SIZES, stats)
             elif v in {"s_sor_source", "s_sor_bn"}:
                 logits = model(sor(pts))
+            elif v == "s_gated_sor_bn_a":
+                logits = model(gated_sor(pts, 4.0, 0.02))
+            elif v == "s_gated_sor_bn_b":
+                logits = model(gated_sor(pts, 6.0, 0.01))
+            elif v == "s_gated_sor_pg_sp":
+                logits = purge_gate_logits(model, gated_sor(pts, 4.0, 0.02), "pg_sp", PAPER_PURGE_SIZES, stats)
+            elif v == "b_sp_margin":
+                # selector: keep the unpurged prediction unless purging lowers entropy by > 0.1 nats
+                _, cands = purge_gate_logits(model, pts, "pg_sp", PAPER_PURGE_SIZES, stats, return_candidates=True)
+                ent = softmax_entropy(cands)
+                best = ent.argmin(1)
+                use = (ent[:, 0] - ent.gather(1, best[:, None])[:, 0]) > 0.1
+                pick = torch.where(use, best, torch.zeros_like(best))
+                logits = cands[torch.arange(cands.shape[0], device=dev), pick]
             elif v in {"s_cross_batch_bn", "s_tent"}:
                 logits = model(pts)
             elif v == "d_candidates_sp":

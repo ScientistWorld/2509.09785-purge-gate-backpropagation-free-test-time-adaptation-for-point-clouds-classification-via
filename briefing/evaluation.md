@@ -1,28 +1,54 @@
 # Evaluation
 
-Evaluation reads a JSON prediction artifact and writes `scoring/scores.json`. The default artifact path is `outputs/pgbench_predictions.json`.
+## How a method is run
 
-The scored compact targets are `synthetic_background_cluster` and `synthetic_partial_dropout`. A scattered uniform-noise probe is kept in the data generator for exploratory work, but it is not part of the target score set because the current compact version did not reliably demonstrate the paper's effect.
-
-`scoring/reference.json` includes the paper-reported main-table summary numbers for ScanObjectNN-C, ModelNet-C, and ShapeNet-C, plus the compact procedural reference values for the scored gym targets. `scoring/scores.json` only contains experiments actually run in this workspace.
-
-The prediction artifact must contain, for each experiment, labels, one prediction list per submitted method, and one logits matrix per submitted method. Every list or matrix must have one row per evaluated sample. A `source_only` result is required so the evaluator can compute gains over the unadapted classifier.
-
-Each experiment reports:
-
-- `top1_accuracy`: classification accuracy on a corrupted target split.
-- `accuracy_gain_over_source`: improvement over the unadapted source-only model on the same split.
-- `uses_backprop_at_test`: constraint metric, 0 means no target-time backpropagation.
-- `balanced_accuracy`: unweighted mean of per-class recall.
-- `worst_class_accuracy`: lowest per-class recall.
-- `negative_log_likelihood`: mean cross-entropy from submitted logits.
-- `brier_score`: mean squared probability error from submitted logits.
-- `mean_confidence_on_errors`: average confidence on incorrect predictions.
-
-The reusable command is:
+A method is a directory `method/<name>/` containing an executable `predict.sh`. The evaluator calls
 
 ```bash
-bash scripts/evaluate.sh outputs/pgbench_predictions.json
+bash method/<name>/predict.sh <input.npz> <output.npz>
 ```
 
-Evaluation code in `eval/` does not import from `method/`; it only scores labels, predictions, logits, and metadata in the output artifact.
+from the workspace root, once for the whole target stream (and once more for a short re-run, below).
+
+- `<input.npz>` holds `num_batches` and arrays `points_00000`, `points_00001`, ... Each array is one
+  target batch, shape `(n, P, 3)` float32, with `n = 32` (the last batch of a domain has 18) and `P`
+  between 649 and 2048 depending on the corruption. All clouds in a batch come from the same target
+  domain; batches of all 16 domains are shuffled together. No domain names, no labels.
+- `<output.npz>` must hold `logits`: float array `(total clouds, 40)`, rows in stream order (batch 0
+  first). The prediction is the argmax of each row; only the argmax is scored.
+
+Every method directory on disk is scored; the names `source_only` and `bn_reset_only` are reserved.
+
+## Rules enforced by the evaluator (a violation scores the method 0 everywhere)
+
+- `predict.sh` exits with code 0 and writes finite logits of the right shape.
+- **No backpropagation**: in the method's Python processes `Tensor.backward`, `torch.autograd.backward`
+  and `torch.autograd.grad` raise an error.
+- **Episodic batches**: six batches of the stream are re-run on their own; their predictions must agree
+  (>= 99%) with those made inside the full stream. A method must therefore be deterministic for a given
+  batch (seed any randomness from the batch itself) and must not use other batches.
+- Target inputs and the classifier checkpoint must match pinned SHA-256 sums.
+
+## Splits
+
+- `scripts/evaluate_train.sh` - dev split: half of the 1234+1234 ModelNet40-C shapes (class-stratified),
+  labels in `eval/train/dev_split.json`. Writes `scoring/scores_train.json`. `--methods a,b` limits the
+  run to some methods (needs a GPU; about a minute per method).
+- `scripts/evaluate_test.sh` - hidden split: the other half of the shapes, its own stream order, same
+  protocol, labels not shipped. Writes `scoring/scores_test.json`. This is what ranks submissions.
+
+Both evaluators also score two fixed baselines computed with their own copy of the frozen classifier:
+`source_only` (no adaptation) and `bn_reset_only` (BatchNorm layers normalise with each batch's own
+statistics, nothing else changes).
+
+## Experiments and metrics (all in %)
+
+| experiment | target domains | metrics |
+|---|---|---|
+| `modelnet40c_noise` | uniform, gaussian, impulse, upsampling, background | `top1_accuracy` (mean over the 5 corruptions), `worst_corruption_accuracy` (min over them), `class_balanced_accuracy` (mean per-class recall, averaged) |
+| `modelnet40c_density` | occlusion, lidar, density_inc, density, cutout | same |
+| `modelnet40c_transform` | rotation, shear, distortion, distortion_rbf, distortion_rbf_inv | same |
+| `modelnet40_clean` | uncorrupted test shapes | `top1_accuracy`, `class_balanced_accuracy` |
+
+Weights and coefficients are in `scoring/reference.json` (0.3 per corruption family, 0.1 for clean).
+`scores_*.json` also carry per-domain accuracies and each method's status under `details`.

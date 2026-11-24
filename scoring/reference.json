@@ -353,18 +353,24 @@
       },
       "results": {
         "source_only": {
-          "type": "baseline"
+          "type": "baseline",
+          "top1_accuracy": 91.248,
+          "class_balanced_accuracy": 87.771
         },
         "bn_reset_only": {
-          "type": "baseline"
+          "type": "baseline",
+          "top1_accuracy": 90.438,
+          "class_balanced_accuracy": 86.821
         },
         "pg_sp": {
           "type": "proposed",
-          "top1_accuracy": 90.0
+          "top1_accuracy": 87.763,
+          "class_balanced_accuracy": 84.264
         },
         "pg_sf": {
           "type": "proposed",
-          "top1_accuracy": 90.0
+          "top1_accuracy": 88.736,
+          "class_balanced_accuracy": 85.864
         }
       }
     }
