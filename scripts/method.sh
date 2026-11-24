@@ -1,11 +1,6 @@
 #!/bin/bash
+# Reference method (Purge-Gate PG-SP and PG-SF) scored on the dev split. No training is involved:
+# the source classifier is frozen; PG-SP's source statistics are computed on first use and cached.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-
-python -m method.pgbench.run \
-  --mode reproduce \
-  --checkpoint checkpoints/pgbench.pt \
-  --output outputs/pgbench_predictions.json \
-  --epochs "${EPOCHS:-24}" \
-  --batch-size "${BATCH_SIZE:-32}" \
-  --purge-sizes "${PURGE_SIZES:-0,2,4,8,12,16}"
+bash scripts/evaluate_train.sh --methods pg_sp,pg_sf

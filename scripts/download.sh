@@ -1,11 +1,40 @@
 #!/bin/bash
+# Fetches every external artifact this gym needs into data/downloads/ (idempotent).
+#   * Point-MAE ModelNet40 classifier (the frozen source model)       ~265 MB
+#   * ModelNet40 (HDF5, 2048 pts) - only the training split is kept    ~435 MB download
+#   * ModelNet40-C (Sun et al. 2022) - clean + 15 corruptions, sev. 5 ~2.0 GB download, ~470 MB kept
+# Disk after extraction: ~1.1 GB. Target labels are never written to data/: the archives are
+# deleted after extraction and the target shapes' labels live in the evaluators only.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+DL=data/downloads
+mkdir -p "$DL/point_mae" "$DL/raw"
 
-# Estimated download size: 0 GB for the compact procedural benchmark.
-# Estimated disk usage after extraction: 0 GB.
-#
-# The compact benchmark is fully procedural; the required source and target data
-# are generated deterministically by data/synthetic_pg.py.
-mkdir -p data/downloads
-echo "No downloads required for the procedural point-cloud adaptation benchmark."
+fetch() {  # fetch <url> <dest>
+  if [ ! -s "$2" ]; then
+    echo "downloading $1"
+    curl -fL --retry 5 --retry-delay 10 -o "$2.part" "$1"
+    mv "$2.part" "$2"
+  fi
+}
+
+# 1. Frozen source classifier: Point-MAE fine-tuned on ModelNet40 (1k points).
+fetch https://github.com/Pang-Yatian/Point-MAE/releases/download/main/modelnet_1k.pth \
+      "$DL/point_mae/modelnet_1k.pth"
+
+# 2. Source-domain data: ModelNet40 training split (HDF5, 2048 points/shape).
+if [ ! -s "$DL/modelnet40_ply_hdf5_2048/ply_data_train4.h5" ]; then
+  fetch https://huggingface.co/datasets/Msun/modelnet40/resolve/main/modelnet40_ply_hdf5_2048.zip \
+        "$DL/raw/modelnet40_ply_hdf5_2048.zip"
+  python3 -I data/prepare_modelnet40.py extract-train "$DL/raw/modelnet40_ply_hdf5_2048.zip"
+fi
+
+# 3. Target-domain inputs: ModelNet40-C, clean + 15 corruptions at severity 5 (no labels kept).
+if [ ! -s "$DL/modelnet40_c/lidar.npy" ] || [ ! -s "$DL/modelnet40_c/clean.npy" ]; then
+  fetch "https://zenodo.org/records/6017834/files/modelnet40_c.zip?download=1" "$DL/raw/modelnet40_c.zip"
+  python3 -I data/prepare_modelnet40.py extract-targets "$DL/raw/modelnet40_c.zip"
+fi
+
+rm -rf "$DL/raw"
+echo "data/downloads ready:"
+du -sh "$DL"/* 2>/dev/null || true

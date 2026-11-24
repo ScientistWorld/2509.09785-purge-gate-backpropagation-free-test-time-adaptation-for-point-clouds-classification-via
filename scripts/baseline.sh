@@ -1,11 +1,5 @@
 #!/bin/bash
+# Fixed baselines only (no method run): source_only and bn_reset_only on the dev split.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-
-python -m method.pgbench.run \
-  --mode reproduce \
-  --checkpoint checkpoints/pgbench.pt \
-  --output outputs/pgbench_predictions.json \
-  --epochs "${EPOCHS:-24}" \
-  --batch-size "${BATCH_SIZE:-32}" \
-  --purge-sizes "0"
+bash scripts/evaluate_train.sh --methods ""
