@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/user/redteam/hardening/analyze.py", line 170, in <module>
+    sys.exit(main())
+  File "/home/user/redteam/hardening/analyze.py", line 135, in main
+    rows[e]["mean15_top1"] = float(np.mean([sb["details"]["per_domain_top1_accuracy"].get(e, {}).get(c, 0.0) for c in CORRUPTIONS]))
+  File "/home/user/redteam/hardening/analyze.py", line 135, in <listcomp>
+    rows[e]["mean15_top1"] = float(np.mean([sb["details"]["per_domain_top1_accuracy"].get(e, {}).get(c, 0.0) for c in CORRUPTIONS]))
+KeyError: 'per_domain_top1_accuracy'
