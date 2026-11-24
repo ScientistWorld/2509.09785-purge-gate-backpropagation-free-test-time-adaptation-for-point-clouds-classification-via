@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Rebuilt gym on ModelNet40-C + frozen Point-MAE: reference PG-SP/PG-SF dev+hidden-test evaluation alone, then hardening harness (weaker/better/brute-force/shortcut variants through the real evaluators)."
+notes: "Rerun after fixing /tmp space (stream files now under outputs/): reference PG-SP/PG-SF dev+hidden test alone, then hardening harness."

@@ -1,0 +1,5 @@
+[eval] running method/pg_sp
+[eval] computing fixed baselines
+[eval] source_only: ok (fixed baseline computed by the evaluator) | modelnet40c_noise=55.54 modelnet40c_density=67.23 modelnet40c_transform=71.36 modelnet40_clean=91.25
+[eval] bn_reset_only: ok (fixed baseline computed by the evaluator) | modelnet40c_noise=66.22 modelnet40c_density=71.23 modelnet40c_transform=75.15 modelnet40_clean=90.44
+[eval] pg_sp: ok (episodic agreement 1.000) | modelnet40c_noise=0.66 modelnet40c_density=1.04 modelnet40c_transform=0.70 modelnet40_clean=0.16

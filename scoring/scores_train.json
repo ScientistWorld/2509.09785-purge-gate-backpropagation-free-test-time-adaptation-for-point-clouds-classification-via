@@ -14,24 +14,24 @@
       "num_examples": 6170,
       "results": {
         "source_only": {
-          "top1_accuracy": 0.0,
-          "worst_corruption_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 57.504051863857384,
+          "worst_corruption_accuracy": 17.01782820097245,
+          "class_balanced_accuracy": 52.927441860465116
         },
         "bn_reset_only": {
-          "top1_accuracy": 0.0,
-          "worst_corruption_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 67.11507293354943,
+          "worst_corruption_accuracy": 25.44570502431118,
+          "class_balanced_accuracy": 61.90581395348837
         },
         "pg_sf": {
-          "top1_accuracy": 0.0,
-          "worst_corruption_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 68.93030794165315,
+          "worst_corruption_accuracy": 42.706645056726096,
+          "class_balanced_accuracy": 63.11372093023256
         },
         "pg_sp": {
-          "top1_accuracy": 0.0,
-          "worst_corruption_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 72.57698541329012,
+          "worst_corruption_accuracy": 53.80875202593193,
+          "class_balanced_accuracy": 66.98976744186047
         }
       }
     },
@@ -46,24 +46,24 @@
       "num_examples": 6170,
       "results": {
         "source_only": {
-          "top1_accuracy": 0.0,
-          "worst_corruption_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 68.34683954619125,
+          "worst_corruption_accuracy": 32.49594813614263,
+          "class_balanced_accuracy": 67.37837209302326
         },
         "bn_reset_only": {
-          "top1_accuracy": 0.0,
-          "worst_corruption_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 71.96110210696921,
+          "worst_corruption_accuracy": 44.16531604538088,
+          "class_balanced_accuracy": 70.33395348837209
         },
         "pg_sf": {
-          "top1_accuracy": 0.0,
-          "worst_corruption_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 70.40518638573744,
+          "worst_corruption_accuracy": 43.51701782820097,
+          "class_balanced_accuracy": 69.28255813953487
         },
         "pg_sp": {
-          "top1_accuracy": 0.0,
-          "worst_corruption_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 70.68071312803889,
+          "worst_corruption_accuracy": 42.86871961102107,
+          "class_balanced_accuracy": 69.5753488372093
         }
       }
     },
@@ -78,24 +78,24 @@
       "num_examples": 6170,
       "results": {
         "source_only": {
-          "top1_accuracy": 0.0,
-          "worst_corruption_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 72.78768233387358,
+          "worst_corruption_accuracy": 47.730956239870345,
+          "class_balanced_accuracy": 69.57325581395348
         },
         "bn_reset_only": {
-          "top1_accuracy": 0.0,
-          "worst_corruption_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 76.40194489465155,
+          "worst_corruption_accuracy": 56.56401944894651,
+          "class_balanced_accuracy": 72.69
         },
         "pg_sf": {
-          "top1_accuracy": 0.0,
-          "worst_corruption_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 74.40842787682334,
+          "worst_corruption_accuracy": 53.484602917341974,
+          "class_balanced_accuracy": 71.13976744186047
         },
         "pg_sp": {
-          "top1_accuracy": 0.0,
-          "worst_corruption_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 73.3387358184765,
+          "worst_corruption_accuracy": 52.43111831442464,
+          "class_balanced_accuracy": 70.2660465116279
         }
       }
     },
@@ -106,30 +106,104 @@
       "num_examples": 1234,
       "results": {
         "source_only": {
-          "top1_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 92.54457050243113,
+          "class_balanced_accuracy": 89.37906976744185
         },
         "bn_reset_only": {
-          "top1_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 92.46353322528364,
+          "class_balanced_accuracy": 89.31279069767442
         },
         "pg_sf": {
-          "top1_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 91.00486223662885,
+          "class_balanced_accuracy": 87.88023255813954
         },
         "pg_sp": {
-          "top1_accuracy": 0.0,
-          "class_balanced_accuracy": 0.0
+          "top1_accuracy": 90.51863857374393,
+          "class_balanced_accuracy": 88.68023255813952
         }
       }
     }
   },
   "details": {
     "status": {
-      "source_only": "failed: evaluation error OSError: [Errno 28] No space left on device",
-      "bn_reset_only": "failed: evaluation error OSError: [Errno 28] No space left on device",
-      "pg_sf": "failed: evaluation error OSError: [Errno 28] No space left on device",
-      "pg_sp": "failed: evaluation error OSError: [Errno 28] No space left on device"
+      "pg_sf": "ok (episodic agreement 1.000)",
+      "pg_sp": "ok (episodic agreement 1.000)",
+      "source_only": "ok (fixed baseline computed by the evaluator)",
+      "bn_reset_only": "ok (fixed baseline computed by the evaluator)"
+    },
+    "per_domain_top1_accuracy": {
+      "source_only": {
+        "uniform": 72.12317666126418,
+        "gaussian": 64.26256077795786,
+        "impulse": 54.05186385737439,
+        "upsampling": 80.06482982171799,
+        "background": 17.01782820097245,
+        "occlusion": 42.78768233387358,
+        "lidar": 32.49594813614263,
+        "density_inc": 91.3290113452188,
+        "density": 87.60129659643437,
+        "cutout": 87.52025931928688,
+        "rotation": 47.730956239870345,
+        "shear": 81.9286871961102,
+        "distortion": 80.14586709886548,
+        "distortion_rbf": 76.01296596434359,
+        "distortion_rbf_inv": 78.11993517017828,
+        "clean": 92.54457050243113
+      },
+      "bn_reset_only": {
+        "uniform": 80.06482982171799,
+        "gaussian": 75.2836304700162,
+        "impulse": 71.96110210696921,
+        "upsampling": 82.82009724473258,
+        "background": 25.44570502431118,
+        "occlusion": 48.055105348460295,
+        "lidar": 44.16531604538088,
+        "density_inc": 91.49108589951378,
+        "density": 88.16855753646678,
+        "cutout": 87.9254457050243,
+        "rotation": 56.56401944894651,
+        "shear": 82.6580226904376,
+        "distortion": 82.25283630470017,
+        "distortion_rbf": 80.06482982171799,
+        "distortion_rbf_inv": 80.47001620745543,
+        "clean": 92.46353322528364
+      },
+      "pg_sf": {
+        "uniform": 78.11993517017828,
+        "gaussian": 72.52836304700162,
+        "impulse": 70.50243111831442,
+        "upsampling": 80.79416531604538,
+        "background": 42.706645056726096,
+        "occlusion": 44.6515397082658,
+        "lidar": 43.51701782820097,
+        "density_inc": 89.54619124797406,
+        "density": 87.43922204213939,
+        "cutout": 86.87196110210697,
+        "rotation": 53.484602917341974,
+        "shear": 81.68557536466776,
+        "distortion": 79.65964343598056,
+        "distortion_rbf": 77.79578606158833,
+        "distortion_rbf_inv": 79.4165316045381,
+        "clean": 91.00486223662885
+      },
+      "pg_sp": {
+        "uniform": 76.33711507293354,
+        "gaussian": 73.17666126418152,
+        "impulse": 80.95623987034035,
+        "upsampling": 78.6061588330632,
+        "background": 53.80875202593193,
+        "occlusion": 47.3257698541329,
+        "lidar": 42.86871961102107,
+        "density_inc": 89.05996758508914,
+        "density": 86.30470016207455,
+        "cutout": 87.84440842787681,
+        "rotation": 52.43111831442464,
+        "shear": 80.14586709886548,
+        "distortion": 78.84927066450568,
+        "distortion_rbf": 77.06645056726093,
+        "distortion_rbf_inv": 78.20097244732577,
+        "clean": 90.51863857374393
+      }
     }
   }
 }
