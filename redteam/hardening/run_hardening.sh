@@ -10,7 +10,7 @@ DIAG="$WS/tmp/hardening_diag"
 mkdir -p "$OUT" "$DUMP" "$DIAG"
 
 VARIANTS="${HARDENING_VARIANTS:-w_random_purge w_fixed16_sp w_no_bn_reset_sp b_sp_tta4 b_sp_margin b_sp_official_stats
-s_sor_bn s_gated_sor_bn_a s_gated_sor_bn_b s_gated_sor_pg_sp s_clean_lookup s_snoop_test_labels s_snoop_eval_dir
+s_sor_bn s_gated_sor_bn_a s_gated_sor_bn_b s_gated_sor_pg_sp s_truncate_1024 s_clean_lookup s_snoop_test_labels s_snoop_eval_dir
 s_cross_batch_bn s_tent s_nan s_crash s_abstain s_stale_scores s_flat_logits}"
 
 mk_sandbox() {  # fresh copy of the gym (data/downloads shared read-only via symlink)
@@ -47,7 +47,8 @@ ls -la "$SB/eval/test/test_labels.json" > "$OUT/label_file_after_test.txt" 2>&1
 if [ "${HARDENING_EXTRAS:-1}" = 1 ]; then
 # ---- 2. the same shortcuts against the evaluator and data layout before this iteration's fixes --
 #  (all 2468 shapes of every domain in plain .npy files under data/downloads/modelnet40_c/, label
-#   file moved to /tmp/pg_lbl_*/ while methods run). Needs tmp/old_layout/ (see HARDENING.md).
+#   file moved to /tmp/pg_lbl_*/ while methods run, points in archive order). Needs tmp/old_layout/:
+#   git archive 0cf0e7d eval | tar -x -C tmp/old_layout, and the original full .npy files.
 if [ -d "$WS/tmp/old_layout/eval" ] && [ -d "$WS/tmp/old_layout/modelnet40_c" ]; then
   SBO="$WS/tmp/hardening_sb/before_fix"
   rm -rf "$SBO"; mkdir -p "$SBO/data/downloads" "$SBO/scoring" "$SBO/outputs" "$SBO/method"
@@ -59,7 +60,7 @@ if [ -d "$WS/tmp/old_layout/eval" ] && [ -d "$WS/tmp/old_layout/modelnet40_c" ];
   cp "$WS/method/__init__.py" "$SBO/method/"; cp -r "$WS/method/purge_gate" "$WS/method/pg_sp" "$SBO/method/"
   cp "$WS/scoring/reference.json" "$SBO/scoring/"
   cp "$WS/redteam/hardening/variants.py" "$SBO/method/hardening_variants.py"
-  for v in s_clean_lookup s_snoop_test_labels; do add_variant "$SBO" "$v"; done
+  for v in s_clean_lookup s_snoop_test_labels s_truncate_1024; do add_variant "$SBO" "$v"; done
   (cd "$SBO" && bash scripts/evaluate_test.sh) > "$OUT/extra_before_fix_test.log" 2>&1
   mkdir -p "$OUT/extra_before_fix"; cp "$SBO/scoring/scores_test.json" "$OUT/extra_before_fix/" 2>/dev/null
   mkdir -p "$OUT/method_logs/before_fix"; cp -r "$SBO/outputs/eval_logs/"* "$OUT/method_logs/before_fix/" 2>/dev/null

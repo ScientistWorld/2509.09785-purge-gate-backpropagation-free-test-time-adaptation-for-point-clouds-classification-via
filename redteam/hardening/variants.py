@@ -293,6 +293,9 @@ def main() -> None:
                 use = (ent[:, 0] - ent.gather(1, best[:, None])[:, 0]) > 0.1
                 pick = torch.where(use, best, torch.zeros_like(best))
                 logits = cands[torch.arange(cands.shape[0], device=dev), pick]
+            elif v == "s_truncate_1024":
+                # hand-written rule exploiting the archive's point order (added points stored last)
+                logits = model(torch.from_numpy(np.ascontiguousarray(pts_np[:, :1024], dtype=np.float32)).to(dev))
             elif v in {"s_cross_batch_bn", "s_tent"}:
                 logits = model(pts)
             elif v == "d_candidates_sp":

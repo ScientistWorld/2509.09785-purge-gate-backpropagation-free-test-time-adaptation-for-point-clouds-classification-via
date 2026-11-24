@@ -9,6 +9,8 @@ own stream order:
   these rows, in the order of dev_split.json:indices). Each of the 16 target domains is cut, in a seeded
   shape order, into batches of 32 clouds (the last batch of a domain has 18). The 624 batches
   are shuffled together. The method gets the batches only (no labels, no domain names).
+  The points of every cloud are put in a fixed random order (seeded here): the archive keeps the
+  points a corruption adds at fixed positions, which the stream must not reveal.
 * Methods. Every ``method/<name>/predict.sh`` is called as ``predict.sh <input.npz> <output.npz>``
   and must write ``logits`` with one row of 40 class scores per cloud, in stream order.
   The method process runs with autograd's backward/grad disabled (eval/train/guard).
@@ -20,6 +22,9 @@ own stream order:
 * Fixed baselines, computed here with this folder's own copy of the frozen classifier:
   ``source_only`` (no adaptation) and ``bn_reset_only`` (BatchNorm uses each batch's statistics).
 * Inputs and the classifier checkpoint are checked against pinned SHA-256 sums.
+* Experiments: ``modelnet40c`` (the paper's benchmark: the 15 corruptions; mean top-1, worst
+  corruption, class-balanced accuracy) and ``modelnet40_clean`` (constraint). Per-family and
+  per-domain accuracies are reported under ``details``.
 * Scores are recomputed from the logits (argmax) and the labels held here, and written to
   scoring/scores_train.json (deleted first, so a crash cannot leave an older file behind).
 """
@@ -56,13 +61,17 @@ MIN_CONSISTENCY_AGREEMENT = 0.99
 NUM_CLASSES = 40
 NUM_POINTS = 1024
 
+FAMILIES = {  # reported under details only (not scored separately)
+    "noise": ["uniform", "gaussian", "impulse", "upsampling", "background"],
+    "density": ["occlusion", "lidar", "density_inc", "density", "cutout"],
+    "transform": ["rotation", "shear", "distortion", "distortion_rbf", "distortion_rbf_inv"],
+}
+CORRUPTIONS = [c for sets in FAMILIES.values() for c in sets]
 EXPERIMENTS = {
-    "modelnet40c_noise": ["uniform", "gaussian", "impulse", "upsampling", "background"],
-    "modelnet40c_density": ["occlusion", "lidar", "density_inc", "density", "cutout"],
-    "modelnet40c_transform": ["rotation", "shear", "distortion", "distortion_rbf", "distortion_rbf_inv"],
+    "modelnet40c": CORRUPTIONS,  # the paper's benchmark: 15 corruptions at severity 5 (Table 2)
     "modelnet40_clean": ["clean"],
 }
-SETS = [s for sets in EXPERIMENTS.values() for s in sets]
+SETS = CORRUPTIONS + ["clean"]
 BASELINES = ("source_only", "bn_reset_only")
 FAILED_ENTRY = "no_method_found"
 
@@ -121,10 +130,23 @@ def build_stream(n_shapes: int) -> list[tuple[str, np.ndarray]]:
     return [batches[i] for i in rng.permutation(len(batches))]
 
 
-def write_stream(path: Path, batches, arrays) -> None:
+def point_orders(arrays) -> dict[str, np.ndarray]:
+    """A fixed random order of the points of every cloud. The archive files keep the points a
+    corruption adds at fixed positions (e.g. background points appended at the end); the stream
+    never exposes that order."""
+    rng = np.random.default_rng(STREAM_SEED + 2)
+    return {name: np.argsort(rng.random(arrays[name].shape[:2]), axis=1) for name in SETS}
+
+
+def batch_points(arrays, orders, name: str, pos: np.ndarray) -> np.ndarray:
+    pts = np.asarray(arrays[name][pos], dtype=np.float32)
+    return np.ascontiguousarray(np.take_along_axis(pts, orders[name][pos][..., None], axis=1))
+
+
+def write_stream(path: Path, batches, arrays, orders) -> None:
     payload = {"num_batches": np.int64(len(batches))}
     for k, (name, pos) in enumerate(batches):
-        payload[f"points_{k:05d}"] = np.ascontiguousarray(arrays[name][pos], dtype=np.float32)
+        payload[f"points_{k:05d}"] = batch_points(arrays, orders, name, pos)
     np.savez(path, **payload)
 
 
@@ -153,7 +175,7 @@ def load_logits(path: Path, n_rows: int) -> tuple[np.ndarray | None, str | None]
     return logits, None
 
 
-def baseline_predictions(batches, arrays) -> dict[str, np.ndarray]:
+def baseline_predictions(batches, arrays, orders) -> dict[str, np.ndarray]:
     import torch
 
     from eval.train.backbone import fps_indices, load_source_model, reset_batchnorm_statistics
@@ -176,7 +198,7 @@ def baseline_predictions(batches, arrays) -> dict[str, np.ndarray]:
                 reset_batchnorm_statistics(model)
             preds = []
             for set_name, pos in batches:
-                pts = np.ascontiguousarray(arrays[set_name][pos], dtype=np.float32)
+                pts = batch_points(arrays, orders, set_name, pos)
                 pts = resample(torch.from_numpy(pts).to(device))
                 preds.append(model(pts).argmax(-1).cpu().numpy())
             out[name] = np.concatenate(preds)
@@ -199,7 +221,7 @@ def score(preds: np.ndarray, row_set: np.ndarray, row_label: np.ndarray) -> tupl
             res["worst_corruption_accuracy"] = float(np.min(accs))
         res["class_balanced_accuracy"] = float(np.mean([per_set_bal[s] for s in sets]))
         results[exp] = res
-    return results, per_set_acc
+    return results, {"top1": per_set_acc, "balanced": per_set_bal}
 
 
 def write_scores(entries: dict, details: dict, n_shapes: int) -> None:
@@ -251,6 +273,7 @@ def main() -> int:
         fail_all("dev input files do not hold exactly the dev-split rows")
         return 1
     batches = build_stream(n_shapes)
+    orders = point_orders(arrays)
     sizes = np.array([len(pos) for _, pos in batches])
     offsets = np.concatenate([[0], np.cumsum(sizes)])
     n_rows = int(offsets[-1])
@@ -264,7 +287,7 @@ def main() -> int:
     try:
         stream_path = work / "stream.npz"
         probe_path = work / "probe.npz"
-        write_stream(stream_path, batches, arrays)
+        write_stream(stream_path, batches, arrays, orders)
         full_preds: dict[str, np.ndarray] = {}
         for name in methods:
             print(f"[eval] running method/{name}", flush=True)
@@ -284,7 +307,7 @@ def main() -> int:
         # neither the full stream nor any full-stream output is left on disk while they are re-run
         for leftover in work.iterdir():
             shutil.rmtree(leftover, ignore_errors=True) if leftover.is_dir() else leftover.unlink()
-        write_stream(probe_path, [batches[k] for k in reversed(probe)], arrays)
+        write_stream(probe_path, [batches[k] for k in reversed(probe)], arrays, orders)
         probe_rows = int(sum(sizes[k] for k in probe))
         for name, preds in full_preds.items():
             probe_out = work / f"{name}_probe.npz"
@@ -307,7 +330,7 @@ def main() -> int:
             status[name] = f"ok (episodic agreement {agreement:.3f})"
 
         print("[eval] computing fixed baselines", flush=True)
-        method_preds.update(baseline_predictions(batches, arrays))
+        method_preds.update(baseline_predictions(batches, arrays, orders))
         for name in BASELINES:
             status[name] = "ok (fixed baseline computed by the evaluator)"
     finally:
@@ -317,11 +340,12 @@ def main() -> int:
     row_set = np.concatenate([[name] * len(pos) for name, pos in batches])
     row_label = np.concatenate([labels[pos] for _, pos in batches])
 
-    entries, per_set = {}, {}
+    entries, per_set, per_bal = {}, {}, {}
     explicit = args.methods is not None
     for name in list(BASELINES) + (methods or ([] if explicit else [FAILED_ENTRY])):
         if name in method_preds:
-            entries[name], per_set[name] = score(method_preds[name], row_set, row_label)
+            entries[name], per = score(method_preds[name], row_set, row_label)
+            per_set[name], per_bal[name] = per["top1"], per["balanced"]
         else:
             entries[name] = worst_results()
             status.setdefault(name, "failed: no method/<name>/predict.sh found")
@@ -331,7 +355,11 @@ def main() -> int:
         np.savez(Path(dump) / f"{SLICE}_predictions.npz", row_set=row_set, row_label=row_label,
                  row_shape=np.concatenate([indices[pos] for _, pos in batches]),
                  **{f"pred__{k}": v for k, v in method_preds.items()})
-    write_scores(entries, {"status": status, "per_domain_top1_accuracy": per_set}, n_shapes)
+    per_family = {name: {fam: float(np.mean([acc[c] for c in sets])) for fam, sets in FAMILIES.items()}
+                  for name, acc in per_set.items()}
+    write_scores(entries, {"status": status, "per_family_top1_accuracy": per_family,
+                           "per_domain_top1_accuracy": per_set,
+                           "per_domain_class_balanced_accuracy": per_bal}, n_shapes)
     for name in entries:
         print(f"[eval] {name}: {status[name]} | " + " ".join(
             f"{exp}={entries[name][exp]['top1_accuracy']:.2f}" for exp in EXPERIMENTS), flush=True)

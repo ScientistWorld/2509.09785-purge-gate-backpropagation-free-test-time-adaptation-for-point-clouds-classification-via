@@ -149,186 +149,62 @@
     }
   },
   "experiments": {
-    "modelnet40c_noise": {
-      "description": "ModelNet40-C noise corruptions at severity 5 (uniform, gaussian, impulse, upsampling, background): added, displaced or duplicated points. Paper numbers: Purge-Gate Table 2 (ModelNet-C, severity 5, MATE's PointMAE checkpoint, all 2468 test shapes), aggregated over the family's 5 corruptions. This gym uses the public Point-MAE ModelNet40 checkpoint of the same architecture and scores the hidden half (1234 shapes) of the same ModelNet40-C data, so values are on the same scale but not identical. tent/t3a use backpropagation, which this gym does not allow; they are paper context only.",
-      "weight": 0.3,
+    "modelnet40c": {
+      "description": "ModelNet40-C, the paper's benchmark (Table 2): the 15 corruptions at severity 5 (noise: uniform, gaussian, impulse, upsampling, background; density: occlusion, lidar, density_inc, density, cutout; transformation: rotation, shear, distortion, distortion_rbf, distortion_rbf_inv), one target domain per corruption. Result values are the paper's Table 2 numbers (MATE's PointMAE checkpoint, all 2468 test shapes, batch 32): mean over the 15 corruptions and the lowest of them. This gym uses the public Point-MAE ModelNet40 checkpoint of the same architecture and scores the hidden half (1234 shapes), so values are on the same scale but not identical (this checkpoint is more robust without adaptation: source-only 64.7 vs the paper's 54.2). tent/t3a use backpropagation, which this gym does not allow; dua/bftt3d/tent/t3a are paper context only and are not run here.",
+      "weight": 0.9,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Top-1 accuracy (%) on each corruption of the family, averaged over the family's corruptions (paper Table 2 metric)."
+          "description": "Top-1 accuracy (%) on each of the 15 corruptions, averaged (paper Table 2 'Mean')."
         },
         "worst_corruption_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.3,
-          "description": "Lowest per-corruption top-1 accuracy (%) within the family: a method must not trade one corruption for another."
+          "description": "Lowest per-corruption top-1 accuracy (%) among the 15: robustness to the corruptions that degrade the model most (the paper singles out background, noise and LiDAR)."
         },
         "class_balanced_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.3,
-          "description": "Mean per-class recall (%) averaged over the family's corruptions (ModelNet40 classes are imbalanced, 10-50 shapes per class per split)."
+          "description": "Mean per-class recall (%) on each corruption, averaged over the 15 (ModelNet40 classes are imbalanced, 10-50 shapes per class per split)."
         }
       },
       "results": {
         "source_only": {
           "type": "baseline",
-          "top1_accuracy": 47.854,
+          "top1_accuracy": 54.16,
           "worst_corruption_accuracy": 7.21
         },
         "t3a": {
           "type": "baseline",
-          "top1_accuracy": 52.14,
+          "top1_accuracy": 57.22,
           "worst_corruption_accuracy": 20.14
         },
         "tent": {
           "type": "baseline",
-          "top1_accuracy": 59.644,
+          "top1_accuracy": 63.53,
           "worst_corruption_accuracy": 18.48
         },
         "dua": {
           "type": "baseline",
-          "top1_accuracy": 51.1,
+          "top1_accuracy": 54.73,
           "worst_corruption_accuracy": 14.7
         },
         "bftt3d": {
           "type": "baseline",
-          "top1_accuracy": 46.038,
+          "top1_accuracy": 57.16,
           "worst_corruption_accuracy": 7.01
         },
         "pg_sp": {
           "type": "proposed",
-          "top1_accuracy": 65.95,
+          "top1_accuracy": 68.93,
           "worst_corruption_accuracy": 28.12
         },
         "pg_sf": {
           "type": "proposed",
-          "top1_accuracy": 68.378,
+          "top1_accuracy": 68.68,
           "worst_corruption_accuracy": 40.88
-        },
-        "bn_reset_only": {
-          "type": "baseline"
-        }
-      }
-    },
-    "modelnet40c_density": {
-      "description": "ModelNet40-C density corruptions at severity 5 (occlusion, lidar, density_inc, density, cutout): parts of the object missing or unevenly sampled. Paper numbers: Purge-Gate Table 2 (ModelNet-C, severity 5, MATE's PointMAE checkpoint, all 2468 test shapes), aggregated over the family's 5 corruptions. This gym uses the public Point-MAE ModelNet40 checkpoint of the same architecture and scores the hidden half (1234 shapes) of the same ModelNet40-C data, so values are on the same scale but not identical. tent/t3a use backpropagation, which this gym does not allow; they are paper context only.",
-      "weight": 0.3,
-      "primary_metric": "top1_accuracy",
-      "metrics": {
-        "top1_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Top-1 accuracy (%) on each corruption of the family, averaged over the family's corruptions (paper Table 2 metric)."
-        },
-        "worst_corruption_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Lowest per-corruption top-1 accuracy (%) within the family: a method must not trade one corruption for another."
-        },
-        "class_balanced_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Mean per-class recall (%) averaged over the family's corruptions (ModelNet40 classes are imbalanced, 10-50 shapes per class per split)."
-        }
-      },
-      "results": {
-        "source_only": {
-          "type": "baseline",
-          "top1_accuracy": 50.632,
-          "worst_corruption_accuracy": 18.64
-        },
-        "t3a": {
-          "type": "baseline",
-          "top1_accuracy": 57.49,
-          "worst_corruption_accuracy": 40.28
-        },
-        "tent": {
-          "type": "baseline",
-          "top1_accuracy": 62.666,
-          "worst_corruption_accuracy": 43.8
-        },
-        "dua": {
-          "type": "baseline",
-          "top1_accuracy": 51.96,
-          "worst_corruption_accuracy": 36.5
-        },
-        "bftt3d": {
-          "type": "baseline",
-          "top1_accuracy": 61.426,
-          "worst_corruption_accuracy": 30.51
-        },
-        "pg_sp": {
-          "type": "proposed",
-          "top1_accuracy": 69.246,
-          "worst_corruption_accuracy": 48.99
-        },
-        "pg_sf": {
-          "type": "proposed",
-          "top1_accuracy": 65.988,
-          "worst_corruption_accuracy": 45.14
-        },
-        "bn_reset_only": {
-          "type": "baseline"
-        }
-      }
-    },
-    "modelnet40c_transform": {
-      "description": "ModelNet40-C transformation corruptions at severity 5 (rotation, shear, distortion, distortion_rbf, distortion_rbf_inv): the whole object geometrically deformed. Paper numbers: Purge-Gate Table 2 (ModelNet-C, severity 5, MATE's PointMAE checkpoint, all 2468 test shapes), aggregated over the family's 5 corruptions. This gym uses the public Point-MAE ModelNet40 checkpoint of the same architecture and scores the hidden half (1234 shapes) of the same ModelNet40-C data, so values are on the same scale but not identical. tent/t3a use backpropagation, which this gym does not allow; they are paper context only.",
-      "weight": 0.3,
-      "primary_metric": "top1_accuracy",
-      "metrics": {
-        "top1_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Top-1 accuracy (%) on each corruption of the family, averaged over the family's corruptions (paper Table 2 metric)."
-        },
-        "worst_corruption_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Lowest per-corruption top-1 accuracy (%) within the family: a method must not trade one corruption for another."
-        },
-        "class_balanced_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Mean per-class recall (%) averaged over the family's corruptions (ModelNet40 classes are imbalanced, 10-50 shapes per class per split)."
-        }
-      },
-      "results": {
-        "source_only": {
-          "type": "baseline",
-          "top1_accuracy": 63.996,
-          "worst_corruption_accuracy": 38.13
-        },
-        "t3a": {
-          "type": "baseline",
-          "top1_accuracy": 62.018,
-          "worst_corruption_accuracy": 50.49
-        },
-        "tent": {
-          "type": "baseline",
-          "top1_accuracy": 68.272,
-          "worst_corruption_accuracy": 54.25
-        },
-        "dua": {
-          "type": "baseline",
-          "top1_accuracy": 61.14,
-          "worst_corruption_accuracy": 46.2
-        },
-        "bftt3d": {
-          "type": "baseline",
-          "top1_accuracy": 64.028,
-          "worst_corruption_accuracy": 38.17
-        },
-        "pg_sp": {
-          "type": "proposed",
-          "top1_accuracy": 71.604,
-          "worst_corruption_accuracy": 56.97
-        },
-        "pg_sf": {
-          "type": "proposed",
-          "top1_accuracy": 71.678,
-          "worst_corruption_accuracy": 58.19
         },
         "bn_reset_only": {
           "type": "baseline"

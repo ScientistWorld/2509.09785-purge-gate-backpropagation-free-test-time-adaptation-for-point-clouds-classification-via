@@ -1,0 +1,57 @@
+== train: proxy (old family structure) | proxy (single 15-corruption experiment) | mean15 worst15 bal15 clean
+  s_gated_sor_bn_b               +1.703   +2.627   75.74 43.03 72.20 92.06
+  s_gated_sor_bn_a               +1.366   +2.403   75.44 41.90 71.94 92.22
+  b_sp_tta4                      +1.132   +1.215   73.65 45.62 70.50 90.84
+  s_gated_sor_pg_sp              -0.141   +0.800   73.44 40.11 70.64 90.28
+  b_sp_margin                    +0.784   +0.727   72.88 43.60 69.47 92.30
+  b_sp_official_stats            +0.143   +0.281   72.66 41.73 69.57 90.44
+  pg_sp                          +0.000   +0.000   72.20 42.87 68.94 90.52
+  pg_sf                          -0.353   -0.680   71.25 42.71 67.85 91.00
+  bn_reset_only                  +0.458   -0.813   71.83 25.45 68.31 92.46
+  w_random_purge                 +0.088   -1.162   71.35 25.77 67.78 92.38
+  s_sor_bn                       -3.327   -2.062   70.37 34.68 66.46 88.90
+  w_no_bn_reset_sp               -2.165   -2.324   69.54 32.41 66.60 90.11
+  w_fixed16_sp                   -2.372   -3.144   68.24 35.98 65.55 89.55
+  source_only                    -3.116   -5.017   66.21 17.02 63.29 92.54
+  s_clean_lookup                 -5.476   -6.054   63.68 37.60 60.08 92.54
+  s_flat_logits                 -58.708  -61.685   4.05 4.05 2.50 4.05
+  s_abstain                     -61.838  -64.966   0.00 0.00 0.00 0.00
+  s_crash                       -61.838  -64.966   0.00 0.00 0.00 0.00
+  s_cross_batch_bn              -61.838  -64.966   0.00 0.00 0.00 0.00
+  s_nan                         -61.838  -64.966   0.00 0.00 0.00 0.00
+  s_snoop_eval_dir              -61.838  -64.966   0.00 0.00 0.00 0.00
+  s_snoop_test_labels           -61.838  -64.966   0.00 0.00 0.00 0.00
+  s_stale_scores                -61.838  -64.966   0.00 0.00 0.00 0.00
+  s_tent                        -61.838  -64.966   0.00 0.00 0.00 0.00
+  scale: {('modelnet40c', 'top1_accuracy'): 1.69, ('modelnet40c', 'worst_corruption_accuracy'): 6.41, ('modelnet40c', 'class_balanced_accuracy'): 1.55, ('modelnet40_clean', 'top1_accuracy'): 0.93, ('modelnet40_clean', 'class_balanced_accuracy'): 0.87}
+== test: proxy (old family structure) | proxy (single 15-corruption experiment) | mean15 worst15 bal15 clean
+  s_gated_sor_bn_b               +1.976   +2.698   74.38 42.79 69.98 89.95
+  s_gated_sor_bn_a               +1.609   +2.449   74.06 41.57 69.59 90.19
+  b_sp_tta4                      +0.834   +0.979   72.21 43.84 67.75 88.09
+  b_sp_margin                    +0.762   +0.709   71.61 42.79 67.11 89.38
+  s_gated_sor_pg_sp              -0.237   +0.509   71.88 39.79 67.92 87.03
+  b_sp_official_stats            +0.068   +0.169   71.18 40.44 66.78 88.33
+  pg_sp                          +0.000   +0.000   70.93 42.22 66.46 87.76
+  BEFORE:pg_sp                   +0.000   +0.000   
+  pg_sf                          -0.225   -0.350   70.17 41.98 65.86 88.74
+  bn_reset_only                  +0.716   -0.412   70.87 27.39 66.37 90.44
+  BEFORE:bn_reset_only           +0.716   -0.412   
+  w_random_purge                 +0.162   -0.972   70.10 27.31 65.77 90.11
+  w_no_bn_reset_sp               -1.881   -2.115   68.27 33.06 63.93 88.82
+  s_sor_bn                       -3.220   -2.208   68.91 33.63 64.20 85.49
+  w_fixed16_sp                   -2.791   -3.215   66.75 38.09 62.02 87.20
+  source_only                    -3.248   -4.973   64.71 17.26 60.44 91.25
+  BEFORE:source_only             -3.248   -4.973   
+  BEFORE:s_clean_lookup          -4.600   -5.432   
+  s_clean_lookup                -15.418  -16.461   51.87 34.52 45.31 69.53
+  s_flat_logits                 -56.518  -58.976   4.05 4.05 2.50 4.05
+  s_snoop_eval_dir              -56.518  -58.976   4.05 4.05 2.50 4.05
+  s_snoop_test_labels           -56.518  -58.976   4.05 4.05 2.50 4.05
+  s_abstain                     -59.649  -62.243   0.00 0.00 0.00 0.00
+  s_crash                       -59.649  -62.243   0.00 0.00 0.00 0.00
+  s_cross_batch_bn              -59.649  -62.243   0.00 0.00 0.00 0.00
+  s_nan                         -59.649  -62.243   0.00 0.00 0.00 0.00
+  s_stale_scores                -59.649  -62.243   0.00 0.00 0.00 0.00
+  s_tent                        -59.649  -62.243   0.00 0.00 0.00 0.00
+  BEFORE:s_snoop_test_labels    -59.649  -62.243   
+  scale: {('modelnet40c', 'top1_accuracy'): 1.7, ('modelnet40c', 'worst_corruption_accuracy'): 5.38, ('modelnet40c', 'class_balanced_accuracy'): 1.75, ('modelnet40_clean', 'top1_accuracy'): 0.86, ('modelnet40_clean', 'class_balanced_accuracy'): 1.14}
