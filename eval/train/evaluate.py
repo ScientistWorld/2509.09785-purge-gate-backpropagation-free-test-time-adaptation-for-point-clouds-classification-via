@@ -251,7 +251,9 @@ def main() -> int:
     rng = np.random.default_rng(STREAM_SEED + 1)
     probe = sorted(rng.choice(len(batches), NUM_CONSISTENCY_BATCHES, replace=False).tolist())
 
-    work = Path(tempfile.mkdtemp(prefix="pg_eval_"))
+    # stream files are ~250 MB: keep them on the workspace disk (gitignored outputs/), not in /tmp
+    (ROOT / "outputs").mkdir(exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix=f".eval_work_{SLICE}_", dir=ROOT / "outputs"))
     method_preds: dict[str, np.ndarray] = {}
     try:
         stream_path = work / "stream.npz"

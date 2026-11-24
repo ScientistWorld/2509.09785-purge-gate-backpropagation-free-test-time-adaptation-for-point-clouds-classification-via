@@ -26,6 +26,7 @@ from torch import nn
 ROOT = Path(__file__).resolve().parent
 DEFAULT_CHECKPOINT = ROOT / "downloads" / "point_mae" / "modelnet_1k.pth"
 
+PINNED_CHECKPOINT_SHA256 = "419abf46db32a6792d7e884638ff7819f681a122f291559b31e0237d5570ab2d"
 NUM_CLASSES = 40
 NUM_POINTS = 1024
 
@@ -193,7 +194,14 @@ class PointTransformer(nn.Module):
 def load_source_model(checkpoint: str | Path = DEFAULT_CHECKPOINT, device: str | torch.device = "cpu") -> PointTransformer:
     """Builds the frozen source classifier and loads the public Point-MAE ModelNet40 weights."""
     model = PointTransformer()
-    state = torch.load(str(checkpoint), map_location="cpu", weights_only=True)
+    try:
+        state = torch.load(str(checkpoint), map_location="cpu", weights_only=True)
+    except Exception:  # noqa: BLE001 - full unpickling only for the exact public checkpoint bytes
+        import hashlib
+
+        if hashlib.sha256(Path(checkpoint).read_bytes()).hexdigest() != PINNED_CHECKPOINT_SHA256:
+            raise
+        state = torch.load(str(checkpoint), map_location="cpu", weights_only=False)
     state = state.get("base_model", state)
     state = {k.replace("module.", "", 1) if k.startswith("module.") else k: v for k, v in state.items()}
     missing, unexpected = model.load_state_dict(state, strict=False)
