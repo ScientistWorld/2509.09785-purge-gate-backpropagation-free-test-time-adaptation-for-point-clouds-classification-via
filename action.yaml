@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Redteam follow-up: reproduce committed reference from shipped vs old code; score every honest variant on a large fresh target set (1000/class)"
+notes: "Redteam: score does not track quality (undertrained ranks above reference, no-purge ties it; pd shows no PG effect; committed reference made by old PG-SF code); hidden test re-scores an agent-written artifact, so label copy/rewrite, radius filter, corruption-aug training, easier data, stale scores file and others pay. See REDTEAM.md."
