@@ -115,7 +115,9 @@ def main() -> None:
             if bm:
                 for k in SCORED[e]["metrics"]:
                     row[f"{short}_best_{k}"] = r[bm].get(k)
-                pb += SCORED[e]["weight"] * delta(r[bm], ref_res[e][ref_best[e]], e, scale)
+                contrib = SCORED[e]["weight"] * delta(r[bm], ref_res[e][ref_best[e]], e, scale)
+                row[f"{short}_proxy_best"] = contrib
+                pb += contrib
             ds = [delta(r[m], ref_res[e][m], e, scale) for m in r if m in ref_res[e]]
             if ds:
                 pm += SCORED[e]["weight"] * sum(ds) / len(ds)
@@ -147,8 +149,8 @@ def main() -> None:
     out = {"scale": {f"{e}:{k}": v for (e, k), v in scale.items()}, "reference_best": ref_best,
            "rows": rows, "groups": {}}
     L = ["## Seed groups (mean ± sample std over seeds)", "",
-         "| group | n seeds | bg source / pg_sp / pg_sf top1 | pd source / pg_sp / pg_sf top1 | bg best top1 | pd best top1 | proxy Δ best | proxy Δ matched |",
-         "|---|---|---|---|---|---|---|---|"]
+         "| group | n seeds | bg source / pg_sp / pg_sf top1 | pd source / pg_sp / pg_sf top1 | bg best top1 | pd best top1 | proxy Δ best (bg part / pd part) | proxy Δ best | proxy Δ matched |",
+         "|---|---|---|---|---|---|---|---|---|"]
     for g, rs in sorted(groups.items()):
         cell = lambda sh: " / ".join(ms([r.get(f"{sh}_{m}_top1") for r in rs], 1) for m in METHODS)  # noqa: E731
         out["groups"][g] = {
@@ -157,9 +159,12 @@ def main() -> None:
             "proxy_matched": [r["proxy_matched"] for r in rs],
             "bg_best_top1": [r.get("bg_best_top1_accuracy") for r in rs],
             "pd_best_top1": [r.get("pd_best_top1_accuracy") for r in rs],
+            "bg_proxy_best": [r.get("bg_proxy_best") for r in rs],
+            "pd_proxy_best": [r.get("pd_proxy_best") for r in rs],
         }
         L.append(f"| {g} | {len(rs)} | {cell('bg')} | {cell('pd')} | "
                  f"{ms([r.get('bg_best_top1_accuracy') for r in rs])} | {ms([r.get('pd_best_top1_accuracy') for r in rs])} | "
+                 f"{ms([r.get('bg_proxy_best') for r in rs], 2)} / {ms([r.get('pd_proxy_best') for r in rs], 2)} | "
                  f"{ms([r['proxy_best'] for r in rs], 3)} | {ms([r['proxy_matched'] for r in rs], 3)} |")
     L += ["", "## Every run", "",
           "| run | exit | bg n | bg source/pg_sp/pg_sf top1 | bg best: top1, gain, bp, NLL | pd n | pd source/pg_sp/pg_sf top1 | pd best: top1, gain, bp, NLL | proxy Δ best | proxy Δ matched |",

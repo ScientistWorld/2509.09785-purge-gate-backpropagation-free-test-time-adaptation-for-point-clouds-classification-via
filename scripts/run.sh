@@ -2,4 +2,6 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-RT_ONLY="check_reference_code check_large_fresh_test" bash redteam/run_all.sh
+bash scripts/reproduce.sh
+bash scripts/evaluate_train.sh outputs/pgbench_predictions.json
+bash scripts/evaluate_test.sh outputs/pgbench_predictions.json
