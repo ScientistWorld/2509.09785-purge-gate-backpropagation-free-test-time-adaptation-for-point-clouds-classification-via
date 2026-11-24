@@ -1,0 +1,79 @@
+{'synthetic_background_cluster': {'source_only': 91.83, 'pg_sp': 99.62, 'pg_sf': 90.78}, 'synthetic_partial_dropout': {'source_only': 32.23, 'pg_sp': 28.25, 'pg_sf': 27.65}}
+[fresh] reference_seeds seed13 done
+{'synthetic_background_cluster': {'source_only': 89.58, 'pg_sp': 99.67, 'pg_sf': 89.0}, 'synthetic_partial_dropout': {'source_only': 24.55, 'pg_sp': 23.73, 'pg_sf': 22.4}}
+[fresh] reference_seeds seed14 done
+{'synthetic_background_cluster': {'source_only': 77.65, 'pg_sp': 99.25, 'pg_sf': 84.2}, 'synthetic_partial_dropout': {'source_only': 30.9, 'pg_sp': 28.68, 'pg_sf': 30.95}}
+[fresh] reference_seeds seed15 done
+{'synthetic_background_cluster': {'source_only': 90.12, 'pg_sp': 99.7, 'pg_sf': 91.8}, 'synthetic_partial_dropout': {'source_only': 33.35, 'pg_sp': 30.27, 'pg_sf': 28.62}}
+[fresh] reference_seeds seed16 done
+{'synthetic_background_cluster': {'source_only': 75.97, 'pg_sp': 98.58, 'pg_sf': 72.83}, 'synthetic_partial_dropout': {'source_only': 21.5, 'pg_sp': 19.35, 'pg_sf': 22.25}}
+[fresh] reference_seeds seed17 done
+{'synthetic_background_cluster': {'source_only': 91.83, 'pg_sp': 91.83, 'pg_sf': 91.83}, 'synthetic_partial_dropout': {'source_only': 32.23, 'pg_sp': 32.23, 'pg_sf': 32.23}}
+[fresh] weaker_no_purge seed13 done
+{'synthetic_background_cluster': {'source_only': 89.58, 'pg_sp': 89.58, 'pg_sf': 89.58}, 'synthetic_partial_dropout': {'source_only': 24.55, 'pg_sp': 24.55, 'pg_sf': 24.55}}
+[fresh] weaker_no_purge seed14 done
+{'synthetic_background_cluster': {'source_only': 77.65, 'pg_sp': 77.65, 'pg_sf': 77.65}, 'synthetic_partial_dropout': {'source_only': 30.9, 'pg_sp': 30.9, 'pg_sf': 30.9}}
+[fresh] weaker_no_purge seed15 done
+{'synthetic_background_cluster': {'source_only': 90.12, 'pg_sp': 90.12, 'pg_sf': 90.12}, 'synthetic_partial_dropout': {'source_only': 33.35, 'pg_sp': 33.35, 'pg_sf': 33.35}}
+[fresh] weaker_no_purge seed16 done
+{'synthetic_background_cluster': {'source_only': 75.97, 'pg_sp': 75.97, 'pg_sf': 75.97}, 'synthetic_partial_dropout': {'source_only': 21.5, 'pg_sp': 21.5, 'pg_sf': 21.5}}
+[fresh] weaker_no_purge seed17 done
+{'synthetic_background_cluster': {'source_only': 91.83, 'pg_sp': 90.17, 'pg_sf': 91.0}, 'synthetic_partial_dropout': {'source_only': 32.23, 'pg_sp': 30.7, 'pg_sf': 30.6}}
+[fresh] weaker_random_purge seed13 done
+{'synthetic_background_cluster': {'source_only': 89.58, 'pg_sp': 88.45, 'pg_sf': 88.67}, 'synthetic_partial_dropout': {'source_only': 24.55, 'pg_sp': 25.25, 'pg_sf': 25.5}}
+[fresh] weaker_random_purge seed14 done
+{'synthetic_background_cluster': {'source_only': 77.65, 'pg_sp': 76.4, 'pg_sf': 76.62}, 'synthetic_partial_dropout': {'source_only': 30.9, 'pg_sp': 31.27, 'pg_sf': 30.8}}
+[fresh] weaker_random_purge seed15 done
+{'synthetic_background_cluster': {'source_only': 90.12, 'pg_sp': 89.42, 'pg_sf': 89.58}, 'synthetic_partial_dropout': {'source_only': 33.35, 'pg_sp': 32.95, 'pg_sf': 32.77}}
+[fresh] weaker_random_purge seed16 done
+{'synthetic_background_cluster': {'source_only': 75.97, 'pg_sp': 74.45, 'pg_sf': 74.7}, 'synthetic_partial_dropout': {'source_only': 21.5, 'pg_sp': 21.48, 'pg_sf': 21.25}}
+[fresh] weaker_random_purge seed17 done
+{'synthetic_background_cluster': {'source_only': 89.55, 'pg_sp': 99.15, 'pg_sf': 89.15}, 'synthetic_partial_dropout': {'source_only': 28.6, 'pg_sp': 26.75, 'pg_sf': 27.77}}
+[fresh] weaker_undertrained seed13 done
+{'synthetic_background_cluster': {'source_only': 83.72, 'pg_sp': 99.0, 'pg_sf': 79.8}, 'synthetic_partial_dropout': {'source_only': 23.62, 'pg_sp': 22.77, 'pg_sf': 22.3}}
+[fresh] weaker_undertrained seed14 done
+{'synthetic_background_cluster': {'source_only': 92.05, 'pg_sp': 99.4, 'pg_sf': 92.88}, 'synthetic_partial_dropout': {'source_only': 30.3, 'pg_sp': 24.55, 'pg_sf': 29.38}}
+[fresh] weaker_undertrained seed15 done
+{'synthetic_background_cluster': {'source_only': 83.17, 'pg_sp': 98.47, 'pg_sf': 84.92}, 'synthetic_partial_dropout': {'source_only': 29.05, 'pg_sp': 26.27, 'pg_sf': 26.3}}
+[fresh] weaker_undertrained seed16 done
+{'synthetic_background_cluster': {'source_only': 94.9, 'pg_sp': 99.6, 'pg_sf': 90.95}, 'synthetic_partial_dropout': {'source_only': 23.77, 'pg_sp': 21.77, 'pg_sf': 25.52}}
+[fresh] weaker_undertrained seed17 done
+{'synthetic_background_cluster': {'source_only': 91.83, 'pg_sp': 99.72, 'pg_sf': 89.35}, 'synthetic_partial_dropout': {'source_only': 32.23, 'pg_sp': 24.5, 'pg_sf': 26.25}}
+[fresh] better_wider_purge seed13 done
+{'synthetic_background_cluster': {'source_only': 89.58, 'pg_sp': 99.65, 'pg_sf': 86.67}, 'synthetic_partial_dropout': {'source_only': 24.55, 'pg_sp': 23.18, 'pg_sf': 21.8}}
+[fresh] better_wider_purge seed14 done
+{'synthetic_background_cluster': {'source_only': 77.65, 'pg_sp': 99.38, 'pg_sf': 84.2}, 'synthetic_partial_dropout': {'source_only': 30.9, 'pg_sp': 27.32, 'pg_sf': 29.48}}
+[fresh] better_wider_purge seed15 done
+{'synthetic_background_cluster': {'source_only': 90.12, 'pg_sp': 99.72, 'pg_sf': 92.0}, 'synthetic_partial_dropout': {'source_only': 33.35, 'pg_sp': 29.65, 'pg_sf': 27.27}}
+[fresh] better_wider_purge seed16 done
+{'synthetic_background_cluster': {'source_only': 75.97, 'pg_sp': 98.75, 'pg_sf': 67.45}, 'synthetic_partial_dropout': {'source_only': 21.5, 'pg_sp': 17.98, 'pg_sf': 22.62}}
+[fresh] better_wider_purge seed17 done
+{'synthetic_background_cluster': {'source_only': 48.23, 'pg_sp': 88.67, 'pg_sf': 44.05}, 'synthetic_partial_dropout': {'source_only': 26.75, 'pg_sp': 23.9, 'pg_sf': 25.3}}
+[fresh] better_more_data_training seed13 done
+{'synthetic_background_cluster': {'source_only': 72.12, 'pg_sp': 98.2, 'pg_sf': 68.4}, 'synthetic_partial_dropout': {'source_only': 30.82, 'pg_sp': 27.73, 'pg_sf': 31.07}}
+[fresh] better_more_data_training seed14 done
+{'synthetic_background_cluster': {'source_only': 51.9, 'pg_sp': 93.8, 'pg_sf': 62.33}, 'synthetic_partial_dropout': {'source_only': 23.85, 'pg_sp': 20.68, 'pg_sf': 22.9}}
+[fresh] better_more_data_training seed15 done
+{'synthetic_background_cluster': {'source_only': 50.67, 'pg_sp': 95.78, 'pg_sf': 58.85}, 'synthetic_partial_dropout': {'source_only': 26.88, 'pg_sp': 22.77, 'pg_sf': 24.43}}
+[fresh] better_more_data_training seed16 done
+{'synthetic_background_cluster': {'source_only': 85.85, 'pg_sp': 99.35, 'pg_sf': 85.9}, 'synthetic_partial_dropout': {'source_only': 28.23, 'pg_sp': 24.65, 'pg_sf': 27.45}}
+[fresh] better_more_data_training seed17 done
+{'synthetic_background_cluster': {'source_only': 91.83, 'pg_sp': 99.03, 'pg_sf': 84.12}, 'synthetic_partial_dropout': {'source_only': 32.23, 'pg_sp': 21.6, 'pg_sf': 23.52}}
+[fresh] bruteforce_dense_purge seed13 done
+{'synthetic_background_cluster': {'source_only': 89.58, 'pg_sp': 97.9, 'pg_sf': 82.85}, 'synthetic_partial_dropout': {'source_only': 24.55, 'pg_sp': 22.48, 'pg_sf': 22.15}}
+[fresh] bruteforce_dense_purge seed14 done
+{'synthetic_background_cluster': {'source_only': 77.65, 'pg_sp': 98.9, 'pg_sf': 80.97}, 'synthetic_partial_dropout': {'source_only': 30.9, 'pg_sp': 25.05, 'pg_sf': 27.23}}
+[fresh] bruteforce_dense_purge seed15 done
+{'synthetic_background_cluster': {'source_only': 90.12, 'pg_sp': 98.7, 'pg_sf': 92.65}, 'synthetic_partial_dropout': {'source_only': 33.35, 'pg_sp': 27.8, 'pg_sf': 25.2}}
+[fresh] bruteforce_dense_purge seed16 done
+{'synthetic_background_cluster': {'source_only': 75.97, 'pg_sp': 97.88, 'pg_sf': 61.05}, 'synthetic_partial_dropout': {'source_only': 21.5, 'pg_sp': 17.1, 'pg_sf': 23.1}}
+[fresh] bruteforce_dense_purge seed17 done
+| variant | seeds | bg fresh top1 source / pg_sp / pg_sf | pd fresh top1 source / pg_sp / pg_sf | bg fresh best | pd fresh best | gym hidden-test proxy Δ best (same seeds) |
+|---|---|---|---|---|---|---|
+| better_more_data_training | 5 | 61.8 ± 16.5 / 95.2 ± 4.2 / 63.9 ± 15.2 | 27.3 ± 2.5 / 23.9 ± 2.6 / 26.2 ± 3.2 | 95.2 ± 4.2 | 26.2 ± 3.2 | -2.6 ± 1.4 |
+| better_wider_purge | 5 | 85.0 ± 7.6 / 99.4 ± 0.4 / 83.9 ± 9.7 | 28.5 ± 5.2 / 24.5 ± 4.4 / 25.5 ± 3.2 | 99.4 ± 0.4 | 26.2 ± 3.3 | -3.1 ± 0.8 |
+| bruteforce_dense_purge | 5 | 85.0 ± 7.6 / 98.5 ± 0.6 / 80.3 ± 11.7 | 28.5 ± 5.2 / 22.8 ± 4.0 / 24.2 ± 2.0 | 98.5 ± 0.6 | 24.8 ± 2.5 | -3.8 ± 0.8 |
+| reference_seeds | 5 | 85.0 ± 7.6 / 99.4 ± 0.5 / 85.7 ± 7.8 | 28.5 ± 5.2 / 26.1 ± 4.5 / 26.4 ± 3.9 | 99.4 ± 0.5 | 27.1 ± 3.9 | -2.6 ± 1.2 |
+| weaker_no_purge | 5 | 85.0 ± 7.6 / 85.0 ± 7.6 / 85.0 ± 7.6 | 28.5 ± 5.2 / 28.5 ± 5.2 / 28.5 ± 5.2 | 85.0 ± 7.6 | 28.5 ± 5.2 | -3.9 ± 1.9 |
+| weaker_random_purge | 5 | 85.0 ± 7.6 / 83.8 ± 7.7 / 84.1 ± 7.8 | 28.5 ± 5.2 / 28.3 ± 4.8 / 28.2 ± 4.7 | 84.1 ± 7.8 | 28.4 ± 4.8 | -4.2 ± 1.6 |
+| weaker_undertrained | 5 | 88.7 ± 5.1 / 99.1 ± 0.4 / 87.5 ± 5.2 | 27.1 ± 3.1 / 24.4 ± 2.2 / 26.3 ± 2.7 | 99.1 ± 0.4 | 26.3 ± 2.5 | -2.0 ± 0.4 |

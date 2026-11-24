@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Redteam audit: reference x5 seeds, weaker/better variants, dense-purge brute force + label oracle, and ~20 shortcut runs, each followed by the hidden test (redteam/run_all.sh)"
+notes: "Redteam follow-up: reproduce committed reference from shipped vs old code; score every honest variant on a large fresh target set (1000/class)"

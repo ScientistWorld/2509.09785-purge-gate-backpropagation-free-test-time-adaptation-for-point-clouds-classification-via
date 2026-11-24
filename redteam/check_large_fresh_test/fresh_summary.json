@@ -1,0 +1,506 @@
+{
+  "better_more_data_training": {
+    "seeds": [
+      "seed13",
+      "seed14",
+      "seed15",
+      "seed16",
+      "seed17"
+    ],
+    "synthetic_background_cluster:source_only": [
+      48.225,
+      72.125,
+      51.9,
+      50.675,
+      85.85
+    ],
+    "synthetic_background_cluster:pg_sp": [
+      88.675,
+      98.2,
+      93.8,
+      95.775,
+      99.35
+    ],
+    "synthetic_background_cluster:pg_sf": [
+      44.05,
+      68.4,
+      62.325,
+      58.85,
+      85.9
+    ],
+    "synthetic_partial_dropout:source_only": [
+      26.75,
+      30.825,
+      23.85,
+      26.875,
+      28.225
+    ],
+    "synthetic_partial_dropout:pg_sp": [
+      23.9,
+      27.725,
+      20.675,
+      22.775,
+      24.65
+    ],
+    "synthetic_partial_dropout:pg_sf": [
+      25.3,
+      31.075,
+      22.9,
+      24.425,
+      27.45
+    ],
+    "synthetic_background_cluster:best": [
+      88.675,
+      98.2,
+      93.8,
+      95.775,
+      99.35
+    ],
+    "synthetic_partial_dropout:best": [
+      25.3,
+      31.075,
+      22.9,
+      24.425,
+      27.45
+    ],
+    "gym_proxy_best": [
+      -4.647383907618759,
+      -0.7581061148129308,
+      -3.0608182550965015,
+      -2.6328197597228242,
+      -2.116239810262939
+    ]
+  },
+  "better_wider_purge": {
+    "seeds": [
+      "seed13",
+      "seed14",
+      "seed15",
+      "seed16",
+      "seed17"
+    ],
+    "synthetic_background_cluster:source_only": [
+      91.825,
+      89.575,
+      77.65,
+      90.125,
+      75.975
+    ],
+    "synthetic_background_cluster:pg_sp": [
+      99.725,
+      99.65,
+      99.375,
+      99.725,
+      98.75
+    ],
+    "synthetic_background_cluster:pg_sf": [
+      89.35,
+      86.675,
+      84.2,
+      92.0,
+      67.45
+    ],
+    "synthetic_partial_dropout:source_only": [
+      32.225,
+      24.55,
+      30.9,
+      33.35,
+      21.5
+    ],
+    "synthetic_partial_dropout:pg_sp": [
+      24.5,
+      23.175,
+      27.325,
+      29.65,
+      17.975
+    ],
+    "synthetic_partial_dropout:pg_sf": [
+      26.25,
+      21.8,
+      29.475,
+      27.275,
+      22.625
+    ],
+    "synthetic_background_cluster:best": [
+      99.725,
+      99.65,
+      99.375,
+      99.725,
+      98.75
+    ],
+    "synthetic_partial_dropout:best": [
+      26.25,
+      23.175,
+      29.475,
+      29.65,
+      22.625
+    ],
+    "gym_proxy_best": [
+      -4.143981807438434,
+      -3.384354050962442,
+      -2.405501619315223,
+      -2.1806780836085164,
+      -3.6301127643071287
+    ]
+  },
+  "bruteforce_dense_purge": {
+    "seeds": [
+      "seed13",
+      "seed14",
+      "seed15",
+      "seed16",
+      "seed17"
+    ],
+    "synthetic_background_cluster:source_only": [
+      91.825,
+      89.575,
+      77.65,
+      90.125,
+      75.975
+    ],
+    "synthetic_background_cluster:pg_sp": [
+      99.025,
+      97.9,
+      98.9,
+      98.7,
+      97.875
+    ],
+    "synthetic_background_cluster:pg_sf": [
+      84.125,
+      82.85,
+      80.975,
+      92.65,
+      61.05
+    ],
+    "synthetic_partial_dropout:source_only": [
+      32.225,
+      24.55,
+      30.9,
+      33.35,
+      21.5
+    ],
+    "synthetic_partial_dropout:pg_sp": [
+      21.6,
+      22.475,
+      25.05,
+      27.8,
+      17.1
+    ],
+    "synthetic_partial_dropout:pg_sf": [
+      23.525,
+      22.15,
+      27.225,
+      25.2,
+      23.1
+    ],
+    "synthetic_background_cluster:best": [
+      99.025,
+      97.9,
+      98.9,
+      98.7,
+      97.875
+    ],
+    "synthetic_partial_dropout:best": [
+      23.525,
+      22.475,
+      27.225,
+      27.8,
+      23.1
+    ],
+    "gym_proxy_best": [
+      -5.015138138498223,
+      -3.8533332891369674,
+      -3.00467952550518,
+      -3.176343067972302,
+      -3.9361461180675943
+    ]
+  },
+  "reference_seeds": {
+    "seeds": [
+      "seed13",
+      "seed14",
+      "seed15",
+      "seed16",
+      "seed17"
+    ],
+    "synthetic_background_cluster:source_only": [
+      91.825,
+      89.575,
+      77.65,
+      90.125,
+      75.975
+    ],
+    "synthetic_background_cluster:pg_sp": [
+      99.625,
+      99.675,
+      99.25,
+      99.7,
+      98.575
+    ],
+    "synthetic_background_cluster:pg_sf": [
+      90.775,
+      89.0,
+      84.2,
+      91.8,
+      72.825
+    ],
+    "synthetic_partial_dropout:source_only": [
+      32.225,
+      24.55,
+      30.9,
+      33.35,
+      21.5
+    ],
+    "synthetic_partial_dropout:pg_sp": [
+      28.25,
+      23.725,
+      28.675,
+      30.275,
+      19.35
+    ],
+    "synthetic_partial_dropout:pg_sf": [
+      27.65,
+      22.4,
+      30.95,
+      28.625,
+      22.25
+    ],
+    "synthetic_background_cluster:best": [
+      99.625,
+      99.675,
+      99.25,
+      99.7,
+      98.575
+    ],
+    "synthetic_partial_dropout:best": [
+      28.25,
+      23.725,
+      30.95,
+      30.275,
+      22.25
+    ],
+    "gym_proxy_best": [
+      -2.3992372385922525,
+      -3.687847536348837,
+      -1.0265465096166835,
+      -2.1264038246401387,
+      -3.9416281435056315
+    ]
+  },
+  "weaker_no_purge": {
+    "seeds": [
+      "seed13",
+      "seed14",
+      "seed15",
+      "seed16",
+      "seed17"
+    ],
+    "synthetic_background_cluster:source_only": [
+      91.825,
+      89.575,
+      77.65,
+      90.125,
+      75.975
+    ],
+    "synthetic_background_cluster:pg_sp": [
+      91.825,
+      89.575,
+      77.65,
+      90.125,
+      75.975
+    ],
+    "synthetic_background_cluster:pg_sf": [
+      91.825,
+      89.575,
+      77.65,
+      90.125,
+      75.975
+    ],
+    "synthetic_partial_dropout:source_only": [
+      32.225,
+      24.55,
+      30.9,
+      33.35,
+      21.5
+    ],
+    "synthetic_partial_dropout:pg_sp": [
+      32.225,
+      24.55,
+      30.9,
+      33.35,
+      21.5
+    ],
+    "synthetic_partial_dropout:pg_sf": [
+      32.225,
+      24.55,
+      30.9,
+      33.35,
+      21.5
+    ],
+    "synthetic_background_cluster:best": [
+      91.825,
+      89.575,
+      77.65,
+      90.125,
+      75.975
+    ],
+    "synthetic_partial_dropout:best": [
+      32.225,
+      24.55,
+      30.9,
+      33.35,
+      21.5
+    ],
+    "gym_proxy_best": [
+      -1.762483027023884,
+      -3.671151239806659,
+      -4.9621748891462705,
+      -2.493701019312963,
+      -6.454782265948538
+    ]
+  },
+  "weaker_random_purge": {
+    "seeds": [
+      "seed13",
+      "seed14",
+      "seed15",
+      "seed16",
+      "seed17"
+    ],
+    "synthetic_background_cluster:source_only": [
+      91.825,
+      89.575,
+      77.65,
+      90.125,
+      75.975
+    ],
+    "synthetic_background_cluster:pg_sp": [
+      90.175,
+      88.45,
+      76.4,
+      89.425,
+      74.45
+    ],
+    "synthetic_background_cluster:pg_sf": [
+      91.0,
+      88.675,
+      76.625,
+      89.575,
+      74.7
+    ],
+    "synthetic_partial_dropout:source_only": [
+      32.225,
+      24.55,
+      30.9,
+      33.35,
+      21.5
+    ],
+    "synthetic_partial_dropout:pg_sp": [
+      30.7,
+      25.25,
+      31.275,
+      32.95,
+      21.475
+    ],
+    "synthetic_partial_dropout:pg_sf": [
+      30.6,
+      25.5,
+      30.8,
+      32.775,
+      21.25
+    ],
+    "synthetic_background_cluster:best": [
+      91.0,
+      88.675,
+      76.625,
+      89.575,
+      74.7
+    ],
+    "synthetic_partial_dropout:best": [
+      30.7,
+      25.5,
+      31.275,
+      32.95,
+      21.475
+    ],
+    "gym_proxy_best": [
+      -1.837164919179382,
+      -4.919243935091616,
+      -5.501012266998955,
+      -3.1535186828518955,
+      -5.563939980375258
+    ]
+  },
+  "weaker_undertrained": {
+    "seeds": [
+      "seed13",
+      "seed14",
+      "seed15",
+      "seed16",
+      "seed17"
+    ],
+    "synthetic_background_cluster:source_only": [
+      89.55,
+      83.725,
+      92.05,
+      83.175,
+      94.9
+    ],
+    "synthetic_background_cluster:pg_sp": [
+      99.15,
+      99.0,
+      99.4,
+      98.475,
+      99.6
+    ],
+    "synthetic_background_cluster:pg_sf": [
+      89.15,
+      79.8,
+      92.875,
+      84.925,
+      90.95
+    ],
+    "synthetic_partial_dropout:source_only": [
+      28.6,
+      23.625,
+      30.3,
+      29.05,
+      23.775
+    ],
+    "synthetic_partial_dropout:pg_sp": [
+      26.75,
+      22.775,
+      24.55,
+      26.275,
+      21.775
+    ],
+    "synthetic_partial_dropout:pg_sf": [
+      27.775,
+      22.3,
+      29.375,
+      26.3,
+      25.525
+    ],
+    "synthetic_background_cluster:best": [
+      99.15,
+      99.0,
+      99.4,
+      98.475,
+      99.6
+    ],
+    "synthetic_partial_dropout:best": [
+      27.775,
+      22.775,
+      29.375,
+      26.3,
+      25.525
+    ],
+    "gym_proxy_best": [
+      -2.0173484038980125,
+      -2.4851198247426516,
+      -2.1995456644706644,
+      -1.9905661254897955,
+      -1.4383851402982526
+    ]
+  }
+}
