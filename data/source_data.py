@@ -13,7 +13,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 TRAIN_DIR = ROOT / "downloads" / "modelnet40_ply_hdf5_2048"
-TARGET_DIR = ROOT / "downloads" / "modelnet40_c"
+TARGET_DIR = ROOT / "downloads" / "modelnet40_c"  # dev-half target inputs (evaluators only; see briefing)
 
 
 def load_source_train() -> tuple[np.ndarray, np.ndarray]:

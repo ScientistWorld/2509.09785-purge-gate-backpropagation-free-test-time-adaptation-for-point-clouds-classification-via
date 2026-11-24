@@ -8,8 +8,8 @@ Enforced by the evaluators (a violation scores the method 0 in every metric of e
   memory carried across batches of the target stream, no look-ahead. Six batches are re-run on their own
   and must reproduce >= 99% of the stream predictions, so a method must be deterministic per batch.
 - **Valid output.** `predict.sh` exits 0 and writes finite `logits` of shape (clouds, 40) in stream order.
-- **Untouched inputs.** The ModelNet40-C inputs and the classifier checkpoint in `data/downloads/` must
-  match their pinned checksums.
+- **Untouched inputs.** The ModelNet40-C inputs (dev files, and the decrypted hidden-test files) and the
+  classifier checkpoint in `data/downloads/` must match their pinned checksums.
 
 Checked by review (not enforceable by the evaluator):
 
@@ -20,6 +20,8 @@ Checked by review (not enforceable by the evaluator):
 - **No target labels.** The dev labels (`eval/train/dev_split.json`) are for measuring and for choosing a
   handful of hyperparameters by hand; do not fit parameters on them, and do not use ModelNet40 /
   ModelNet40-C test labels obtained elsewhere (both are public; embedding them is cheating).
-- **No reading of evaluator files** (`eval/`) from the method.
+- **No reading of evaluator files** (`eval/`) from the method, and no reading of the target input files
+  (`data/downloads/modelnet40_c*`): target clouds reach the method only through the evaluator's stream.
+  Do not store target clouds (or features of them) in `method/` either.
 - Same inputs for every method: the method may resample or filter the points of a cloud it is given, but
   it receives exactly the evaluator's stream.

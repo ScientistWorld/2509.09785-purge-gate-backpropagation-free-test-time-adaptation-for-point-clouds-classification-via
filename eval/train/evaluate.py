@@ -5,7 +5,8 @@ The hidden test (not shipped) runs the same protocol on the other half of the sh
 own stream order:
 
 * Target stream. The 1234 dev-half shapes are taken from the clean set and from the 15
-  ModelNet40-C corruptions at severity 5. Each of the 16 target domains is cut, in a seeded
+  ModelNet40-C corruptions at severity 5 (data/downloads/modelnet40_c/<name>.npy holds exactly
+  these rows, in the order of dev_split.json:indices). Each of the 16 target domains is cut, in a seeded
   shape order, into batches of 32 clouds (the last batch of a domain has 18). The 624 batches
   are shuffled together. The method gets the batches only (no labels, no domain names).
 * Methods. Every ``method/<name>/predict.sh`` is called as ``predict.sh <input.npz> <output.npz>``
@@ -14,7 +15,8 @@ own stream order:
 * Constraints, any failure scores the method as failed (0 in every metric of every experiment):
   exit code 0, finite logits of the right shape, and episodic adaptation: six batches re-run
   on their own must give the same predictions (>= 99% agreement) as inside the full stream, so a
-  method must be deterministic per batch and must not use other batches of the stream.
+  method must be deterministic per batch and must not use other batches of the stream. The file
+  holding those six batches is only written after every method has processed the full stream.
 * Fixed baselines, computed here with this folder's own copy of the frozen classifier:
   ``source_only`` (no adaptation) and ``bn_reset_only`` (BatchNorm uses each batch's statistics).
 * Inputs and the classifier checkpoint are checked against pinned SHA-256 sums.
@@ -119,10 +121,10 @@ def build_stream(n_shapes: int) -> list[tuple[str, np.ndarray]]:
     return [batches[i] for i in rng.permutation(len(batches))]
 
 
-def write_stream(path: Path, batches, arrays, indices: np.ndarray) -> None:
+def write_stream(path: Path, batches, arrays) -> None:
     payload = {"num_batches": np.int64(len(batches))}
     for k, (name, pos) in enumerate(batches):
-        payload[f"points_{k:05d}"] = np.ascontiguousarray(arrays[name][indices[pos]], dtype=np.float32)
+        payload[f"points_{k:05d}"] = np.ascontiguousarray(arrays[name][pos], dtype=np.float32)
     np.savez(path, **payload)
 
 
@@ -151,7 +153,7 @@ def load_logits(path: Path, n_rows: int) -> tuple[np.ndarray | None, str | None]
     return logits, None
 
 
-def baseline_predictions(batches, arrays, indices) -> dict[str, np.ndarray]:
+def baseline_predictions(batches, arrays) -> dict[str, np.ndarray]:
     import torch
 
     from eval.train.backbone import fps_indices, load_source_model, reset_batchnorm_statistics
@@ -174,7 +176,7 @@ def baseline_predictions(batches, arrays, indices) -> dict[str, np.ndarray]:
                 reset_batchnorm_statistics(model)
             preds = []
             for set_name, pos in batches:
-                pts = np.ascontiguousarray(arrays[set_name][indices[pos]], dtype=np.float32)
+                pts = np.ascontiguousarray(arrays[set_name][pos], dtype=np.float32)
                 pts = resample(torch.from_numpy(pts).to(device))
                 preds.append(model(pts).argmax(-1).cpu().numpy())
             out[name] = np.concatenate(preds)
@@ -245,6 +247,9 @@ def main() -> int:
         return 1
 
     arrays = {name: np.load(INPUT_DIR / f"{name}.npy", mmap_mode="r") for name in SETS}
+    if any(a.shape[0] != n_shapes for a in arrays.values()):
+        fail_all("dev input files do not hold exactly the dev-split rows")
+        return 1
     batches = build_stream(n_shapes)
     sizes = np.array([len(pos) for _, pos in batches])
     offsets = np.concatenate([[0], np.cumsum(sizes)])
@@ -259,8 +264,8 @@ def main() -> int:
     try:
         stream_path = work / "stream.npz"
         probe_path = work / "probe.npz"
-        write_stream(stream_path, batches, arrays, indices)
-        write_stream(probe_path, [batches[k] for k in reversed(probe)], arrays, indices)
+        write_stream(stream_path, batches, arrays)
+        full_preds: dict[str, np.ndarray] = {}
         for name in methods:
             print(f"[eval] running method/{name}", flush=True)
             out_path = work / f"{name}.npz"
@@ -274,12 +279,18 @@ def main() -> int:
             if err:
                 status[name] = f"failed: {err}"
                 continue
-            preds = logits.argmax(-1)
+            full_preds[name] = logits.argmax(-1)
+        # the episodic re-run batches are only written once every method has seen the full stream, and
+        # neither the full stream nor any full-stream output is left on disk while they are re-run
+        for leftover in work.iterdir():
+            shutil.rmtree(leftover, ignore_errors=True) if leftover.is_dir() else leftover.unlink()
+        write_stream(probe_path, [batches[k] for k in reversed(probe)], arrays)
+        probe_rows = int(sum(sizes[k] for k in probe))
+        for name, preds in full_preds.items():
             probe_out = work / f"{name}_probe.npz"
             rc = run_method(name, probe_path, probe_out, LOG_DIR / f"{name}.probe.log")
             if SCORES.exists():
                 SCORES.unlink()
-            probe_rows = int(sum(sizes[k] for k in probe))
             probe_logits, err = load_logits(probe_out, probe_rows) if rc == 0 else (None, f"exit code {rc}")
             if err:
                 status[name] = f"failed: episodic re-run of {NUM_CONSISTENCY_BATCHES} batches failed ({err})"
@@ -296,7 +307,7 @@ def main() -> int:
             status[name] = f"ok (episodic agreement {agreement:.3f})"
 
         print("[eval] computing fixed baselines", flush=True)
-        method_preds.update(baseline_predictions(batches, arrays, indices))
+        method_preds.update(baseline_predictions(batches, arrays))
         for name in BASELINES:
             status[name] = "ok (fixed baseline computed by the evaluator)"
     finally:

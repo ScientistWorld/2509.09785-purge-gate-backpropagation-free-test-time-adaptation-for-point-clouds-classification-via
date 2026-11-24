@@ -2,13 +2,17 @@
 # Fetches every external artifact this gym needs into data/downloads/ (idempotent).
 #   * Point-MAE ModelNet40 classifier (the frozen source model)       ~265 MB
 #   * ModelNet40 (HDF5, 2048 pts) - only the training split is kept    ~435 MB download
-#   * ModelNet40-C (Sun et al. 2022) - clean + 15 corruptions, sev. 5 ~2.0 GB download, ~470 MB kept
-# Disk after extraction: ~1.1 GB. Target labels are never written to data/: the archives are
-# deleted after extraction and the target shapes' labels live in the evaluators only.
+#   * ModelNet40-C (Sun et al. 2022) - clean + 15 corruptions, sev. 5 ~2.0 GB download, ~470 MB kept:
+#       dev half in plain form (data/downloads/modelnet40_c/), hidden-test half encrypted for the
+#       hidden-test evaluator (data/downloads/modelnet40_c_hidden/), see data/prepare_modelnet40.py
+# Disk after extraction: ~1.1 GB. Target labels are never written to data/: the archives (which
+# contain them) are deleted when this script exits, also on failure, and the target shapes' labels
+# live in the evaluators only.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 DL=data/downloads
 mkdir -p "$DL/point_mae" "$DL/raw"
+trap 'rm -rf "$DL/raw"' EXIT
 
 fetch() {  # fetch <url> <dest>
   if [ ! -s "$2" ]; then
@@ -30,11 +34,11 @@ if [ ! -s "$DL/modelnet40_ply_hdf5_2048/ply_data_train4.h5" ]; then
 fi
 
 # 3. Target-domain inputs: ModelNet40-C, clean + 15 corruptions at severity 5 (no labels kept).
-if [ ! -s "$DL/modelnet40_c/lidar.npy" ] || [ ! -s "$DL/modelnet40_c/clean.npy" ]; then
+if [ ! -s "$DL/modelnet40_c/lidar.npy" ] || [ ! -s "$DL/modelnet40_c/clean.npy" ] \
+   || [ ! -s "$DL/modelnet40_c_hidden/manifest.json" ]; then
   fetch "https://zenodo.org/records/6017834/files/modelnet40_c.zip?download=1" "$DL/raw/modelnet40_c.zip"
   python3 -I data/prepare_modelnet40.py extract-targets "$DL/raw/modelnet40_c.zip"
 fi
 
-rm -rf "$DL/raw"
 echo "data/downloads ready:"
 du -sh "$DL"/* 2>/dev/null || true

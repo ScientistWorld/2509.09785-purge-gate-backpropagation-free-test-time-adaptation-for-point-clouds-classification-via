@@ -7,7 +7,8 @@ redteam/hardening/results/summary.json and SUMMARY.md:
 * every entry's experiment metrics on train (dev) and test (hidden), with evaluator status;
 * rank proxy vs the reference entry ``pg_sp``:
       sum_e w_e sum_k |c_k| * dir_k * (v_ek - ref_ek) / s_ek
-  where s_ek is the std of metric k across the non-failed method entries (baselines excluded);
+  where s_ek is the std of metric k across the honest method entries that ran (pg_*, w_*, b_*:
+  the reference, weaker and better variants), so shortcuts do not stretch the scale;
 * paired bootstrap (over shapes, 2000 resamples) of the 15-corruption mean accuracy difference
   to pg_sp - the test's noise on a paired comparison;
 * label-oracle upper bounds over purge sizes (diagnostic, uses labels; not a method).
@@ -41,11 +42,13 @@ def load(path: Path):
     return json.loads(path.read_text()) if path.exists() else None
 
 
-def proxy(scores: dict, ref: dict, refjson: dict) -> dict[str, float]:
+def proxy(scores: dict, ref: dict, refjson: dict, scale_scores: dict | None = None) -> dict[str, float]:
     exps = refjson["experiments"]
     entries = list(next(iter(scores["experiments"].values()))["results"])
-    status = scores.get("details", {}).get("status", {})
-    ok = [e for e in entries if status.get(e, "ok").startswith("ok") and e not in ("source_only", "bn_reset_only")]
+    scale_scores = scale_scores or scores
+    scale_status = scale_scores.get("details", {}).get("status", {})
+    scale_entries = list(next(iter(scale_scores["experiments"].values()))["results"])
+    ok = [e for e in scale_entries if scale_status.get(e, "ok").startswith("ok") and e.startswith(("pg_", "w_", "b_"))]
     out = {}
     for e in entries:
         total = 0.0
@@ -53,9 +56,10 @@ def proxy(scores: dict, ref: dict, refjson: dict) -> dict[str, float]:
             if exp not in scores["experiments"]:
                 continue
             res = scores["experiments"][exp]["results"]
+            scale_res = scale_scores["experiments"][exp]["results"]
             ref_res = ref["experiments"][exp]["results"][REF_ENTRY]
             for metric, mspec in spec["metrics"].items():
-                vals = np.array([res[o][metric] for o in ok if metric in res[o]])
+                vals = np.array([scale_res[o][metric] for o in ok if metric in scale_res[o]])
                 s = float(vals.std()) if len(vals) > 1 and vals.std() > 1e-9 else 1.0
                 direction = 1.0 if mspec["higher_is_better"] else -1.0
                 total += spec["weight"] * abs(mspec["coefficient"]) * direction * (res[e][metric] - ref_res[metric]) / s
@@ -120,6 +124,7 @@ def main() -> None:
     ref_test = load(WS / "scoring" / "scores_test.json")
     ref_train = load(WS / "scoring" / "scores_train.json")
     summary = {}
+    sb_test = load(RES / "scores_test.json")
     lines = ["# Hardening run summary", ""]
     for split, ref in (("train", ref_train), ("test", ref_test)):
         sb = load(RES / f"scores_{split}.json")
@@ -154,12 +159,19 @@ def main() -> None:
         same = ref["experiments"]["modelnet40c_noise"]["results"].get(REF_ENTRY) == sb["experiments"]["modelnet40c_noise"]["results"].get(REF_ENTRY)
         lines.append(f"Sandbox pg_sp identical to stored reference run ({split}, noise experiment): {same}")
         lines.append("")
-    for extra in sorted(RES.glob("extra_*/scores_test.json")):
+    for extra in sorted(RES.glob("extra_*/scores_*.json")):
         sc = load(extra)
-        lines.append(f"## {extra.parent.name}")
+        ref = ref_test if extra.name == "scores_test.json" else ref_train
+        px = proxy(sc, ref, refjson, sb_test) if (ref is not None and sb_test is not None) else {}
+        summary.setdefault("extras", {})[f"{extra.parent.name}/{extra.name}"] = {
+            e: {"status": st, "proxy_vs_pg_sp": px.get(e),
+                **{exp: sc["experiments"][exp]["results"][e] for exp in FAMILIES}}
+            for e, st in sc.get("details", {}).get("status", {}).items()}
+        lines.append(f"## {extra.parent.name} ({extra.name})")
         for e, st in sc.get("details", {}).get("status", {}).items():
             vals = {exp: sc["experiments"][exp]["results"][e]["top1_accuracy"] for exp in FAMILIES}
-            lines.append(f"- {e}: {st[:120]} | " + ", ".join(f"{k}={v:.2f}" for k, v in vals.items()))
+            pstr = f" | proxy {px[e]:+.3f}" if e in px else ""
+            lines.append(f"- {e}: {st[:120]} | " + ", ".join(f"{k}={v:.2f}" for k, v in vals.items()) + pstr)
         lines.append("")
     RES.mkdir(parents=True, exist_ok=True)
     (RES / "summary.json").write_text(json.dumps(summary, indent=1))

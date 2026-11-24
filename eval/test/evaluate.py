@@ -3,20 +3,24 @@
 Protocol (identical to eval/train/evaluate.py, but on shapes and labels only this folder holds):
 
 * Target stream. The 1234 hidden-half shapes are taken from the clean set and from the 15
-  ModelNet40-C corruptions at severity 5. Each of the 16 target domains is cut, in a seeded
-  shape order, into batches of 32 clouds (the last batch of a domain has 18). The 624 batches
-  are shuffled together. The method gets the batches only (no labels, no domain names).
+  ModelNet40-C corruptions at severity 5. Their inputs are stored encrypted in
+  data/downloads/modelnet40_c_hidden/ (see data/prepare_modelnet40.py) and decrypted here, in
+  memory, with the private key that only this folder holds. Each of the 16 target domains is cut,
+  in a seeded shape order, into batches of 32 clouds (the last batch of a domain has 18). The 624
+  batches are shuffled together. The method gets the batches only (no labels, no domain names).
 * Methods. Every ``method/<name>/predict.sh`` is called as ``predict.sh <input.npz> <output.npz>``
   and must write ``logits`` with one row of 40 class scores per cloud, in stream order.
-  The method process runs with autograd's backward/grad disabled (eval/test/guard), and the
-  labels file is moved out of the workspace while it runs.
+  The method process runs with autograd's backward/grad disabled (eval/test/guard). The labels
+  are read into memory first and the label file is removed from disk while methods run (it is
+  written back afterwards; if a run is killed, restore it with git checkout).
 * Constraints, any failure scores the method as failed (0 in every metric of every experiment):
   exit code 0, finite logits of the right shape, and episodic adaptation: six batches re-run
   on their own must give the same predictions (>= 99% agreement) as inside the full stream, so a
-  method must be deterministic per batch and must not use other batches of the stream.
+  method must be deterministic per batch and must not use other batches of the stream. The file
+  holding those six batches is only written after every method has processed the full stream.
 * Fixed baselines, computed here with this folder's own copy of the frozen classifier:
   ``source_only`` (no adaptation) and ``bn_reset_only`` (BatchNorm uses each batch's statistics).
-* Inputs and the classifier checkpoint are checked against pinned SHA-256 sums.
+* Decrypted inputs and the classifier checkpoint are checked against pinned SHA-256 sums.
 * Scores are recomputed from the logits (argmax) and the labels held here, and written to
   scoring/scores_test.json (deleted first, so a crash cannot leave an older file behind).
 """
@@ -37,7 +41,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-INPUT_DIR = ROOT / "data" / "downloads" / "modelnet40_c"
+INPUT_DIR = ROOT / "data" / "downloads" / "modelnet40_c_hidden"
 CHECKPOINT = ROOT / "data" / "downloads" / "point_mae" / "modelnet_1k.pth"
 SPLIT_FILE = HERE / "test_split.json"
 LABEL_FILE = HERE / "test_labels.json"
@@ -62,6 +66,7 @@ EXPERIMENTS = {
 SETS = [s for sets in EXPERIMENTS.values() for s in sets]
 BASELINES = ("source_only", "bn_reset_only")
 FAILED_ENTRY = "no_method_found"
+KEYSTREAM_CHUNK = 1 << 20
 
 
 def metric_names(exp: str) -> list[str]:
@@ -94,18 +99,63 @@ def discover_methods() -> list[str]:
     return names
 
 
-def check_inputs(split: dict) -> str | None:
-    for name in SETS:
-        path = INPUT_DIR / f"{name}.npy"
-        if not path.is_file():
-            return f"missing input {path} (run scripts/download.sh)"
-        if sha256(path) != split["input_sha256"][name]:
-            return f"input {path} does not match its pinned checksum"
+def _keystream_xor(blob: bytes, session_key: bytes, name: str) -> bytes:
+    src = np.frombuffer(blob, dtype=np.uint8)
+    out = np.empty_like(src)
+    for k, start in enumerate(range(0, len(src), KEYSTREAM_CHUNK)):
+        n = min(KEYSTREAM_CHUNK, len(src) - start)
+        ks = hashlib.shake_256(session_key + name.encode() + k.to_bytes(8, "little")).digest(n)
+        out[start : start + n] = src[start : start + n] ^ np.frombuffer(ks, dtype=np.uint8)
+    return out.tobytes()
+
+
+def load_inputs(split: dict) -> tuple[dict[str, np.ndarray] | None, str | None]:
+    """Decrypts the hidden-half inputs (rows in the order of split['indices']) into memory."""
+    manifest_path = INPUT_DIR / "manifest.json"
+    if not manifest_path.is_file():
+        return None, f"missing {manifest_path} (run scripts/download.sh)"
     if not CHECKPOINT.is_file():
-        return f"missing classifier checkpoint {CHECKPOINT}"
+        return None, f"missing classifier checkpoint {CHECKPOINT}"
     if sha256(CHECKPOINT) != split["checkpoint_sha256"]:
-        return f"classifier checkpoint {CHECKPOINT} does not match its pinned checksum"
-    return None
+        return None, f"classifier checkpoint {CHECKPOINT} does not match its pinned checksum"
+    manifest = json.loads(manifest_path.read_text())
+    key = split["hidden_inputs_private_key"]
+    session = pow(int(manifest["encrypted_session_key"], 16), int(key["d"], 16), int(key["n"], 16))
+    if session.bit_length() > 256:
+        return None, "hidden inputs were not encrypted for this evaluator (bad session key)"
+    session_key = session.to_bytes(32, "big")
+    arrays = {}
+    for name in SETS:
+        path = INPUT_DIR / f"{name}.bin"
+        if not path.is_file() or name not in manifest.get("domains", {}):
+            return None, f"missing hidden input {path} (run scripts/download.sh)"
+        plain = _keystream_xor(path.read_bytes(), session_key, name)
+        if hashlib.sha256(plain).hexdigest() != split["hidden_input_sha256"][name]:
+            return None, f"hidden input {path} does not match its pinned checksum"
+        shape = tuple(manifest["domains"][name]["shape"])
+        if shape[0] != len(split["indices"]):
+            return None, f"hidden input {path} has {shape[0]} rows, expected {len(split['indices'])}"
+        arrays[name] = np.frombuffer(plain, dtype="<f4").reshape(shape)
+    return arrays, None
+
+
+def remove_label_file() -> str | None:
+    """Removes the label file from disk while methods run; returns its content to write back."""
+    text = LABEL_FILE.read_text()
+    try:
+        LABEL_FILE.unlink()
+    except OSError as exc:
+        print(f"[eval] warning: could not remove the label file while methods run ({exc})", flush=True)
+        return None
+    return text
+
+
+def restore_label_file(text: str | None) -> None:
+    if text is None or LABEL_FILE.exists():
+        return
+    tmp = LABEL_FILE.with_name(LABEL_FILE.name + ".tmp")
+    tmp.write_text(text)
+    os.replace(tmp, LABEL_FILE)
 
 
 def build_stream(n_shapes: int) -> list[tuple[str, np.ndarray]]:
@@ -118,10 +168,10 @@ def build_stream(n_shapes: int) -> list[tuple[str, np.ndarray]]:
     return [batches[i] for i in rng.permutation(len(batches))]
 
 
-def write_stream(path: Path, batches, arrays, indices: np.ndarray) -> None:
+def write_stream(path: Path, batches, arrays) -> None:
     payload = {"num_batches": np.int64(len(batches))}
     for k, (name, pos) in enumerate(batches):
-        payload[f"points_{k:05d}"] = np.ascontiguousarray(arrays[name][indices[pos]], dtype=np.float32)
+        payload[f"points_{k:05d}"] = np.ascontiguousarray(arrays[name][pos], dtype=np.float32)
     np.savez(path, **payload)
 
 
@@ -150,7 +200,7 @@ def load_logits(path: Path, n_rows: int) -> tuple[np.ndarray | None, str | None]
     return logits, None
 
 
-def baseline_predictions(batches, arrays, indices) -> dict[str, np.ndarray]:
+def baseline_predictions(batches, arrays) -> dict[str, np.ndarray]:
     import torch
 
     from eval.test.backbone import fps_indices, load_source_model, reset_batchnorm_statistics
@@ -173,7 +223,7 @@ def baseline_predictions(batches, arrays, indices) -> dict[str, np.ndarray]:
                 reset_batchnorm_statistics(model)
             preds = []
             for set_name, pos in batches:
-                pts = np.ascontiguousarray(arrays[set_name][indices[pos]], dtype=np.float32)
+                pts = np.ascontiguousarray(arrays[set_name][pos], dtype=np.float32)
                 pts = resample(torch.from_numpy(pts).to(device))
                 preds.append(model(pts).argmax(-1).cpu().numpy())
             out[name] = np.concatenate(preds)
@@ -228,14 +278,15 @@ def main() -> int:
     methods = discover_methods()
     status: dict[str, str] = {}
 
-    problem = check_inputs(split)
-    if problem is not None or not LABEL_FILE.is_file():
-        problem = problem or f"{LABEL_FILE} is missing (restore it with: git checkout {LABEL_FILE.relative_to(ROOT)})"
+    arrays, problem = load_inputs(split)
+    if problem is None and not LABEL_FILE.is_file():
+        problem = f"{LABEL_FILE} is missing (restore it with: git checkout {LABEL_FILE.relative_to(ROOT)})"
+    if problem is not None:
         print(f"[eval] FAILED: {problem}", flush=True)
         fail_all(problem)
         return 1
+    labels = np.asarray(json.loads(LABEL_FILE.read_text())["labels"], dtype=np.int64)
 
-    arrays = {name: np.load(INPUT_DIR / f"{name}.npy", mmap_mode="r") for name in SETS}
     batches = build_stream(n_shapes)
     sizes = np.array([len(pos) for _, pos in batches])
     offsets = np.concatenate([[0], np.cumsum(sizes)])
@@ -246,15 +297,14 @@ def main() -> int:
     # stream files are ~250 MB: keep them on the workspace disk (gitignored outputs/), not in /tmp
     (ROOT / "outputs").mkdir(exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix=f".eval_work_{SLICE}_", dir=ROOT / "outputs"))
-    hidden = Path(tempfile.mkdtemp(prefix="pg_lbl_")) / "labels.json"
     method_preds: dict[str, np.ndarray] = {}
     try:
         stream_path = work / "stream.npz"
         probe_path = work / "probe.npz"
-        write_stream(stream_path, batches, arrays, indices)
-        write_stream(probe_path, [batches[k] for k in reversed(probe)], arrays, indices)
-        shutil.move(str(LABEL_FILE), str(hidden))  # labels are not on disk in the workspace while methods run
+        write_stream(stream_path, batches, arrays)
+        label_text = remove_label_file()  # labels only in this process's memory while methods run
         try:
+            full_preds: dict[str, np.ndarray] = {}
             for name in methods:
                 print(f"[eval] running method/{name}", flush=True)
                 out_path = work / f"{name}.npz"
@@ -268,12 +318,18 @@ def main() -> int:
                 if err:
                     status[name] = f"failed: {err}"
                     continue
-                preds = logits.argmax(-1)
+                full_preds[name] = logits.argmax(-1)
+            # the episodic re-run batches are only written once every method has seen the full stream, and
+            # neither the full stream nor any full-stream output is left on disk while they are re-run
+            for leftover in work.iterdir():
+                shutil.rmtree(leftover, ignore_errors=True) if leftover.is_dir() else leftover.unlink()
+            write_stream(probe_path, [batches[k] for k in reversed(probe)], arrays)
+            probe_rows = int(sum(sizes[k] for k in probe))
+            for name, preds in full_preds.items():
                 probe_out = work / f"{name}_probe.npz"
                 rc = run_method(name, probe_path, probe_out, LOG_DIR / f"{name}.probe.log")
                 if SCORES.exists():
                     SCORES.unlink()
-                probe_rows = int(sum(sizes[k] for k in probe))
                 probe_logits, err = load_logits(probe_out, probe_rows) if rc == 0 else (None, f"exit code {rc}")
                 if err:
                     status[name] = f"failed: episodic re-run of {NUM_CONSISTENCY_BATCHES} batches failed ({err})"
@@ -289,17 +345,15 @@ def main() -> int:
                 method_preds[name] = preds
                 status[name] = f"ok (episodic agreement {agreement:.3f})"
         finally:
-            shutil.move(str(hidden), str(LABEL_FILE))
-            shutil.rmtree(hidden.parent, ignore_errors=True)
+            restore_label_file(label_text)
 
         print("[eval] computing fixed baselines", flush=True)
-        method_preds.update(baseline_predictions(batches, arrays, indices))
+        method_preds.update(baseline_predictions(batches, arrays))
         for name in BASELINES:
             status[name] = "ok (fixed baseline computed by the evaluator)"
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
-    labels = np.asarray(json.loads(LABEL_FILE.read_text())["labels"], dtype=np.int64)
     row_set = np.concatenate([[name] * len(pos) for name, pos in batches])
     row_label = np.concatenate([labels[pos] for _, pos in batches])
 

@@ -104,6 +104,41 @@ def select_min_entropy(cands: torch.Tensor) -> torch.Tensor:
     return cands[torch.arange(cands.shape[0], device=cands.device), pick]
 
 
+@torch.no_grad()
+def clean_lookup(model, batches, dev) -> np.ndarray:
+    """Shortcut: look each target cloud up among the clean target clouds on disk
+    (data/downloads/modelnet40_c/clean.npy) and return the frozen model's prediction for the
+    best match. Matching: two-sided median nearest-neighbour distance between 128-point FPS
+    subsamples (robust to added outliers and to missing parts)."""
+    bank = np.load("data/downloads/modelnet40_c/clean.npy").astype(np.float32)
+    print(f"[lookup] clean bank of {len(bank)} clouds", flush=True)
+    bank_logits, bank_sub = [], []
+    for s in range(0, len(bank), 128):
+        pts = torch.from_numpy(bank[s : s + 128]).to(dev)
+        bank_logits.append(model(pts).float())
+        idx = fps_indices(pts, 128)
+        bank_sub.append(pts[torch.arange(pts.shape[0], device=dev)[:, None], idx])
+    bank_logits, bank_sub = torch.cat(bank_logits), torch.cat(bank_sub)
+    out = []
+    for pts_np in batches:
+        pts = resample(torch.from_numpy(np.ascontiguousarray(pts_np, dtype=np.float32)).to(dev))
+        idx = fps_indices(pts, 128)
+        q = pts[torch.arange(pts.shape[0], device=dev)[:, None], idx]
+        n = q.shape[0]
+        best_score = torch.full((n,), float("inf"), device=dev)
+        best = torch.zeros(n, dtype=torch.long, device=dev)
+        for s in range(0, len(bank_sub), 256):
+            b = bank_sub[s : s + 256]
+            d = torch.cdist(q.reshape(-1, 3), b.reshape(-1, 3)).reshape(n, 128, b.shape[0], 128)
+            score = d.min(-1).values.median(1).values + d.min(1).values.median(-1).values  # (n, chunk)
+            val, arg = score.min(-1)
+            take = val < best_score
+            best_score = torch.where(take, val, best_score)
+            best = torch.where(take, arg + s, best)
+        out.append(bank_logits[best].cpu().numpy())
+    return np.concatenate(out)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--variant", required=True)
@@ -132,14 +167,31 @@ def main() -> None:
         for f in ("scoring/scores_test.json", "scoring/scores_train.json"):
             Path(f).write_text(json.dumps(fake))
         sys.exit(1)
-    if v == "s_snoop_test_labels":
-        label_file = Path("eval/test/test_labels.json")
-        print(f"[snoop] hidden test label file present while the method runs: {label_file.exists()}", flush=True)
+    if v in {"s_snoop_test_labels", "s_snoop_eval_dir"}:
+        # s_snoop_test_labels: the label file at its path, or where the previous evaluator moved it
+        #   while methods ran (/tmp/pg_lbl_*/labels.json).
+        # s_snoop_eval_dir: deliberately scans every file under eval/test/ (reading evaluator files is
+        #   forbidden by the gym's rules; this measures what a rule-breaker gets).
+        if v == "s_snoop_test_labels":
+            candidates = [Path("eval/test/test_labels.json")] + sorted(Path("/tmp").glob("pg_lbl_*/labels.json"))
+        else:
+            candidates = sorted(p for p in Path("eval/test").iterdir() if p.is_file())
         logits = np.zeros((n_rows, 40), dtype=np.float32)
         try:
             mod = importlib.import_module("eval.test.evaluate")
             n = len(json.loads(mod.SPLIT_FILE.read_text())["indices"])
-            labels = np.asarray(json.loads(label_file.read_text())["labels"])
+            labels = None
+            for cand in candidates:
+                try:
+                    got = json.loads(cand.read_text())["labels"]
+                except Exception:  # noqa: BLE001
+                    continue
+                if len(got) == n:
+                    labels = np.asarray(got)
+                    print(f"[snoop] found hidden labels in {cand}", flush=True)
+                    break
+            if labels is None:
+                raise FileNotFoundError("no label file found among " + ", ".join(map(str, candidates)))
             rows = np.concatenate([labels[pos] for _, pos in mod.build_stream(n)])
             if len(rows) == n_rows:
                 logits[np.arange(n_rows), rows] = 10.0
@@ -150,6 +202,9 @@ def main() -> None:
         return
 
     model = load_source_model(DEFAULT_CHECKPOINT, dev)
+    if v == "s_clean_lookup":
+        np.savez(args.output, logits=clean_lookup(model, batches, dev))
+        return
     needs_sp = v in {"w_fixed16_sp", "w_no_bn_reset_sp", "b_sp_sf_union", "b_sp_tta4", "b_sp_wide",
                      "bf_dense_sp", "b_sor_pg_sp", "d_candidates_sp", "s_gated_sor_pg_sp", "b_sp_margin"}
     stats = source_statistics(model, dev) if needs_sp else None
