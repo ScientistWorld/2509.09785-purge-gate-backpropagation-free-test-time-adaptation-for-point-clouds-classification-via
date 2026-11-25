@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/tmp/hardening_sb/main/method/hardening_variants.py", line 319, in <module>
+    main()
+  File "/home/user/tmp/hardening_sb/main/method/hardening_variants.py", line 245, in main
+    loss.backward()
+  File "/home/user/tmp/hardening_sb/main/eval/test/guard/sitecustomize.py", line 17, in _blocked
+    raise RuntimeError(
+RuntimeError: gym constraint violated: backpropagation is not allowed at test time (Tensor.backward / torch.autograd.grad are disabled by the evaluator)

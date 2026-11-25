@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Final hardening check: reference (dev + hidden test) alone on the node, then weaker/better variants, gated-SOR rules, fixed shortcuts vs pre-fix evaluator, tampered inputs; validate.py"
+notes: "Final evaluator (points shuffled per cloud, single 15-corruption experiment): reference dev+test alone, then weaker/better variants, gated-SOR, truncate-1024 / clean-lookup / label-snoop shortcuts vs pre-fix evaluator, tampered inputs; validate.py"

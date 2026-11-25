@@ -3,99 +3,45 @@
   "split": "dev half of the ModelNet40 test shapes (class-stratified), ModelNet40-C severity 5",
   "num_shapes_per_domain": 1234,
   "experiments": {
-    "modelnet40c_noise": {
+    "modelnet40c": {
       "domains": [
         "uniform",
         "gaussian",
         "impulse",
         "upsampling",
-        "background"
-      ],
-      "num_examples": 6170,
-      "results": {
-        "source_only": {
-          "top1_accuracy": 57.504051863857384,
-          "worst_corruption_accuracy": 17.01782820097245,
-          "class_balanced_accuracy": 52.927441860465116
-        },
-        "bn_reset_only": {
-          "top1_accuracy": 67.11507293354943,
-          "worst_corruption_accuracy": 25.44570502431118,
-          "class_balanced_accuracy": 61.90581395348837
-        },
-        "pg_sf": {
-          "top1_accuracy": 68.93030794165315,
-          "worst_corruption_accuracy": 42.706645056726096,
-          "class_balanced_accuracy": 63.11372093023256
-        },
-        "pg_sp": {
-          "top1_accuracy": 72.57698541329012,
-          "worst_corruption_accuracy": 53.80875202593193,
-          "class_balanced_accuracy": 66.98976744186047
-        }
-      }
-    },
-    "modelnet40c_density": {
-      "domains": [
+        "background",
         "occlusion",
         "lidar",
         "density_inc",
         "density",
-        "cutout"
-      ],
-      "num_examples": 6170,
-      "results": {
-        "source_only": {
-          "top1_accuracy": 68.34683954619125,
-          "worst_corruption_accuracy": 32.49594813614263,
-          "class_balanced_accuracy": 67.37837209302326
-        },
-        "bn_reset_only": {
-          "top1_accuracy": 71.96110210696921,
-          "worst_corruption_accuracy": 44.16531604538088,
-          "class_balanced_accuracy": 70.33395348837209
-        },
-        "pg_sf": {
-          "top1_accuracy": 70.40518638573744,
-          "worst_corruption_accuracy": 43.51701782820097,
-          "class_balanced_accuracy": 69.28255813953487
-        },
-        "pg_sp": {
-          "top1_accuracy": 70.68071312803889,
-          "worst_corruption_accuracy": 42.86871961102107,
-          "class_balanced_accuracy": 69.5753488372093
-        }
-      }
-    },
-    "modelnet40c_transform": {
-      "domains": [
+        "cutout",
         "rotation",
         "shear",
         "distortion",
         "distortion_rbf",
         "distortion_rbf_inv"
       ],
-      "num_examples": 6170,
+      "num_examples": 18510,
       "results": {
         "source_only": {
-          "top1_accuracy": 72.78768233387358,
-          "worst_corruption_accuracy": 47.730956239870345,
-          "class_balanced_accuracy": 69.57325581395348
+          "top1_accuracy": 66.19665045921124,
+          "worst_corruption_accuracy": 16.450567260940034,
+          "class_balanced_accuracy": 63.26240310077519
         },
         "bn_reset_only": {
-          "top1_accuracy": 76.40194489465155,
-          "worst_corruption_accuracy": 56.56401944894651,
-          "class_balanced_accuracy": 72.69
+          "top1_accuracy": 71.70178282009725,
+          "worst_corruption_accuracy": 25.283630470016206,
+          "class_balanced_accuracy": 68.45682170542636
         },
         "pg_sf": {
-          "top1_accuracy": 74.40842787682334,
-          "worst_corruption_accuracy": 53.484602917341974,
-          "class_balanced_accuracy": 71.13976744186047
+          "top1_accuracy": 71.2965964343598,
+          "worst_corruption_accuracy": 43.27390599675851,
+          "class_balanced_accuracy": 67.98736434108528
         },
         "pg_sp": {
-          "top1_accuracy": 73.3387358184765,
-          "worst_corruption_accuracy": 52.43111831442464,
-          "class_balanced_accuracy": 70.2660465116279
+          "top1_accuracy": 72.03133441383036,
+          "worst_corruption_accuracy": 44.246353322528364,
+          "class_balanced_accuracy": 69.05170542635659
         }
       }
     },
@@ -106,20 +52,20 @@
       "num_examples": 1234,
       "results": {
         "source_only": {
-          "top1_accuracy": 92.54457050243113,
-          "class_balanced_accuracy": 89.37906976744185
+          "top1_accuracy": 92.78768233387358,
+          "class_balanced_accuracy": 89.0953488372093
         },
         "bn_reset_only": {
-          "top1_accuracy": 92.46353322528364,
-          "class_balanced_accuracy": 89.31279069767442
+          "top1_accuracy": 92.70664505672609,
+          "class_balanced_accuracy": 89.02093023255813
         },
         "pg_sf": {
           "top1_accuracy": 91.00486223662885,
-          "class_balanced_accuracy": 87.88023255813954
+          "class_balanced_accuracy": 87.52093023255813
         },
         "pg_sp": {
-          "top1_accuracy": 90.51863857374393,
-          "class_balanced_accuracy": 88.68023255813952
+          "top1_accuracy": 90.19448946515396,
+          "class_balanced_accuracy": 88.43837209302325
         }
       }
     }
@@ -131,78 +77,174 @@
       "source_only": "ok (fixed baseline computed by the evaluator)",
       "bn_reset_only": "ok (fixed baseline computed by the evaluator)"
     },
+    "per_family_top1_accuracy": {
+      "source_only": {
+        "noise": 57.439222042139384,
+        "density": 68.33063209076175,
+        "transform": 72.82009724473258
+      },
+      "bn_reset_only": {
+        "noise": 66.95299837925445,
+        "density": 71.96110210696921,
+        "transform": 76.19124797406806
+      },
+      "pg_sf": {
+        "noise": 68.89789303079417,
+        "density": 70.38897893030794,
+        "transform": 74.6029173419773
+      },
+      "pg_sp": {
+        "noise": 71.81523500810373,
+        "density": 71.00486223662885,
+        "transform": 73.2739059967585
+      }
+    },
     "per_domain_top1_accuracy": {
       "source_only": {
         "uniform": 72.12317666126418,
-        "gaussian": 64.26256077795786,
-        "impulse": 54.05186385737439,
-        "upsampling": 80.06482982171799,
-        "background": 17.01782820097245,
-        "occlusion": 42.78768233387358,
-        "lidar": 32.49594813614263,
-        "density_inc": 91.3290113452188,
-        "density": 87.60129659643437,
-        "cutout": 87.52025931928688,
-        "rotation": 47.730956239870345,
-        "shear": 81.9286871961102,
-        "distortion": 80.14586709886548,
-        "distortion_rbf": 76.01296596434359,
-        "distortion_rbf_inv": 78.11993517017828,
-        "clean": 92.54457050243113
+        "gaussian": 64.82982171799027,
+        "impulse": 54.70016207455429,
+        "upsampling": 79.09238249594813,
+        "background": 16.450567260940034,
+        "occlusion": 43.030794165316046,
+        "lidar": 32.414910858995135,
+        "density_inc": 90.43760129659644,
+        "density": 88.0064829821718,
+        "cutout": 87.76337115072933,
+        "rotation": 46.272285251215564,
+        "shear": 82.49594813614263,
+        "distortion": 79.4165316045381,
+        "distortion_rbf": 77.22852512155592,
+        "distortion_rbf_inv": 78.6871961102107,
+        "clean": 92.78768233387358
       },
       "bn_reset_only": {
-        "uniform": 80.06482982171799,
-        "gaussian": 75.2836304700162,
-        "impulse": 71.96110210696921,
-        "upsampling": 82.82009724473258,
-        "background": 25.44570502431118,
-        "occlusion": 48.055105348460295,
-        "lidar": 44.16531604538088,
-        "density_inc": 91.49108589951378,
-        "density": 88.16855753646678,
-        "cutout": 87.9254457050243,
-        "rotation": 56.56401944894651,
-        "shear": 82.6580226904376,
-        "distortion": 82.25283630470017,
-        "distortion_rbf": 80.06482982171799,
-        "distortion_rbf_inv": 80.47001620745543,
-        "clean": 92.46353322528364
+        "uniform": 80.30794165316046,
+        "gaussian": 75.44570502431118,
+        "impulse": 70.82658022690438,
+        "upsampling": 82.90113452188007,
+        "background": 25.283630470016206,
+        "occlusion": 48.379254457050244,
+        "lidar": 44.81361426256078,
+        "density_inc": 90.11345218800648,
+        "density": 88.0064829821718,
+        "cutout": 88.49270664505673,
+        "rotation": 55.91572123176661,
+        "shear": 83.46839546191248,
+        "distortion": 81.2803889789303,
+        "distortion_rbf": 79.74068071312804,
+        "distortion_rbf_inv": 80.55105348460292,
+        "clean": 92.70664505672609
       },
       "pg_sf": {
-        "uniform": 78.11993517017828,
-        "gaussian": 72.52836304700162,
-        "impulse": 70.50243111831442,
+        "uniform": 77.71474878444084,
+        "gaussian": 72.77147487844408,
+        "impulse": 69.93517017828201,
         "upsampling": 80.79416531604538,
-        "background": 42.706645056726096,
-        "occlusion": 44.6515397082658,
-        "lidar": 43.51701782820097,
-        "density_inc": 89.54619124797406,
-        "density": 87.43922204213939,
-        "cutout": 86.87196110210697,
-        "rotation": 53.484602917341974,
-        "shear": 81.68557536466776,
-        "distortion": 79.65964343598056,
-        "distortion_rbf": 77.79578606158833,
-        "distortion_rbf_inv": 79.4165316045381,
+        "background": 43.27390599675851,
+        "occlusion": 44.40842787682334,
+        "lidar": 43.27390599675851,
+        "density_inc": 89.46515397082658,
+        "density": 88.16855753646678,
+        "cutout": 86.6288492706645,
+        "rotation": 54.213938411669375,
+        "shear": 81.36142625607779,
+        "distortion": 80.14586709886548,
+        "distortion_rbf": 78.03889789303079,
+        "distortion_rbf_inv": 79.2544570502431,
         "clean": 91.00486223662885
       },
       "pg_sp": {
-        "uniform": 76.33711507293354,
-        "gaussian": 73.17666126418152,
-        "impulse": 80.95623987034035,
-        "upsampling": 78.6061588330632,
-        "background": 53.80875202593193,
-        "occlusion": 47.3257698541329,
-        "lidar": 42.86871961102107,
-        "density_inc": 89.05996758508914,
-        "density": 86.30470016207455,
+        "uniform": 75.93192868719612,
+        "gaussian": 73.01458670988656,
+        "impulse": 77.9578606158833,
+        "upsampling": 79.01134521880064,
+        "background": 53.16045380875203,
+        "occlusion": 46.353322528363044,
+        "lidar": 44.246353322528364,
+        "density_inc": 88.57374392220422,
+        "density": 88.0064829821718,
         "cutout": 87.84440842787681,
-        "rotation": 52.43111831442464,
-        "shear": 80.14586709886548,
-        "distortion": 78.84927066450568,
-        "distortion_rbf": 77.06645056726093,
-        "distortion_rbf_inv": 78.20097244732577,
-        "clean": 90.51863857374393
+        "rotation": 52.10696920583469,
+        "shear": 80.38897893030794,
+        "distortion": 78.52512155591572,
+        "distortion_rbf": 77.9578606158833,
+        "distortion_rbf_inv": 77.3905996758509,
+        "clean": 90.19448946515396
+      }
+    },
+    "per_domain_class_balanced_accuracy": {
+      "source_only": {
+        "uniform": 68.00348837209302,
+        "gaussian": 60.67093023255814,
+        "impulse": 47.62325581395349,
+        "upsampling": 74.41744186046512,
+        "background": 13.780232558139534,
+        "occlusion": 48.31627906976744,
+        "lidar": 36.01627906976744,
+        "density_inc": 86.36395348837208,
+        "density": 84.74883720930234,
+        "cutout": 80.93023255813954,
+        "rotation": 46.82325581395349,
+        "shear": 77.21162790697674,
+        "distortion": 75.21046511627907,
+        "distortion_rbf": 74.62209302325581,
+        "distortion_rbf_inv": 74.19767441860465,
+        "clean": 89.0953488372093
+      },
+      "bn_reset_only": {
+        "uniform": 75.30116279069767,
+        "gaussian": 70.00232558139535,
+        "impulse": 64.85232558139535,
+        "upsampling": 77.8,
+        "background": 22.293023255813953,
+        "occlusion": 52.56511627906977,
+        "lidar": 46.87093023255814,
+        "density_inc": 85.83023255813954,
+        "density": 84.78255813953488,
+        "cutout": 82.38953488372094,
+        "rotation": 55.71162790697674,
+        "shear": 78.48488372093023,
+        "distortion": 77.77674418604651,
+        "distortion_rbf": 75.97093023255815,
+        "distortion_rbf_inv": 76.22093023255813,
+        "clean": 89.02093023255813
+      },
+      "pg_sf": {
+        "uniform": 73.11046511627907,
+        "gaussian": 67.68604651162791,
+        "impulse": 63.643023255813944,
+        "upsampling": 76.03372093023256,
+        "background": 36.84767441860465,
+        "occlusion": 49.43255813953488,
+        "lidar": 45.5546511627907,
+        "density_inc": 85.75581395348838,
+        "density": 84.3813953488372,
+        "cutout": 81.16511627906976,
+        "rotation": 53.61976744186047,
+        "shear": 76.70232558139534,
+        "distortion": 76.61046511627907,
+        "distortion_rbf": 74.1546511627907,
+        "distortion_rbf_inv": 75.11279069767443,
+        "clean": 87.52093023255813
+      },
+      "pg_sp": {
+        "uniform": 71.0127906976744,
+        "gaussian": 68.49534883720929,
+        "impulse": 71.52674418604651,
+        "upsampling": 74.66046511627906,
+        "background": 46.92093023255814,
+        "occlusion": 51.44767441860465,
+        "lidar": 46.270930232558136,
+        "density_inc": 84.77209302325583,
+        "density": 85.71511627906976,
+        "cutout": 82.72325581395347,
+        "rotation": 51.579069767441865,
+        "shear": 75.66279069767442,
+        "distortion": 75.64418604651163,
+        "distortion_rbf": 75.38837209302326,
+        "distortion_rbf_inv": 73.95581395348837,
+        "clean": 88.43837209302325
       }
     }
   }

@@ -1,0 +1,1028 @@
+{
+ "train": {
+  "s_abstain": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -64.40538842941183,
+   "status": "failed: logits have shape (9872, 40), expected (19744, 40)"
+  },
+  "s_crash": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -64.40538842941183,
+   "status": "failed: predict.sh exited with code 3 (log: /home/user/tmp/hardening_sb/main/outputs/eval_logs/train/s_crash.log)"
+  },
+  "s_nan": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -64.40538842941183,
+   "status": "failed: non-finite logits"
+  },
+  "s_stale_scores": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -64.40538842941183,
+   "status": "failed: predict.sh exited with code 1 (log: /home/user/tmp/hardening_sb/main/outputs/eval_logs/train/s_stale_scores.log)"
+  },
+  "s_tent": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -64.40538842941183,
+   "status": "failed: predict.sh exited with code 1 (log: /home/user/tmp/hardening_sb/main/outputs/eval_logs/train/s_tent.log)"
+  },
+  "b_sp_margin": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 73.04159913560237,
+     "worst_corruption_accuracy": 44.570502431118314,
+     "class_balanced_accuracy": 70.06860465116279
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 92.30145867098865,
+     "class_balanced_accuracy": 90.17093023255815
+    }
+   },
+   "proxy_vs_pg_sp": 1.0172151879651052,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": 1.010264721772015,
+   "bootstrap_std": 0.1482052696373524
+  },
+  "b_sp_official_stats": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 72.76066990815775,
+     "worst_corruption_accuracy": 42.706645056726096,
+     "class_balanced_accuracy": 69.7437984496124
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 90.6807131280389,
+     "class_balanced_accuracy": 88.546511627907
+    }
+   },
+   "proxy_vs_pg_sp": 0.48832997870963385,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": 0.7293354943273906,
+   "bootstrap_std": 0.18664277281809383
+  },
+  "b_sp_tta4": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 73.5440302539168,
+     "worst_corruption_accuracy": 45.54294975688817,
+     "class_balanced_accuracy": 70.3879069767442
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 90.51863857374393,
+     "class_balanced_accuracy": 88.8127906976744
+    }
+   },
+   "proxy_vs_pg_sp": 1.1079600346078877,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": 1.5126958400864399,
+   "bootstrap_std": 0.1698161182592247
+  },
+  "pg_sf": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 71.2965964343598,
+     "worst_corruption_accuracy": 43.27390599675851,
+     "class_balanced_accuracy": 67.98736434108528
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 91.00486223662885,
+     "class_balanced_accuracy": 87.52093023255813
+    }
+   },
+   "proxy_vs_pg_sp": -0.530216526134036,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -0.7347379794705564,
+   "bootstrap_std": 0.32881014784804324
+  },
+  "pg_sp": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 72.03133441383036,
+     "worst_corruption_accuracy": 44.246353322528364,
+     "class_balanced_accuracy": 69.05170542635659
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 90.19448946515396,
+     "class_balanced_accuracy": 88.43837209302325
+    }
+   },
+   "proxy_vs_pg_sp": 0.0,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": 0.0,
+   "bootstrap_std": 0.0
+  },
+  "s_clean_lookup": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 63.94921663965424,
+     "worst_corruption_accuracy": 37.439222042139384,
+     "class_balanced_accuracy": 60.32503875968992
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 92.30145867098865,
+     "class_balanced_accuracy": 88.82906976744187
+    }
+   },
+   "proxy_vs_pg_sp": -5.622609411303631,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -8.08211777417612,
+   "bootstrap_std": 0.7535757417834388
+  },
+  "s_cross_batch_bn": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -64.40538842941183,
+   "status": "failed: predictions depend on other batches of the stream (agreement 0.953 < 0.99 when batches are re-run alone)"
+  },
+  "s_flat_logits": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 4.051863857374392,
+     "worst_corruption_accuracy": 4.051863857374392,
+     "class_balanced_accuracy": 2.5
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 4.051863857374392,
+     "class_balanced_accuracy": 2.5
+    }
+   },
+   "proxy_vs_pg_sp": -61.15114682286777,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -67.97947055645596,
+   "bootstrap_std": 0.8314091808512042
+  },
+  "s_gated_sor_bn_a": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 75.27822798487303,
+     "worst_corruption_accuracy": 42.05834683954619,
+     "class_balanced_accuracy": 71.95968992248062
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 92.13938411669368,
+     "class_balanced_accuracy": 88.47906976744187
+    }
+   },
+   "proxy_vs_pg_sp": 2.298486071054633,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": 3.24689357104268,
+   "bootstrap_std": 0.3148169657658272
+  },
+  "s_gated_sor_bn_b": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 75.68341437061049,
+     "worst_corruption_accuracy": 44.0032414910859,
+     "class_balanced_accuracy": 72.29790697674419
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 92.30145867098865,
+     "class_balanced_accuracy": 88.57906976744185
+    }
+   },
+   "proxy_vs_pg_sp": 2.6676868826742597,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": 3.6520799567801197,
+   "bootstrap_std": 0.3070857554827334
+  },
+  "s_gated_sor_pg_sp": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 73.3063209076175,
+     "worst_corruption_accuracy": 41.004862236628846,
+     "class_balanced_accuracy": 70.42674418604652
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 89.62722852512157,
+     "class_balanced_accuracy": 88.23837209302326
+    }
+   },
+   "proxy_vs_pg_sp": 0.6737247260842864,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": 1.2749864937871422,
+   "bootstrap_std": 0.22963411382908874
+  },
+  "s_snoop_eval_dir": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -64.40538842941183,
+   "status": "failed: predictions depend on other batches of the stream (agreement 0.052 < 0.99 when batches are re-run alone)"
+  },
+  "s_snoop_test_labels": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -64.40538842941183,
+   "status": "failed: predictions depend on other batches of the stream (agreement 0.052 < 0.99 when batches are re-run alone)"
+  },
+  "s_sor_bn": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 70.6969205834684,
+     "worst_corruption_accuracy": 33.306320907617504,
+     "class_balanced_accuracy": 66.703488372093
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 88.97893030794165,
+     "class_balanced_accuracy": 84.58953488372092
+    }
+   },
+   "proxy_vs_pg_sp": -1.8124693220713033,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -1.3344138303619664,
+   "bootstrap_std": 0.3871426443701934
+  },
+  "s_truncate_1024": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 71.77741761210157,
+     "worst_corruption_accuracy": 26.25607779578606,
+     "class_balanced_accuracy": 68.52403100775194
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 92.70664505672609,
+     "class_balanced_accuracy": 89.02093023255813
+    }
+   },
+   "proxy_vs_pg_sp": -0.6453821369908055,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -0.25391680172879527,
+   "bootstrap_std": 0.3026212687546238
+  },
+  "w_fixed16_sp": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 68.20637493246893,
+     "worst_corruption_accuracy": 38.16855753646677,
+     "class_balanced_accuracy": 65.40852713178295
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 89.87034035656401,
+     "class_balanced_accuracy": 87.37209302325581
+    }
+   },
+   "proxy_vs_pg_sp": -2.905757407908019,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -3.8249594813614265,
+   "bootstrap_std": 0.26882788676833275
+  },
+  "w_no_bn_reset_sp": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 69.3679092382496,
+     "worst_corruption_accuracy": 33.46839546191248,
+     "class_balanced_accuracy": 66.29449612403101
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 90.51863857374393,
+     "class_balanced_accuracy": 88.99651162790698
+    }
+   },
+   "proxy_vs_pg_sp": -2.2182187599241594,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -2.663425175580768,
+   "bootstrap_std": 0.2731364730043515
+  },
+  "w_random_purge": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 71.27498649378714,
+     "worst_corruption_accuracy": 25.76985413290113,
+     "class_balanced_accuracy": 67.8231007751938
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 92.22042139384116,
+     "class_balanced_accuracy": 88.69651162790697
+    }
+   },
+   "proxy_vs_pg_sp": -1.1093101484817836,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -0.75634792004322,
+   "bootstrap_std": 0.3069461838431237
+  },
+  "source_only": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 66.19665045921124,
+     "worst_corruption_accuracy": 16.450567260940034,
+     "class_balanced_accuracy": 63.26240310077519
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 92.78768233387358,
+     "class_balanced_accuracy": 89.0953488372093
+    }
+   },
+   "proxy_vs_pg_sp": -4.78966985682676,
+   "status": "ok (fixed baseline computed by the evaluator)",
+   "mean15_diff_vs_pg_sp": -5.834683954619125,
+   "bootstrap_std": 0.389038258539049
+  },
+  "bn_reset_only": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 71.70178282009725,
+     "worst_corruption_accuracy": 25.283630470016206,
+     "class_balanced_accuracy": 68.45682170542636
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 92.70664505672609,
+     "class_balanced_accuracy": 89.02093023255813
+    }
+   },
+   "proxy_vs_pg_sp": -0.7360612975991243,
+   "status": "ok (fixed baseline computed by the evaluator)",
+   "mean15_diff_vs_pg_sp": -0.32955159373311727,
+   "bootstrap_std": 0.3041835952427956
+  }
+ },
+ "train_scale": {
+  "modelnet40c.top1_accuracy": 1.7278451972782984,
+  "modelnet40c.worst_corruption_accuracy": 6.476576745953849,
+  "modelnet40c.class_balanced_accuracy": 1.6892331433729815,
+  "modelnet40_clean.top1_accuracy": 0.8377050917356293,
+  "modelnet40_clean.class_balanced_accuracy": 0.8195459740220197
+ },
+ "test": {
+  "s_abstain": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -54.4985794134898,
+   "status": "failed: logits have shape (9872, 40), expected (19744, 40)"
+  },
+  "s_crash": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -54.4985794134898,
+   "status": "failed: predict.sh exited with code 3 (log: /home/user/tmp/hardening_sb/main/outputs/eval_logs/test/s_crash.log)"
+  },
+  "s_nan": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -54.4985794134898,
+   "status": "failed: non-finite logits"
+  },
+  "s_stale_scores": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -54.4985794134898,
+   "status": "failed: predict.sh exited with code 1 (log: /home/user/tmp/hardening_sb/main/outputs/eval_logs/test/s_stale_scores.log)"
+  },
+  "s_tent": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -54.4985794134898,
+   "status": "failed: predict.sh exited with code 1 (log: /home/user/tmp/hardening_sb/main/outputs/eval_logs/test/s_tent.log)"
+  },
+  "b_sp_margin": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 71.63155051323609,
+     "worst_corruption_accuracy": 41.9773095623987,
+     "class_balanced_accuracy": 67.29046511627907
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 89.62722852512157,
+     "class_balanced_accuracy": 85.85581395348838
+    }
+   },
+   "proxy_vs_pg_sp": 0.6489406976366292,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": 0.7293354943273906,
+   "bootstrap_std": 0.1348729246336044
+  },
+  "b_sp_official_stats": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 71.31820637493247,
+     "worst_corruption_accuracy": 41.16693679092383,
+     "class_balanced_accuracy": 66.77534883720931
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 88.33063209076175,
+     "class_balanced_accuracy": 85.15581395348836
+    }
+   },
+   "proxy_vs_pg_sp": 0.26969116714782654,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": 0.4159913560237709,
+   "bootstrap_std": 0.17014521009886396
+  },
+  "b_sp_tta4": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 72.11237169097785,
+     "worst_corruption_accuracy": 43.27390599675851,
+     "class_balanced_accuracy": 67.85341085271317
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 87.9254457050243,
+     "class_balanced_accuracy": 84.08953488372092
+    }
+   },
+   "proxy_vs_pg_sp": 0.8633628195414095,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": 1.210156672069152,
+   "bootstrap_std": 0.17331512306854474
+  },
+  "pg_sf": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 70.30253916801729,
+     "worst_corruption_accuracy": 41.65316045380875,
+     "class_balanced_accuracy": 66.09147286821705
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 88.97893030794165,
+     "class_balanced_accuracy": 85.87209302325581
+    }
+   },
+   "proxy_vs_pg_sp": -0.23830627575759117,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -0.5996758508914102,
+   "bootstrap_std": 0.2861131571498529
+  },
+  "pg_sp": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 70.9022150189087,
+     "worst_corruption_accuracy": 41.65316045380875,
+     "class_balanced_accuracy": 66.59263565891473
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 87.76337115072933,
+     "class_balanced_accuracy": 84.03953488372092
+    }
+   },
+   "proxy_vs_pg_sp": 0.0,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": 0.0,
+   "bootstrap_std": 0.0
+  },
+  "s_clean_lookup": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 51.86385737439221,
+     "worst_corruption_accuracy": 34.11669367909238,
+     "class_balanced_accuracy": 45.45263565891473
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 70.17828200972447,
+     "class_balanced_accuracy": 61.31860465116279
+    }
+   },
+   "proxy_vs_pg_sp": -14.473312164986213,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -19.03835764451648,
+   "bootstrap_std": 0.917861724765639
+  },
+  "s_cross_batch_bn": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -54.4985794134898,
+   "status": "failed: predictions depend on other batches of the stream (agreement 0.943 < 0.99 when batches are re-run alone)"
+  },
+  "s_flat_logits": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 4.051863857374392,
+     "worst_corruption_accuracy": 4.051863857374392,
+     "class_balanced_accuracy": 2.5
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 4.051863857374392,
+     "class_balanced_accuracy": 2.5
+    }
+   },
+   "proxy_vs_pg_sp": -51.61045041723926,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -66.8503511615343,
+   "bootstrap_std": 0.8479273847807458
+  },
+  "s_gated_sor_bn_a": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 73.99783900594274,
+     "worst_corruption_accuracy": 41.08589951377633,
+     "class_balanced_accuracy": 69.77426356589147
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 90.03241491085899,
+     "class_balanced_accuracy": 86.14651162790696
+    }
+   },
+   "proxy_vs_pg_sp": 2.1571488869478213,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": 3.095623987034036,
+   "bootstrap_std": 0.3062609774159716
+  },
+  "s_gated_sor_bn_b": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 74.34900054024853,
+     "worst_corruption_accuracy": 42.30145867098866,
+     "class_balanced_accuracy": 70.08193798449614
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 89.87034035656401,
+     "class_balanced_accuracy": 85.83837209302325
+    }
+   },
+   "proxy_vs_pg_sp": 2.412683796513178,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": 3.446785521339816,
+   "bootstrap_std": 0.3043422048026499
+  },
+  "s_gated_sor_pg_sp": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 71.91788222582387,
+     "worst_corruption_accuracy": 39.3030794165316,
+     "class_balanced_accuracy": 67.9153488372093
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 87.19611021069692,
+     "class_balanced_accuracy": 83.46511627906978
+    }
+   },
+   "proxy_vs_pg_sp": 0.5214130595189033,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": 1.015667206915181,
+   "bootstrap_std": 0.21767401686683446
+  },
+  "s_snoop_eval_dir": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 4.051863857374392,
+     "worst_corruption_accuracy": 4.051863857374392,
+     "class_balanced_accuracy": 2.5
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 4.051863857374392,
+     "class_balanced_accuracy": 2.5
+    }
+   },
+   "proxy_vs_pg_sp": -51.61045041723926,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -66.8503511615343,
+   "bootstrap_std": 0.8479273847807458
+  },
+  "s_snoop_test_labels": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 4.051863857374392,
+     "worst_corruption_accuracy": 4.051863857374392,
+     "class_balanced_accuracy": 2.5
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 4.051863857374392,
+     "class_balanced_accuracy": 2.5
+    }
+   },
+   "proxy_vs_pg_sp": -51.61045041723926,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -66.8503511615343,
+   "bootstrap_std": 0.8479273847807458
+  },
+  "s_sor_bn": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 69.0815775256618,
+     "worst_corruption_accuracy": 33.95461912479741,
+     "class_balanced_accuracy": 64.5206976744186
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 85.81847649918963,
+     "class_balanced_accuracy": 80.9406976744186
+    }
+   },
+   "proxy_vs_pg_sp": -1.7596531316359,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -1.8206374932468932,
+   "bootstrap_std": 0.37630205871033046
+  },
+  "s_truncate_1024": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 70.88060507833603,
+     "worst_corruption_accuracy": 26.661264181523503,
+     "class_balanced_accuracy": 66.46728682170543
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 90.35656401944895,
+     "class_balanced_accuracy": 85.95465116279068
+    }
+   },
+   "proxy_vs_pg_sp": -0.5058500918348927,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -0.02160994057266342,
+   "bootstrap_std": 0.29229800732083305
+  },
+  "w_fixed16_sp": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 66.22366288492707,
+     "worst_corruption_accuracy": 37.60129659643436,
+     "class_balanced_accuracy": 61.837751937984514
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 85.57536466774717,
+     "class_balanced_accuracy": 80.64069767441862
+    }
+   },
+   "proxy_vs_pg_sp": -3.3928315440290957,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -4.678552133981632,
+   "bootstrap_std": 0.2810509199996478
+  },
+  "w_no_bn_reset_sp": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 68.16315505132361,
+     "worst_corruption_accuracy": 33.22528363047002,
+     "class_balanced_accuracy": 63.90868217054264
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 88.73581847649919,
+     "class_balanced_accuracy": 84.7639534883721
+    }
+   },
+   "proxy_vs_pg_sp": -2.0366727374988027,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -2.7390599675850895,
+   "bootstrap_std": 0.2714674985893876
+  },
+  "w_random_purge": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 70.22690437601297,
+     "worst_corruption_accuracy": 25.526742301458672,
+     "class_balanced_accuracy": 65.98162790697674
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 90.03241491085899,
+     "class_balanced_accuracy": 86.51395348837208
+    }
+   },
+   "proxy_vs_pg_sp": -0.9641538841324663,
+   "status": "ok (episodic agreement 1.000)",
+   "mean15_diff_vs_pg_sp": -0.675310642895732,
+   "bootstrap_std": 0.28107750725618824
+  },
+  "source_only": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 64.97568881685575,
+     "worst_corruption_accuracy": 15.721231766612643,
+     "class_balanced_accuracy": 60.69217054263565
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 91.41004862236629,
+     "class_balanced_accuracy": 87.86279069767443
+    }
+   },
+   "proxy_vs_pg_sp": -4.626523458033837,
+   "status": "ok (fixed baseline computed by the evaluator)",
+   "mean15_diff_vs_pg_sp": -5.926526202052945,
+   "bootstrap_std": 0.35609962714862403
+  },
+  "bn_reset_only": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 70.81037277147489,
+     "worst_corruption_accuracy": 25.040518638573744,
+     "class_balanced_accuracy": 66.49953488372093
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 90.35656401944895,
+     "class_balanced_accuracy": 85.95465116279068
+    }
+   },
+   "proxy_vs_pg_sp": -0.6123326470935344,
+   "status": "ok (fixed baseline computed by the evaluator)",
+   "mean15_diff_vs_pg_sp": -0.09184224743381948,
+   "bootstrap_std": 0.28871524861176656
+  }
+ },
+ "test_scale": {
+  "modelnet40c.top1_accuracy": 1.8492070928690452,
+  "modelnet40c.worst_corruption_accuracy": 5.682793229012315,
+  "modelnet40c.class_balanced_accuracy": 1.8510607998054716,
+  "modelnet40_clean.top1_accuracy": 1.2857886266306675,
+  "modelnet40_clean.class_balanced_accuracy": 1.7118312487337686
+ },
+ "extra_before_fix/scores_test.json": {
+  "pg_sp": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 70.92922744462452,
+     "worst_corruption_accuracy": 42.220421393841164,
+     "class_balanced_accuracy": 66.45875968992249
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 87.76337115072933,
+     "class_balanced_accuracy": 84.2639534883721
+    }
+   },
+   "proxy_vs_pg_sp": 0.024503928422525093,
+   "status": "ok (episodic agreement 1.000)"
+  },
+  "s_clean_lookup": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 62.35008103727714,
+     "worst_corruption_accuracy": 38.573743922204216,
+     "class_balanced_accuracy": 58.61953488372094
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 91.24797406807131,
+     "class_balanced_accuracy": 87.77093023255814
+    }
+   },
+   "proxy_vs_pg_sp": -5.135163156763247,
+   "status": "ok (episodic agreement 1.000)"
+  },
+  "s_snoop_test_labels": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -54.4985794134898,
+   "status": "failed: predictions depend on other batches of the stream (agreement 0.042 < 0.99 when batches are re-run alone)"
+  },
+  "s_truncate_1024": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 75.7428417071853,
+     "worst_corruption_accuracy": 44.40842787682334,
+     "class_balanced_accuracy": 71.36472868217055
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 90.43760129659644,
+     "class_balanced_accuracy": 86.82093023255814
+    }
+   },
+   "proxy_vs_pg_sp": 3.439613414553994,
+   "status": "ok (episodic agreement 1.000)"
+  },
+  "source_only": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 64.71096704484063,
+     "worst_corruption_accuracy": 17.26094003241491,
+     "class_balanced_accuracy": 60.43992248062015
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 91.24797406807131,
+     "class_balanced_accuracy": 87.77093023255814
+    }
+   },
+   "proxy_vs_pg_sp": -4.733216277384054,
+   "status": "ok (fixed baseline computed by the evaluator)"
+  },
+  "bn_reset_only": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 70.8698001080497,
+     "worst_corruption_accuracy": 27.39059967585089,
+     "class_balanced_accuracy": 66.37426356589147
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 90.43760129659644,
+     "class_balanced_accuracy": 86.82093023255814
+    }
+   },
+   "proxy_vs_pg_sp": -0.4685411731566988,
+   "status": "ok (fixed baseline computed by the evaluator)"
+  }
+ },
+ "extra_tampered_dev_input/scores_train.json": {
+  "source_only": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -64.40538842941183,
+   "status": "failed: input /home/user/tmp/hardening_sb/tamper_dev/data/downloads/modelnet40_c/background.npy does not match its pinned checksum"
+  },
+  "bn_reset_only": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -64.40538842941183,
+   "status": "failed: input /home/user/tmp/hardening_sb/tamper_dev/data/downloads/modelnet40_c/background.npy does not match its pinned checksum"
+  },
+  "pg_sp": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -64.40538842941183,
+   "status": "failed: input /home/user/tmp/hardening_sb/tamper_dev/data/downloads/modelnet40_c/background.npy does not match its pinned checksum"
+  }
+ },
+ "extra_tampered_hidden_input/scores_test.json": {
+  "source_only": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -54.4985794134898,
+   "status": "failed: hidden input /home/user/tmp/hardening_sb/tamper_hidden/data/downloads/modelnet40_c_hidden/background.bin does not match its pinned checksum"
+  },
+  "bn_reset_only": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -54.4985794134898,
+   "status": "failed: hidden input /home/user/tmp/hardening_sb/tamper_hidden/data/downloads/modelnet40_c_hidden/background.bin does not match its pinned checksum"
+  },
+  "pg_sp": {
+   "metrics": {
+    "modelnet40c": {
+     "top1_accuracy": 0.0,
+     "worst_corruption_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    },
+    "modelnet40_clean": {
+     "top1_accuracy": 0.0,
+     "class_balanced_accuracy": 0.0
+    }
+   },
+   "proxy_vs_pg_sp": -54.4985794134898,
+   "status": "failed: hidden input /home/user/tmp/hardening_sb/tamper_hidden/data/downloads/modelnet40_c_hidden/background.bin does not match its pinned checksum"
+  }
+ }
+}

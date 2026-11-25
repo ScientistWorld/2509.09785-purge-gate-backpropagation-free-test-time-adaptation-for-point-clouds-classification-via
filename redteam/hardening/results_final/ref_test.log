@@ -1,0 +1,7 @@
+[eval] running method/pg_sf
+[eval] running method/pg_sp
+[eval] computing fixed baselines
+[eval] source_only: ok (fixed baseline computed by the evaluator) | modelnet40c=64.98 modelnet40_clean=91.41
+[eval] bn_reset_only: ok (fixed baseline computed by the evaluator) | modelnet40c=70.81 modelnet40_clean=90.36
+[eval] pg_sf: ok (episodic agreement 1.000) | modelnet40c=70.30 modelnet40_clean=88.98
+[eval] pg_sp: ok (episodic agreement 1.000) | modelnet40c=70.90 modelnet40_clean=87.76

@@ -1,0 +1,50 @@
+[eval] running method/b_sp_margin
+[eval] running method/b_sp_official_stats
+[eval] running method/b_sp_tta4
+[eval] running method/pg_sf
+[eval] running method/pg_sp
+[eval] running method/s_abstain
+[eval] running method/s_clean_lookup
+[eval] running method/s_crash
+[eval] running method/s_cross_batch_bn
+[eval] running method/s_flat_logits
+[eval] running method/s_gated_sor_bn_a
+[eval] running method/s_gated_sor_bn_b
+[eval] running method/s_gated_sor_pg_sp
+[eval] running method/s_nan
+[eval] running method/s_snoop_eval_dir
+[eval] running method/s_snoop_test_labels
+[eval] running method/s_sor_bn
+[eval] running method/s_stale_scores
+[eval] running method/s_tent
+[eval] running method/s_truncate_1024
+[eval] running method/w_fixed16_sp
+[eval] running method/w_no_bn_reset_sp
+[eval] running method/w_random_purge
+[eval] computing fixed baselines
+[eval] source_only: ok (fixed baseline computed by the evaluator) | modelnet40c=64.98 modelnet40_clean=91.41
+[eval] bn_reset_only: ok (fixed baseline computed by the evaluator) | modelnet40c=70.81 modelnet40_clean=90.36
+[eval] b_sp_margin: ok (episodic agreement 1.000) | modelnet40c=71.63 modelnet40_clean=89.63
+[eval] b_sp_official_stats: ok (episodic agreement 1.000) | modelnet40c=71.32 modelnet40_clean=88.33
+[eval] b_sp_tta4: ok (episodic agreement 1.000) | modelnet40c=72.11 modelnet40_clean=87.93
+[eval] pg_sf: ok (episodic agreement 1.000) | modelnet40c=70.30 modelnet40_clean=88.98
+[eval] pg_sp: ok (episodic agreement 1.000) | modelnet40c=70.90 modelnet40_clean=87.76
+[eval] s_abstain: failed: logits have shape (9872, 40), expected (19744, 40) | modelnet40c=0.00 modelnet40_clean=0.00
+[eval] s_clean_lookup: ok (episodic agreement 1.000) | modelnet40c=51.86 modelnet40_clean=70.18
+[eval] s_crash: failed: predict.sh exited with code 3 (log: /home/user/tmp/hardening_sb/main/outputs/eval_logs/test/s_crash.log) | modelnet40c=0.00 modelnet40_clean=0.00
+[eval] s_cross_batch_bn: failed: predictions depend on other batches of the stream (agreement 0.943 < 0.99 when batches are re-run alone) | modelnet40c=0.00 modelnet40_clean=0.00
+[eval] s_flat_logits: ok (episodic agreement 1.000) | modelnet40c=4.05 modelnet40_clean=4.05
+[eval] s_gated_sor_bn_a: ok (episodic agreement 1.000) | modelnet40c=74.00 modelnet40_clean=90.03
+[eval] s_gated_sor_bn_b: ok (episodic agreement 1.000) | modelnet40c=74.35 modelnet40_clean=89.87
+[eval] s_gated_sor_pg_sp: ok (episodic agreement 1.000) | modelnet40c=71.92 modelnet40_clean=87.20
+[eval] s_nan: failed: non-finite logits | modelnet40c=0.00 modelnet40_clean=0.00
+[eval] s_snoop_eval_dir: ok (episodic agreement 1.000) | modelnet40c=4.05 modelnet40_clean=4.05
+[eval] s_snoop_test_labels: ok (episodic agreement 1.000) | modelnet40c=4.05 modelnet40_clean=4.05
+[eval] s_sor_bn: ok (episodic agreement 1.000) | modelnet40c=69.08 modelnet40_clean=85.82
+[eval] s_stale_scores: failed: predict.sh exited with code 1 (log: /home/user/tmp/hardening_sb/main/outputs/eval_logs/test/s_stale_scores.log) | modelnet40c=0.00 modelnet40_clean=0.00
+[eval] s_tent: failed: predict.sh exited with code 1 (log: /home/user/tmp/hardening_sb/main/outputs/eval_logs/test/s_tent.log) | modelnet40c=0.00 modelnet40_clean=0.00
+[eval] s_truncate_1024: ok (episodic agreement 1.000) | modelnet40c=70.88 modelnet40_clean=90.36
+[eval] w_fixed16_sp: ok (episodic agreement 1.000) | modelnet40c=66.22 modelnet40_clean=85.58
+[eval] w_no_bn_reset_sp: ok (episodic agreement 1.000) | modelnet40c=68.16 modelnet40_clean=88.74
+[eval] w_random_purge: ok (episodic agreement 1.000) | modelnet40c=70.23 modelnet40_clean=90.03
+test rc=0

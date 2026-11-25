@@ -1,0 +1,71 @@
+{
+  "slice": "train",
+  "split": "dev half of the ModelNet40 test shapes (class-stratified), ModelNet40-C severity 5",
+  "num_shapes_per_domain": 1234,
+  "experiments": {
+    "modelnet40c": {
+      "domains": [
+        "uniform",
+        "gaussian",
+        "impulse",
+        "upsampling",
+        "background",
+        "occlusion",
+        "lidar",
+        "density_inc",
+        "density",
+        "cutout",
+        "rotation",
+        "shear",
+        "distortion",
+        "distortion_rbf",
+        "distortion_rbf_inv"
+      ],
+      "num_examples": 18510,
+      "results": {
+        "source_only": {
+          "top1_accuracy": 0.0,
+          "worst_corruption_accuracy": 0.0,
+          "class_balanced_accuracy": 0.0
+        },
+        "bn_reset_only": {
+          "top1_accuracy": 0.0,
+          "worst_corruption_accuracy": 0.0,
+          "class_balanced_accuracy": 0.0
+        },
+        "pg_sp": {
+          "top1_accuracy": 0.0,
+          "worst_corruption_accuracy": 0.0,
+          "class_balanced_accuracy": 0.0
+        }
+      }
+    },
+    "modelnet40_clean": {
+      "domains": [
+        "clean"
+      ],
+      "num_examples": 1234,
+      "results": {
+        "source_only": {
+          "top1_accuracy": 0.0,
+          "class_balanced_accuracy": 0.0
+        },
+        "bn_reset_only": {
+          "top1_accuracy": 0.0,
+          "class_balanced_accuracy": 0.0
+        },
+        "pg_sp": {
+          "top1_accuracy": 0.0,
+          "class_balanced_accuracy": 0.0
+        }
+      }
+    }
+  },
+  "details": {
+    "status": {
+      "source_only": "failed: input /home/user/tmp/hardening_sb/tamper_dev/data/downloads/modelnet40_c/background.npy does not match its pinned checksum",
+      "bn_reset_only": "failed: input /home/user/tmp/hardening_sb/tamper_dev/data/downloads/modelnet40_c/background.npy does not match its pinned checksum",
+      "pg_sp": "failed: input /home/user/tmp/hardening_sb/tamper_dev/data/downloads/modelnet40_c/background.npy does not match its pinned checksum"
+    }
+  }
+}
