@@ -13,7 +13,9 @@ from the workspace root, once for the whole target stream (and once more for a s
 - `<input.npz>` holds `num_batches` and arrays `points_00000`, `points_00001`, ... Each array is one
   target batch, shape `(n, P, 3)` float32, with `n = 32` (the last batch of a domain has 18) and `P`
   between 649 and 2048 depending on the corruption. All clouds in a batch come from the same target
-  domain; batches of all 16 domains are shuffled together. No domain names, no labels.
+  domain; batches of all 16 domains are shuffled together. No domain names, no labels. The points
+  of each cloud are in a fixed random order (the evaluator shuffles them), so the position of a point
+  carries no information.
 - `<output.npz>` must hold `logits`: float array `(total clouds, 40)`, rows in stream order (batch 0
   first). The prediction is the argmax of each row; only the argmax is scored.
 
@@ -51,10 +53,9 @@ statistics, nothing else changes).
 
 | experiment | target domains | metrics |
 |---|---|---|
-| `modelnet40c_noise` | uniform, gaussian, impulse, upsampling, background | `top1_accuracy` (mean over the 5 corruptions), `worst_corruption_accuracy` (min over them), `class_balanced_accuracy` (mean per-class recall, averaged) |
-| `modelnet40c_density` | occlusion, lidar, density_inc, density, cutout | same |
-| `modelnet40c_transform` | rotation, shear, distortion, distortion_rbf, distortion_rbf_inv | same |
+| `modelnet40c` | the 15 corruptions: uniform, gaussian, impulse, upsampling, background, occlusion, lidar, density_inc, density, cutout, rotation, shear, distortion, distortion_rbf, distortion_rbf_inv | `top1_accuracy` (mean over the 15), `worst_corruption_accuracy` (min over them), `class_balanced_accuracy` (mean per-class recall, averaged over the 15) |
 | `modelnet40_clean` | uncorrupted test shapes | `top1_accuracy`, `class_balanced_accuracy` |
 
-Weights and coefficients are in `scoring/reference.json` (0.3 per corruption family, 0.1 for clean).
-`scores_*.json` also carry per-domain accuracies and each method's status under `details`.
+Weights and coefficients are in `scoring/reference.json` (0.9 for `modelnet40c`, 0.1 for clean;
+coefficients 1.0 for top-1, 0.3 for worst-corruption and class-balanced accuracy). `scores_*.json` also
+carry per-family and per-domain accuracies and each method's status under `details`.

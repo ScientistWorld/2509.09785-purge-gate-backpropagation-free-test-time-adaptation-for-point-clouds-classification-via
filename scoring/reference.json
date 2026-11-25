@@ -212,7 +212,7 @@
       }
     },
     "modelnet40_clean": {
-      "description": "Uncorrupted ModelNet40 test clouds (ModelNet40-C 'original'), hidden half. Constraint experiment: test-time adaptation must not cost accuracy on in-distribution inputs. The paper does not report this number; the result values below are this gym's reference run on the hidden split (filled in from scoring/scores_test.json).",
+      "description": "Uncorrupted ModelNet40 test clouds (ModelNet40-C 'original'), hidden half. Constraint experiment: test-time adaptation must not cost accuracy on in-distribution inputs. The paper does not report this number; the result values below are this gym's reference run on the hidden split (scoring/scores_test.json).",
       "weight": 0.1,
       "primary_metric": "top1_accuracy",
       "metrics": {
@@ -230,23 +230,23 @@
       "results": {
         "source_only": {
           "type": "baseline",
-          "top1_accuracy": 91.248,
-          "class_balanced_accuracy": 87.771
+          "top1_accuracy": 91.41,
+          "class_balanced_accuracy": 87.863
         },
         "bn_reset_only": {
           "type": "baseline",
-          "top1_accuracy": 90.438,
-          "class_balanced_accuracy": 86.821
+          "top1_accuracy": 90.357,
+          "class_balanced_accuracy": 85.955
         },
         "pg_sp": {
           "type": "proposed",
           "top1_accuracy": 87.763,
-          "class_balanced_accuracy": 84.264
+          "class_balanced_accuracy": 84.04
         },
         "pg_sf": {
           "type": "proposed",
-          "top1_accuracy": 88.736,
-          "class_balanced_accuracy": 85.864
+          "top1_accuracy": 88.979,
+          "class_balanced_accuracy": 85.872
         }
       }
     }

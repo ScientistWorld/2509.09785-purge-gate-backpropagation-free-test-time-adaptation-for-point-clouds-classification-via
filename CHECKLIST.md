@@ -1,3 +1,5 @@
+> Superseded: this note describes the earlier compact synthetic gym. The current gym (ModelNet40-C) is described in `briefing/` and `HARDENING.md`.
+
 # Checklist
 
 - [x] Read paper and identify core method.

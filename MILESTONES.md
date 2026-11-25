@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-11-25] - core_claim_plus (final hardening)
+- The gym runs on the paper's ModelNet40-C benchmark with the frozen Point-MAE classifier. The hidden test runs every method itself: hidden inputs are encrypted for `eval/test/` only, labels are held in memory, points are shuffled per cloud, and the episodic check is two-pass.
+- Scored as the paper does: one 15-corruption experiment (mean, worst, class-balanced) plus the clean constraint. Better variants rank above PG-SP beyond paired noise; ablations and baselines rank below.
+- PG-SP improves over source-only by +5.9 (worst corruption 15.7 → 41.7) without backpropagation. See HARDENING.md.
+
 ### [2026-06-04 07:07] - core_claim_plus
 - Hardened canonical artifact evaluation to reject prediction/logit length mismatches and missing logits.
 - Updated compact `reference.json` entries to include every declared guardrail metric, matching `scoring/scores.json`.

@@ -1,18 +1,12 @@
 #!/bin/bash
-# Job entry point (final hardening check).
-#  1. Reference reproduction, alone on the node: dev (scores_train.json) and hidden test (scores_test.json).
-#  2. Hardening run on the final evaluator code (redteam/hardening/results_final/): weaker / better
-#     variants, hand-written rules and shortcuts, the fixed shortcuts against the pre-fix evaluator,
-#     tampered inputs.
-#  3. validate.py.
-set -uo pipefail
+# Job entry point: end-to-end reference reproduction (no training; the classifier is frozen).
+#   dev split    -> scoring/scores_train.json  (PG-SP, PG-SF, fixed baselines)
+#   hidden split -> scoring/scores_test.json   (same methods, run by the hidden-test evaluator)
+# Data must already be in data/downloads/ (scripts/download.sh). The hardening harness that produced
+# HARDENING.md is redteam/hardening/run_hardening.sh (run it after these two steps, alone on the node).
+set -euo pipefail
 cd "$(dirname "$0")/.."
-R=redteam/hardening/results_final
-rm -rf "$R"; mkdir -p "$R"
 nvidia-smi || true
-echo "== reference: dev split";        bash scripts/evaluate_train.sh 2>&1 | tee "$R/ref_train.log"
-echo "== reference: hidden test split"; bash scripts/evaluate_test.sh  2>&1 | tee "$R/ref_test.log"
-echo "== hardening harness"
-HARDENING_OUT=results_final bash redteam/hardening/run_hardening.sh 2>&1 | tail -5
-cat "$R/SUMMARY.md" 2>/dev/null
-python validate.py --post-design 2>&1 | grep -v SyntaxWarning | grep -v "re.split" | tail -30
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
+python validate.py --post-design

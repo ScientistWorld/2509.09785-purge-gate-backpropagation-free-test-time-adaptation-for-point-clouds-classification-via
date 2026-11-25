@@ -8,13 +8,14 @@ This gym evaluates test-time adaptation on the paper's ModelNet40-C benchmark (1
 severity 5, plus clean inputs) with a frozen Point-MAE classifier, the architecture the paper adapts.
 The hidden test runs each method itself on an unlabeled, episodic stream of target batches.
 
-Reference results on the hidden split (top-1 %, family means; 15-corruption mean in the last column):
+Reference results on the hidden split (top-1 %; `modelnet40c` = mean / worst of the 15 corruptions,
+family means for reading only):
 
-| | noise | density | transform | clean | 15-corruption mean |
-|---|---|---|---|---|---|
-| source_only (no adaptation) | 55.54 | 67.23 | 71.36 | 91.25 | 64.71 |
-| bn_reset_only | 66.22 | 71.23 | 75.15 | 90.44 | 70.87 |
-| PG-SP (reference) | 70.76 | 69.48 | 72.54 | 87.76 | 70.93 |
-| PG-SF | 68.10 | 68.98 | 73.44 | 88.74 | 70.17 |
+| | modelnet40c mean | worst | noise | density | transform | clean |
+|---|---|---|---|---|---|---|
+| source_only (no adaptation) | 64.98 | 15.72 | 55.82 | 67.39 | 71.72 | 91.41 |
+| bn_reset_only | 70.81 | 25.04 | 65.58 | 70.94 | 75.92 | 90.36 |
+| PG-SP (reference) | 70.90 | 41.65 | 70.39 | 69.38 | 72.93 | 87.76 |
+| PG-SF | 70.30 | 41.65 | 68.22 | 68.91 | 73.78 | 88.98 |
 
-See `HARDENING.md` for how the test was checked and `briefing/evaluation.md` for the protocol.
+See `briefing/evaluation.md` for the protocol.

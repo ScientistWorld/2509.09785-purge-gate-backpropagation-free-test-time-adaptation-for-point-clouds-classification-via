@@ -25,4 +25,5 @@ No parameter is updated and no gradient is computed. The official code is vendor
 Known departures from the paper: the backbone weights are Point-MAE's public ModelNet40 checkpoint
 (the paper used MATE's PointMAE checkpoint of the same architecture, which is not reliably downloadable);
 source statistics follow the paper's text (block-0 inputs) rather than the official code (which accumulates
-block-0 outputs); grouping is deterministic (FPS from point 0).
+block-0 outputs); furthest-point sampling starts at the first point of each cloud; since the evaluator puts
+the points in a fixed random order, that is a fixed random start (the official code draws a random start).

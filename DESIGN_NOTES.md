@@ -1,3 +1,5 @@
+> Superseded: this note describes the earlier compact synthetic gym. The current gym (ModelNet40-C) is described in `briefing/` and `HARDENING.md`.
+
 Stage 2 train/test evaluation design pass, 2026-06-02.
 
 Checked:
