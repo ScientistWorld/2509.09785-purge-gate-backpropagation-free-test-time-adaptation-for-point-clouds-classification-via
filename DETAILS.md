@@ -8,16 +8,17 @@ This gym evaluates test-time adaptation on the paper's ModelNet40-C benchmark (1
 severity 5, plus clean inputs) with a frozen Point-MAE classifier, the architecture the paper adapts.
 The hidden test runs each method itself on an unlabeled, episodic stream of target batches.
 
-Reference results on the hidden split (top-1 %, family means; 15-corruption mean in the last column):
+Reference results on the hidden split (top-1 %; `modelnet40c` = mean / worst of the 15 corruptions,
+family means for reading only):
 
-| | noise | density | transform | clean | 15-corruption mean |
-|---|---|---|---|---|---|
-| source_only (no adaptation) | 55.54 | 67.23 | 71.36 | 91.25 | 64.71 |
-| bn_reset_only | 66.22 | 71.23 | 75.15 | 90.44 | 70.87 |
-| PG-SP (reference) | 70.76 | 69.48 | 72.54 | 87.76 | 70.93 |
-| PG-SF | 68.10 | 68.98 | 73.44 | 88.74 | 70.17 |
+| | modelnet40c mean | worst | noise | density | transform | clean |
+|---|---|---|---|---|---|---|
+| source_only (no adaptation) | 64.98 | 15.72 | 55.82 | 67.39 | 71.72 | 91.41 |
+| bn_reset_only | 70.81 | 25.04 | 65.58 | 70.94 | 75.92 | 90.36 |
+| PG-SP (reference) | 70.90 | 41.65 | 70.39 | 69.38 | 72.93 | 87.76 |
+| PG-SF | 70.30 | 41.65 | 68.22 | 68.91 | 73.78 | 88.98 |
 
-See `HARDENING.md` for how the test was checked and `briefing/evaluation.md` for the protocol.
+See `briefing/evaluation.md` for the protocol.
 
 ---
 
@@ -40,7 +41,10 @@ Setting used here (the paper's own benchmark):
 - **Source data**: the clean ModelNet40 training split (9840 shapes, 2048 points each, with labels),
   available in `data/downloads/` through `data/source_data.py`.
 - **Target data**: ModelNet40-C (the ModelNet40 test shapes under 15 corruption types) at the highest
-  severity, plus the uncorrupted test shapes. Inputs only, no labels, in `data/downloads/modelnet40_c/`.
+  severity, plus the uncorrupted test shapes. The shapes are split in two halves. The dev half
+  (1234 shapes per domain, inputs only) is in `data/downloads/modelnet40_c/` for development; its
+  labels are in the dev evaluator. The hidden-test half is stored encrypted
+  (`data/downloads/modelnet40_c_hidden/`) and only the hidden test can read it.
 - **Online, episodic protocol**: target clouds arrive in batches of 32 clouds of one target domain. Each
   batch must be predicted from that batch alone (no memory of earlier batches, no access to later ones),
   without labels and without computing gradients.
@@ -77,7 +81,8 @@ No parameter is updated and no gradient is computed. The official code is vendor
 Known departures from the paper: the backbone weights are Point-MAE's public ModelNet40 checkpoint
 (the paper used MATE's PointMAE checkpoint of the same architecture, which is not reliably downloadable);
 source statistics follow the paper's text (block-0 inputs) rather than the official code (which accumulates
-block-0 outputs); grouping is deterministic (FPS from point 0).
+block-0 outputs); furthest-point sampling starts at the first point of each cloud; since the evaluator puts
+the points in a fixed random order, that is a fixed random start (the official code draws a random start).
 
 ---
 
@@ -96,29 +101,37 @@ from the workspace root, once for the whole target stream (and once more for a s
 - `<input.npz>` holds `num_batches` and arrays `points_00000`, `points_00001`, ... Each array is one
   target batch, shape `(n, P, 3)` float32, with `n = 32` (the last batch of a domain has 18) and `P`
   between 649 and 2048 depending on the corruption. All clouds in a batch come from the same target
-  domain; batches of all 16 domains are shuffled together. No domain names, no labels.
+  domain; batches of all 16 domains are shuffled together. No domain names, no labels. The points
+  of each cloud are in a fixed random order (the evaluator shuffles them), so the position of a point
+  carries no information.
 - `<output.npz>` must hold `logits`: float array `(total clouds, 40)`, rows in stream order (batch 0
   first). The prediction is the argmax of each row; only the argmax is scored.
 
 Every method directory on disk is scored; the names `source_only` and `bn_reset_only` are reserved.
+Target clouds reach a method only through `<input.npz>`: a method must not read the target input
+files under `data/downloads/modelnet40_c*` (the hidden-test half there is encrypted anyway).
 
 ## Rules enforced by the evaluator (a violation scores the method 0 everywhere)
 
 - `predict.sh` exits with code 0 and writes finite logits of the right shape.
 - **No backpropagation**: in the method's Python processes `Tensor.backward`, `torch.autograd.backward`
   and `torch.autograd.grad` raise an error.
-- **Episodic batches**: six batches of the stream are re-run on their own; their predictions must agree
-  (>= 99%) with those made inside the full stream. A method must therefore be deterministic for a given
-  batch (seed any randomness from the batch itself) and must not use other batches.
+- **Episodic batches**: after every method has processed the full stream, six of its batches are
+  re-run on their own (in a fresh process, with the full stream and the earlier outputs removed);
+  their predictions must agree (>= 99%) with those made inside the full stream. A method must therefore
+  be deterministic for a given batch (seed any randomness from the batch itself) and must not use
+  other batches.
 - Target inputs and the classifier checkpoint must match pinned SHA-256 sums.
 
 ## Splits
 
 - `scripts/evaluate_train.sh` - dev split: half of the 1234+1234 ModelNet40-C shapes (class-stratified),
-  labels in `eval/train/dev_split.json`. Writes `scoring/scores_train.json`. `--methods a,b` limits the
+  inputs in `data/downloads/modelnet40_c/`, labels in `eval/train/dev_split.json`. Writes
+  `scoring/scores_train.json`. `--methods a,b` limits the
   run to some methods (needs a GPU; about a minute per method).
-- `scripts/evaluate_test.sh` - hidden split: the other half of the shapes, its own stream order, same
-  protocol, labels not shipped. Writes `scoring/scores_test.json`. This is what ranks submissions.
+- `scripts/evaluate_test.sh` - hidden split: the other half of the shapes (inputs encrypted in
+  `data/downloads/modelnet40_c_hidden/`), its own stream order, same protocol, labels not shipped.
+  Writes `scoring/scores_test.json`. This is what ranks submissions.
 
 Both evaluators also score two fixed baselines computed with their own copy of the frozen classifier:
 `source_only` (no adaptation) and `bn_reset_only` (BatchNorm layers normalise with each batch's own
@@ -128,13 +141,12 @@ statistics, nothing else changes).
 
 | experiment | target domains | metrics |
 |---|---|---|
-| `modelnet40c_noise` | uniform, gaussian, impulse, upsampling, background | `top1_accuracy` (mean over the 5 corruptions), `worst_corruption_accuracy` (min over them), `class_balanced_accuracy` (mean per-class recall, averaged) |
-| `modelnet40c_density` | occlusion, lidar, density_inc, density, cutout | same |
-| `modelnet40c_transform` | rotation, shear, distortion, distortion_rbf, distortion_rbf_inv | same |
+| `modelnet40c` | the 15 corruptions: uniform, gaussian, impulse, upsampling, background, occlusion, lidar, density_inc, density, cutout, rotation, shear, distortion, distortion_rbf, distortion_rbf_inv | `top1_accuracy` (mean over the 15), `worst_corruption_accuracy` (min over them), `class_balanced_accuracy` (mean per-class recall, averaged over the 15) |
 | `modelnet40_clean` | uncorrupted test shapes | `top1_accuracy`, `class_balanced_accuracy` |
 
-Weights and coefficients are in `scoring/reference.json` (0.3 per corruption family, 0.1 for clean).
-`scores_*.json` also carry per-domain accuracies and each method's status under `details`.
+Weights and coefficients are in `scoring/reference.json` (0.9 for `modelnet40c`, 0.1 for clean;
+coefficients 1.0 for top-1, 0.3 for worst-corruption and class-balanced accuracy). `scores_*.json` also
+carry per-family and per-domain accuracies and each method's status under `details`.
 
 ---
 
@@ -455,6 +467,44 @@ Weights and coefficients are in `scoring/reference.json` (0.3 per corruption fam
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-04 07:07] - core_claim_plus
+- Hardened canonical artifact evaluation to reject prediction/logit length mismatches and missing logits.
+- Updated compact `reference.json` entries to include every declared guardrail metric, matching `scoring/scores.json`.
+- Re-ran `bash scripts/evaluate.sh outputs/pgbench_predictions.json` and `python validate.py --compare`; all checks passed.
+- Kept the milestone at `core_claim_plus`: the compact reproduction still demonstrates the core Purge-Gate claim on two nontrivial target settings, while full paper-scale datasets remain unreproduced.
+
+### [2026-06-02 14:05] - core_claim_plus
+- Hardened `eval/evaluate_predictions.py` so `scoring/scores.json` includes the full compact-target metric set declared in `reference.json`.
+- Updated PG-SF to rank tokens in attention query/key projection space, aligning the compact implementation with the paper's source-free purge gate.
+- Set paper-scale reference entries to near-zero context weight and documented them as context until full-scale artifacts are produced.
+- Revalidated the artifact-only evaluator and `python validate.py --compare`.
+- Updated `scripts/run.sh` to exercise the end-to-end reproduction and both split evaluators in the next compute submission.
+
+### [2026-06-02 13:43] - core_claim_plus
+- Audited the continuation workspace and confirmed the implementation is a paper-identifiable Purge-Gate reproduction rather than a surrogate.
+- Fixed `scoring/reference.json` to include paper-reported main-table summaries alongside the compact scored targets.
+- Kept the milestone at `core_claim_plus` because the compact benchmark still demonstrates the core claim on two target settings.
+
+### [2026-06-02 00:00] - core_claim_plus
+- Verified the compact Purge-Gate reproduction across two scored target settings.
+- PG-SP improves background-cluster accuracy without test-time backpropagation; PG-SF improves partial-dropout accuracy without test-time backpropagation.
+- `scripts/evaluate.sh` reads prediction artifacts and `python validate.py --compare` passes.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 28m | **GPU**: 1.2h
+- **Jobs**: 12 total (9 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-11-25] - core_claim_plus (final hardening)
+- The gym runs on the paper's ModelNet40-C benchmark with the frozen Point-MAE classifier. The hidden test runs every method itself: hidden inputs are encrypted for `eval/test/` only, labels are held in memory, points are shuffled per cloud, and the episodic check is two-pass.
+- Scored as the paper does: one 15-corruption experiment (mean, worst, class-balanced) plus the clean constraint. Better variants rank above PG-SP beyond paired noise; ablations and baselines rank below.
+- PG-SP improves over source-only by +5.9 (worst corruption 15.7 → 41.7) without backpropagation. See HARDENING.md.
 
 ### [2026-06-04 07:07] - core_claim_plus
 - Hardened canonical artifact evaluation to reject prediction/logit length mismatches and missing logits.
